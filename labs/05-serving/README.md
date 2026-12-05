@@ -1,6 +1,6 @@
 # Lab 5: PyTorch -> ONNX -> TensorRT -> Triton
 
-**Completed GPU follow-up:** [CPU/RTX 4090 serving and larger-workload comparisons](../../blog/gpu-ad-platform.html).
+**Completed GPU follow-up:** [CPU/RTX 4090 serving and larger-workload comparisons](../../recordings/rtx4090-20261204/README.md).
 This includes actual CUDA PyTorch and ONNX execution, plus bounded HTTP load.
 TensorRT and Triton remain unexecuted.
 

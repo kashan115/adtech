@@ -9,7 +9,7 @@ The [connected real-data track](../../real-data-labs-walkthrough.html#lab1)
 now carries these checkpoints into retrieval, ranking and serving, and the real
 holdout click labels into feedback. See the [local rerun guide](../REAL-DATA-LOCAL.md)
 for the historical CPU sequence. The
-[completed CPU/RTX 4090 comparison](../../blog/gpu-ad-platform.html) includes
+[completed CPU/RTX 4090 comparison](../../recordings/rtx4090-20261204/README.md) includes
 fresh three-model training and larger-batch inference. Nothing is deployed to Azure.
 
 Open [Lab 1B: Real Ad Clicks, Real CPU Results](../../lab1-real-criteo-walkthrough.html).

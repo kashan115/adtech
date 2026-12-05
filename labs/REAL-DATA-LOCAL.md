@@ -3,12 +3,12 @@
 This is the **real-data / explicit-simulation track**, separate from the original
 synthetic recordings. Read the [HTML walkthrough](../real-data-labs-walkthrough.html)
 for inputs, outputs, diagrams and recorded results; use the
-[technical narrative](../blog/gpu-ad-platform.md)
+[experiment report](../recordings/rtx4090-20261204/README.md)
 for the current CPU/CUDA findings and their interpretation.
 
 **Local execution only. No Azure login, API call, deployment or resource creation.**
 This guide preserves the historical CPU-only recording. The separate
-[completed CPU/RTX 4090 walkthrough](../blog/gpu-ad-platform.html) now includes
+[completed CPU/RTX 4090 report](../recordings/rtx4090-20261204/README.md) now includes
 all eight labs, larger-batch inference and bounded HTTP load comparisons.
 The older CPU results below have not been relabeled as GPU results.
 
@@ -151,7 +151,7 @@ fresh evaluation, a versioned registry and a controlled rollout.
 ## Historical handoff: RTX 4090
 
 The handoff below describes the original plan. It has since been executed in
-the [GPU walkthrough](../blog/gpu-ad-platform.html); use that article's tested
+the [GPU reproduction guide](GPU-LOCAL.md); use that guide's tested
 environment and runner for a fresh comparison.
 
 On the GPU machine, install a **CUDA-enabled PyTorch build** using the

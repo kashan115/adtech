@@ -14,10 +14,10 @@ The implementation combines Python source code, documented experiments, offline 
 
 | Review objective | Recommended material |
 | --- | --- |
-| Understand the complete project | [Eight-lab technical narrative](blog/gpu-ad-platform.md) |
+| Understand the complete project | [Eight-lab scope](#scope-and-capabilities) and [experiment report](recordings/rtx4090-20261204/README.md) |
 | Review the current CPU/CUDA evidence | [Experiment report](recordings/rtx4090-20261204/README.md), [manifest](recordings/rtx4090-20261204/manifest.json), and [training comparison](recordings/rtx4090-20261204/training-comparison.csv) |
 | Examine the implementation | [Python package](src/adtech_lab) and [automated tests](tests) |
-| Reproduce the GPU experiments | [Environment and execution guide](blog/gpu-ad-platform.md#1-prepare-the-windows-gpu-environment) and [PowerShell runner](scripts/run_gpu_labs.ps1) |
+| Reproduce the GPU experiments | [Environment and execution guide](labs/GPU-LOCAL.md) and [PowerShell runner](scripts/run_gpu_labs.ps1) |
 | Follow the historical CPU experiments | [Local reproduction guide](labs/REAL-DATA-LOCAL.md) |
 
 GitHub displays HTML files as source. Download or clone the repository, then open the HTML guides locally to use their navigation, diagrams, and interactive exercises.
@@ -51,7 +51,7 @@ These are recorded, workload-specific observations, not production capacity comm
 
 ### Inference: small requests versus larger resident batches
 
-The latest [inference sweep](recordings/rtx4090-20261204/inference-sweep/outputs.json) compares all three models at batches 1, 8, 32, 64, 256, 1,024, and 4,096. Selected endpoints are shown below; the technical narrative contains all 21 CPU/CUDA comparisons.
+The latest [inference sweep](recordings/rtx4090-20261204/inference-sweep/outputs.json) compares all three models at batches 1, 8, 32, 64, 256, 1,024, and 4,096. Selected endpoints are shown below; the experiment report contains all 21 CPU/CUDA comparisons.
 
 | Model | Batch | CPU p50 | CUDA p50 | CUDA / CPU examples per second |
 | --- | ---: | ---: | ---: | ---: |
@@ -77,7 +77,7 @@ The same publication includes **12 MLP HTTP load points**, covering both devices
 
 All tested 40/160 requests-per-second points completed within 100 ms in this short run. The higher offered load demonstrates why resident GPU throughput must not be presented as end-to-end HTTP capacity. The HTTP contract caps request batches at 64; batch 4,096 is a resident benchmark only.
 
-Separate logistic-model worker experiments cover eight scenarios on each device. With a terminated worker, a circuit breaker increased the timely fraction from 70.0% to 94.3% on CPU and from 70.0% to 94.4% on CUDA. These are same-host observations; the CUDA workers share one physical GPU. Full failure counts, timely goodput, and successful-only p99 appear in the [technical report](blog/gpu-ad-platform.md).
+Separate logistic-model worker experiments cover eight scenarios on each device. With a terminated worker, a circuit breaker increased the timely fraction from 70.0% to 94.3% on CPU and from 70.0% to 94.4% on CUDA. These are same-host observations; the CUDA workers share one physical GPU. Full failure counts, timely goodput, and successful-only p99 appear in the [experiment report](recordings/rtx4090-20261204/README.md).
 
 The findings support three practical conclusions:
 
@@ -119,7 +119,7 @@ Selected **synthetic** artifacts are versioned for reproducibility, including ve
 ```powershell
 git clone --branch main https://github.com/kashan115/adtech.git
 Set-Location .\adtech
-Start-Process .\blog\gpu-ad-platform.html
+Start-Process .\real-data-labs-walkthrough.html
 ```
 
 The HTML guides work offline after download; external reference links require internet access. Replace historical absolute paths in recorded walkthroughs with your checkout path.
@@ -141,7 +141,7 @@ The core/dev installation was verified in a fresh virtual environment: the demo 
 
 ### 3. Reproduce the CPU/CUDA experiments
 
-Follow the [tested Windows GPU environment](blog/gpu-ad-platform.md#1-prepare-the-windows-gpu-environment), confirm CUDA executes successfully, and review the data terms before running:
+Follow the [tested Windows GPU environment](labs/GPU-LOCAL.md#environment-setup), confirm CUDA executes successfully, and review the data terms before running:
 
 ```powershell
 .\scripts\run_gpu_labs.ps1 -InferenceSweep
@@ -149,15 +149,16 @@ Follow the [tested Windows GPU environment](blog/gpu-ad-platform.md#1-prepare-th
 
 The runner downloads a bounded Criteo sample, trains on CPU and CUDA, executes the local experiments, and publishes scoped evidence for a new run. The inference sweep includes three-model resident batches up to 4,096 and a bounded MLP HTTP load sweep. It does not provision cloud resources.
 
-To keep a reproducible name and rebuild the technical report from your own evidence:
+To keep a reproducible name and inspect your own evidence:
 
 ```powershell
 $run = "rtx4090-" + (Get-Date -Format "yyyyMMdd-HHmmss")
 .\scripts\run_gpu_labs.ps1 -RunId $run -InferenceSweep
-.\.venv\Scripts\python.exe .\scripts\build_gpu_blog.py --evidence ".\recordings\$run"
+Get-Content ".\recordings\$run\manifest.json"
+Get-Content ".\recordings\$run\training-comparison.csv"
 ```
 
-Choose either this named-run sequence or the single runner command above, not both. The article builder verifies the published evidence hashes before rebuilding the Markdown and HTML narrative. That intentionally replaces the local narrative with your run; keep the versioned report if you want to compare with the original measurements.
+Choose either this named-run sequence or the single runner command above, not both. The per-lab JSON files and optional inference-sweep outputs contain your new measurements; keep the versioned experiment report separate when comparing with the original run.
 
 Do not install the `export` and `export-gpu` extras together: they select different ONNX Runtime distributions that share the same import namespace. Use the documented versions and a separate output directory for each experiment.
 
@@ -167,9 +168,8 @@ Do not install the `export` and `export-gpu` extras together: they select differ
 src\adtech_lab\    Shared models, data processing, serving, and experiment logic
 labs\             Eight lab guides and historical reproduction instructions
 tests\            Unit, integration, and recorded-evidence checks
-scripts\          GPU experiment runner, evidence publisher, and article builder
+scripts\          GPU experiment runner and evidence publisher
 recordings\       Scoped CPU/CUDA evidence and experiment manifests
-blog\             Technical narrative, offline HTML, and workflow diagrams
 artifacts\        Selected historical synthetic artifacts; new outputs are ignored
 deploy\           Optional local container assets
 ```
@@ -180,11 +180,10 @@ Optional dependency groups separate ML, retrieval, serving, export, Kafka, metri
 
 | Check | Result |
 | --- | --- |
-| Fresh core/dev installation | 152 tests passed; 11 optional/data-dependent checks skipped; demo and dependency checks passed |
-| Prepared CPU/CUDA environment | 199 tests passed; one raw-data-dependent check skipped |
-| GPU report regeneration | Markdown, offline HTML, and evidence metadata reproduced byte-for-byte from the latest published evidence |
+| Fresh core/dev installation | Dependency installation, demo, and optional-dependency skips verified at initial publication |
+| Prepared CPU/CUDA environment | Available test suite passes; only the intentionally unpublished raw-data integration check is skipped |
 | Result consistency | Six training results, 21 resident CPU/CUDA pairs, 12 HTTP points, and 16 worker scenarios checked against their recorded JSON/CSV |
-| Documentation navigation | 236 local links checked across the README, experiment report, reproduction guide, and walkthroughs |
+| Documentation navigation | Local links checked across the README, experiment report, reproduction guides, and walkthroughs |
 | Code quality | Configured Ruff lint passed; updated test files passed formatting checks |
 
 These are publication-time validation results on the tested Windows environments, not a guarantee of identical timings or compatibility with every dependency version and host. The full environment emitted upstream FastAPI/Starlette and legacy ONNX exporter deprecation warnings. Raw-data tests require locally regenerated Criteo inputs and weights.

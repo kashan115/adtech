@@ -81,14 +81,14 @@
   <div class="eyebrow">Recorded 12 October 2026 &bull; real data, explicit simulation</div>
   <h1>Real impressions.<br>Eight connected local labs.</h1>
   <p class="lead">Follow real Criteo feature rows from trained models into retrieval, ranking, a toy auction and CPU serving. Replay observed click labels, inject worker failures, and finish with a local architecture worksheet.</p>
-  <p><a href="README.md">Project overview</a> &middot; <a href="labs/REAL-DATA-LOCAL.md">Reproduction commands</a> &middot; <a href="blog/gpu-ad-platform.md">Current CPU/CUDA technical narrative</a></p>
+  <p><a href="README.md">Project overview</a> &middot; <a href="labs/REAL-DATA-LOCAL.md">Reproduction commands</a> &middot; <a href="recordings/rtx4090-20261204/README.md">Current CPU/CUDA experiment report</a></p>
   <div class="pills"><span>100,000 real rows</span><span>CPU measured</span><span>Business fields simulated</span><span>RTX 4090 later</span><span>No Azure operations</span></div>
 </header>
 <nav aria-label="Lab navigation"><div>
   <a href="#overview">Overview</a><a href="#lab1">1 &middot; Train</a><a href="#lab2">2 &middot; Retrieve</a><a href="#lab3">3 &middot; Rank</a><a href="#lab4">4 &middot; Auction</a><a href="#lab5">5 &middot; Serve</a><a href="#lab6">6 &middot; Feedback</a><a href="#lab7">7 &middot; Workers</a><a href="#lab8">8 &middot; Design</a><a href="#gpu">RTX 4090</a><a href="#sources">Evidence</a>
 </div></nav>
 <main>
-<div class="callout"><strong>Completed CPU/RTX 4090 follow-up:</strong> <a href="blog/gpu-ad-platform.html">Read the step-by-step GPU experiment, larger-batch inference and HTTP load comparisons</a>. This page preserves the historical October CPU results; its GPU handoff below is historical, not the current project status.</div>
+<div class="callout"><strong>Completed CPU/RTX 4090 follow-up:</strong> <a href="recordings/rtx4090-20261204/README.md">Read the GPU experiment report, larger-batch inference and HTTP load comparisons</a>. This page preserves the historical October CPU results; its GPU handoff below is historical, not the current project status.</div>
 <section id="overview">
   <h2>The outcome, without overstating it</h2>
   <p>The labs now use a <strong>real labeled training dataset</strong>, rather than treating synthetic examples as real advertising evidence. Logistic CTR performed best on this particular holdout; retrieval preserves exact source-row identity; HTTP serving uses held-out feature records; feedback counts agree with the original click labels.</p>
@@ -353,7 +353,7 @@
 
 <section id="gpu">
   <h2>The RTX 4090 comparison is the next experiment</h2>
-  <p>Nothing has been applied to Azure. The completed 4090 run is separate so these historical CPU measurements are not relabeled as GPU results. The <a href="blog/gpu-ad-platform.html">CPU/RTX 4090 walkthrough</a> gives current commands and results; the <a href="labs/REAL-DATA-LOCAL.md#historical-handoff-rtx-4090">local rerun guide</a> preserves this original handoff.</p>
+  <p>Nothing has been applied to Azure. The completed 4090 run is separate so these historical CPU measurements are not relabeled as GPU results. The <a href="labs/GPU-LOCAL.md">CPU/RTX 4090 reproduction guide</a> gives current commands and links to results; the <a href="labs/REAL-DATA-LOCAL.md#historical-handoff-rtx-4090">local rerun guide</a> preserves this original handoff.</p>
   <ol>
     <li>On the GPU machine, install a CUDA-enabled PyTorch build from the official selector and verify the actual device name.</li>
     <li>Retain the same real training data, source receipt and preprocessing configuration. Run a fresh CPU/CUDA training comparison.</li>
@@ -372,7 +372,7 @@ $training = ".\artifacts\lab1-real-criteo-cpu-20261012"
 $cohort = ".\artifacts\real-hybrid-repeat-" + (Get-Date -Format "yyyyMMdd-HHmmss")
 .\.venv\Scripts\python.exe -m adtech_lab.real_data_labs --data $data --training $training --output $cohort --stage all --device cpu</pre>
   <div class="grid">
-    <div class="card"><h3>Published evidence</h3><p><a href="artifacts/real-data-hybrid-20261012/analysis.json">Combined eight-lab report</a>, <a href="artifacts/real-data-hybrid-20261012/lineage.json">lineage hashes</a>, individual phase JSON, <a href="artifacts/lab1-real-criteo-cpu-20261012/source.json">data provenance</a> and three attributed examples. The <a href="blog/gpu-ad-platform.md">current technical narrative</a> explains the separate CPU/CUDA experiment and links to its evidence.</p></div>
+    <div class="card"><h3>Published evidence</h3><p><a href="artifacts/real-data-hybrid-20261012/analysis.json">Combined eight-lab report</a>, <a href="artifacts/real-data-hybrid-20261012/lineage.json">lineage hashes</a>, individual phase JSON, <a href="artifacts/lab1-real-criteo-cpu-20261012/source.json">data provenance</a> and three attributed examples. The <a href="recordings/rtx4090-20261204/README.md">current experiment report</a> explains the separate CPU/CUDA experiment and links to its evidence.</p></div>
     <div class="card"><h3>Kept local</h3><p>Raw training data, real-trained weights, full prediction CSVs, the complete 64-row request fixture, vector/index files, model binaries, databases and worker logs. GitHub does not include these; reproduce or transfer your trusted local files.</p></div>
   </div>
   <details><summary>Provenance and license</summary>

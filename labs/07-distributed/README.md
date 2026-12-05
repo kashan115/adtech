@@ -1,6 +1,6 @@
 # Lab 7: multiple workers and failure behavior
 
-**Completed GPU follow-up:** [CPU/RTX 4090 worker scenarios](../../blog/gpu-ad-platform.html).
+**Completed GPU follow-up:** [CPU/RTX 4090 worker scenarios](../../recordings/rtx4090-20261204/README.md).
 Both device paths have actual failure/cleanup evidence. Two CUDA workers still
 share one physical GPU; this is not multi-node or multi-GPU capacity evidence.
 
