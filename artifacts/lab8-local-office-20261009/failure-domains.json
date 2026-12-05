@@ -1,0 +1,120 @@
+{
+  "scope": "Illustrative steady-state survivor arithmetic, not failover or RTO measurements",
+  "usable_qps_per_gpu": 1400.0,
+  "cases": [
+    {
+      "label": "One GPU lost from nine",
+      "failure_domain": "GPU",
+      "ready_gpu_workloads_by_domain": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ready_gpu_workloads": 9,
+      "largest_domain_loss": 1,
+      "surviving_gpu_workloads": 8,
+      "surviving_usable_qps": 11200.0,
+      "target_qps": 10000,
+      "meets_steady_state_target": true
+    },
+    {
+      "label": "Four colocated GPUs lost from nine",
+      "failure_domain": "node workload group",
+      "ready_gpu_workloads_by_domain": [
+        4,
+        4,
+        1
+      ],
+      "ready_gpu_workloads": 9,
+      "largest_domain_loss": 4,
+      "surviving_gpu_workloads": 5,
+      "surviving_usable_qps": 7000.0,
+      "target_qps": 10000,
+      "meets_steady_state_target": false
+    },
+    {
+      "label": "One four-GPU node lost from twelve",
+      "failure_domain": "node",
+      "ready_gpu_workloads_by_domain": [
+        4,
+        4,
+        4
+      ],
+      "ready_gpu_workloads": 12,
+      "largest_domain_loss": 4,
+      "surviving_gpu_workloads": 8,
+      "surviving_usable_qps": 11200.0,
+      "target_qps": 10000,
+      "meets_steady_state_target": true
+    },
+    {
+      "label": "One of three zones lost from nine",
+      "failure_domain": "zone",
+      "ready_gpu_workloads_by_domain": [
+        3,
+        3,
+        3
+      ],
+      "ready_gpu_workloads": 9,
+      "largest_domain_loss": 3,
+      "surviving_gpu_workloads": 6,
+      "surviving_usable_qps": 8400.0,
+      "target_qps": 10000,
+      "meets_steady_state_target": false
+    },
+    {
+      "label": "One of three zones lost from twelve",
+      "failure_domain": "zone",
+      "ready_gpu_workloads_by_domain": [
+        4,
+        4,
+        4
+      ],
+      "ready_gpu_workloads": 12,
+      "largest_domain_loss": 4,
+      "surviving_gpu_workloads": 8,
+      "surviving_usable_qps": 11200.0,
+      "target_qps": 10000,
+      "meets_steady_state_target": true
+    },
+    {
+      "label": "Only region lost",
+      "failure_domain": "region",
+      "ready_gpu_workloads_by_domain": [
+        12
+      ],
+      "ready_gpu_workloads": 12,
+      "largest_domain_loss": 12,
+      "surviving_gpu_workloads": 0,
+      "surviving_usable_qps": 0.0,
+      "target_qps": 10000,
+      "meets_steady_state_target": false
+    }
+  ],
+  "whole_node_plan": {
+    "active_gpu_equivalents_needed": 8,
+    "gpus_per_node": 4,
+    "tolerated_node_failures": 1,
+    "provisioned_nodes": 3,
+    "provisioned_gpus": 12,
+    "remaining_gpus_after_node_loss": 8
+  },
+  "balanced_zone_plan": {
+    "zones": 3,
+    "tolerated_zone_failures": 1,
+    "minimum_gpu_equivalents_before_vm_rounding": 12,
+    "largest_zone_gpu_loss": 4
+  },
+  "caveats": [
+    "4/4/1 counts ready workloads; it is not a quote for three fully occupied four-GPU VMs",
+    "Bill full provisioned VMs, including idle GPUs, rather than only ready workloads",
+    "Pools, quota, IPs, feature stores and other dependencies must also survive",
+    "No placement, slow-node routing, detection, startup or failback is tested here"
+  ]
+}

@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+artifacts/
+data/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.pt
+*.onnx
+*.plan
+*.faiss
+
+# Presentation materials are not part of this repository.
+/presentations/
+/mastery-guide.html

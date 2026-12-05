@@ -1,0 +1,48 @@
+{
+  "source_rows_1_based": [
+    80001,
+    100000
+  ],
+  "event_count": 24705,
+  "delivery_order": "reversed to exercise click-before-impression reconciliation",
+  "sample_events": [
+    {
+      "event_id": "criteo-row-80001:impression",
+      "impression_id": "criteo-row-80001",
+      "event_type": "impression",
+      "user_id": "proxy-query-000000",
+      "ad_id": "proxy-ad-080000",
+      "event_time": "2026-12-04T05:06:54.679146+00:00",
+      "schema_version": 1
+    },
+    {
+      "event_id": "criteo-row-80002:impression",
+      "impression_id": "criteo-row-80002",
+      "event_type": "impression",
+      "user_id": "proxy-query-000000",
+      "ad_id": "proxy-ad-080001",
+      "event_time": "2026-12-04T05:06:54.680146+00:00",
+      "schema_version": 1
+    },
+    {
+      "event_id": "criteo-row-80003:impression",
+      "impression_id": "criteo-row-80003",
+      "event_type": "impression",
+      "user_id": "proxy-query-000000",
+      "ad_id": "proxy-ad-080002",
+      "event_time": "2026-12-04T05:06:54.681146+00:00",
+      "schema_version": 1
+    },
+    {
+      "event_id": "criteo-row-80003:click",
+      "impression_id": "criteo-row-80003",
+      "event_type": "click",
+      "user_id": "proxy-query-000000",
+      "ad_id": "proxy-ad-080002",
+      "event_time": "2026-12-04T05:06:54.681146+00:00",
+      "schema_version": 1
+    }
+  ],
+  "duplicate_envelopes": 2,
+  "boundary": "Sample events, not the complete historical-label replay log."
+}

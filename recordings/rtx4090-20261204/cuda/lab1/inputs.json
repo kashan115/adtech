@@ -1,0 +1,287 @@
+{
+  "attribution": {
+    "creator": "Criteo",
+    "dataset": "Display Advertising Challenge (dac-v1)",
+    "source": "https://ailab.criteo.com/kaggle-contest-dataset-now-available-academic-use/",
+    "license": "CC-BY-NC-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "changes": "Three held-out feature examples, aggregates, simulated fields and model outputs"
+  },
+  "configuration": {
+    "rows": 100000,
+    "buckets": 4096,
+    "embedding_dim": 16,
+    "epochs": 5,
+    "batch_size": 512,
+    "threads": 4,
+    "iterations": 1000,
+    "warmup": 100,
+    "seed": 42,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "precision": "float32",
+    "models": [
+      "logistic",
+      "mlp",
+      "dlrm"
+    ],
+    "devices": [
+      "cuda"
+    ],
+    "model_selection": "Fixed configuration; no tuning or selection using holdout labels"
+  },
+  "source": {
+    "downloaded_at_utc": "2026-11-24T07:04:31.916084+00:00",
+    "dataset": "Criteo 2014 Display Advertising Challenge",
+    "creator": "Criteo",
+    "challenge_url": "https://www.kaggle.com/c/criteo-display-ad-challenge/data",
+    "original_source_and_terms_url": "https://ailab.criteo.com/kaggle-contest-dataset-now-available-academic-use/",
+    "mirror_page": "https://figshare.com/articles/dataset/5732310/1",
+    "mirror_download_url": "https://ndownloader.figshare.com/files/10082655",
+    "mirror_metadata_url": "https://api.figshare.com/v2/articles/5732310",
+    "resolved_public_endpoint": {
+      "host": "44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com",
+      "path": "/figshare-com-storage/10082655/dac.tar.gz"
+    },
+    "original_license": "CC-BY-NC-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "license_note": "Use Criteo's original Attribution-NonCommercial-ShareAlike terms, not the mirror's conflicting CC0 metadata. Educational use; no production-use permission.",
+    "archive_total_bytes": 4576820670,
+    "archive_published_md5_not_verified": "df9b1b3766d9ff91d5ca3eb3d23bed27",
+    "download_byte_limit": 1073741824,
+    "download_seconds": 12.684660600032657,
+    "dataset_version": "dac-v1",
+    "archive_member": "train.txt",
+    "member_total_bytes": 11147184845,
+    "selection": "First N consecutive labeled rows of train.txt; not random",
+    "rows": 100000,
+    "sample_bytes": 24328072,
+    "sample_sha256": "60f36a031bfe6f8ed9d9afeb5fdb4421091e98f3e1df236f38f18808d0493802",
+    "compressed_bytes_read": 541173760,
+    "compressed_prefix_sha256": "dd1c969b18c5916d51218111350c9871a174fbbd03fd0fe97ce29f256c56b5eb",
+    "archive_readme_sha256": "df4f65430e31d8f9234b99bb7e8eb048899189d6bbdd59acfc26def08f0bd90b",
+    "skipped_members": [
+      {
+        "name": "test.txt",
+        "uncompressed_bytes": 1460246311
+      }
+    ],
+    "full_archive_checksum_verified": false,
+    "integrity_boundary": "Partial gzip stream: full archive MD5 and final gzip CRC not checked. SHA-256 values identify the received compressed prefix and saved rows."
+  },
+  "split": {
+    "method": "first 80% train, final 20% holdout; no timestamps inferred",
+    "train_rows": 80000,
+    "holdout_rows": 20000
+  },
+  "examples": [
+    {
+      "source_row_1_based": 80001,
+      "observed_click": 0,
+      "raw_numeric": [
+        null,
+        3.0,
+        14.0,
+        16.0,
+        7744.0,
+        27.0,
+        17.0,
+        17.0,
+        150.0,
+        null,
+        6.0,
+        null,
+        16.0
+      ],
+      "record": {
+        "dense": [
+          0.0,
+          3.0,
+          14.0,
+          16.0,
+          7744.0,
+          27.0,
+          17.0,
+          17.0,
+          150.0,
+          0.0,
+          6.0,
+          0.0,
+          16.0
+        ],
+        "categorical": [
+          "05db9164",
+          "09e68b86",
+          "55662c2a",
+          "fdfa42c7",
+          "25c83c98",
+          "7e0ccccf",
+          "0dbf2675",
+          "0b153874",
+          "a73ee510",
+          "753998f6",
+          "88196a93",
+          "73ec8601",
+          "1211c647",
+          "07d13a8f",
+          "36721ddc",
+          "30d956c5",
+          "e5ba7672",
+          "5aed7436",
+          "cd11c728",
+          "a458ea53",
+          "d2c76b5b",
+          "c9d4222a",
+          "32c7478e",
+          "d6b4eb86",
+          "9d93af03",
+          "7169cb16"
+        ]
+      },
+      "predicted_click_probability": {
+        "logistic": 0.28870782256126404,
+        "mlp": 0.11961094290018082,
+        "dlrm": 0.7870434522628784
+      }
+    },
+    {
+      "source_row_1_based": 80002,
+      "observed_click": 0,
+      "raw_numeric": [
+        2.0,
+        -1.0,
+        null,
+        null,
+        141.0,
+        3.0,
+        7.0,
+        35.0,
+        56.0,
+        2.0,
+        4.0,
+        0.0,
+        null
+      ],
+      "record": {
+        "dense": [
+          2.0,
+          -1.0,
+          0.0,
+          0.0,
+          141.0,
+          3.0,
+          7.0,
+          35.0,
+          56.0,
+          2.0,
+          4.0,
+          0.0,
+          0.0
+        ],
+        "categorical": [
+          "05db9164",
+          "38a947a1",
+          null,
+          null,
+          "25c83c98",
+          "7e0ccccf",
+          "72334595",
+          "0b153874",
+          "a73ee510",
+          "451bd4e4",
+          "c1ee56d0",
+          null,
+          "ebd756bd",
+          "07d13a8f",
+          "65f5fb36",
+          null,
+          "e5ba7672",
+          "97b81540",
+          null,
+          null,
+          null,
+          null,
+          "32c7478e",
+          null,
+          null,
+          null
+        ]
+      },
+      "predicted_click_probability": {
+        "logistic": 0.46097758412361145,
+        "mlp": 0.4290226697921753,
+        "dlrm": 0.4961404502391815
+      }
+    },
+    {
+      "source_row_1_based": 80003,
+      "observed_click": 1,
+      "raw_numeric": [
+        null,
+        -1.0,
+        8.0,
+        4.0,
+        7665.0,
+        93.0,
+        58.0,
+        4.0,
+        294.0,
+        null,
+        8.0,
+        0.0,
+        4.0
+      ],
+      "record": {
+        "dense": [
+          0.0,
+          -1.0,
+          8.0,
+          4.0,
+          7665.0,
+          93.0,
+          58.0,
+          4.0,
+          294.0,
+          0.0,
+          8.0,
+          0.0,
+          4.0
+        ],
+        "categorical": [
+          "1464facd",
+          "95e2d337",
+          "57e14a02",
+          "4ff9aac3",
+          "43b19349",
+          "7e0ccccf",
+          "e72c88ea",
+          "0b153874",
+          "a73ee510",
+          "a4390d6e",
+          "f66047e5",
+          "d4883560",
+          "13c89cc4",
+          "07d13a8f",
+          "9608911d",
+          "7f529e0c",
+          "e5ba7672",
+          "6ae8c28c",
+          "7a45f7f2",
+          "a458ea53",
+          "c22d40fa",
+          null,
+          "423fab69",
+          "1b256e61",
+          "2bf691b1",
+          "91a2fbbf"
+        ]
+      },
+      "predicted_click_probability": {
+        "logistic": 0.2889525294303894,
+        "mlp": 0.0796777680516243,
+        "dlrm": 0.5639918446540833
+      }
+    }
+  ],
+  "local_full_input": "data\\criteo-rtx4090-20261204\\train.txt"
+}

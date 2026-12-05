@@ -1,0 +1,15 @@
+name: "ctr_onnx"
+backend: "onnxruntime"
+max_batch_size: 64
+input [
+  { name: "dense" data_type: TYPE_FP32 dims: [ 13 ] },
+  { name: "categorical" data_type: TYPE_INT64 dims: [ 26 ] }
+]
+output [ { name: "probabilities" data_type: TYPE_FP32 dims: [ 1 ] } ]
+instance_group [ { count: 1 kind: KIND_CPU } ]
+
+dynamic_batching {
+  preferred_batch_size: [ 8, 32, 64 ]
+  max_queue_delay_microseconds: 200
+  default_queue_policy { max_queue_size: 128 }
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "Hypothetical design inputs; no serving or Event Hubs benchmark",
+  "ranking": {
+    "opportunities_per_second": 10000,
+    "candidates_per_opportunity": 100,
+    "separate_models": 2,
+    "max_batch_per_model_call": 64,
+    "candidate_pairs_per_second": 1000000,
+    "scalar_model_scores_per_second": 2000000,
+    "calls_per_opportunity_without_cross_request_batching": 4,
+    "model_http_calls_per_second_without_cross_request_batching": 40000,
+    "candidate_pairs_per_second_per_gpu_in_unit_trap": 2000,
+    "complete_opportunities_per_second_per_gpu_in_unit_trap": 20.0
+  },
+  "stream": {
+    "impressions_per_second": 10000,
+    "click_probability": 0.02,
+    "conversion_probability_given_click": 0.1,
+    "clicks_per_second": 200.0,
+    "conversions_per_second": 20.0,
+    "events_per_second": 10220.0,
+    "mean_event_payload_bytes": 500,
+    "raw_payload_bytes_per_second": 5110000.0,
+    "raw_payload_decimal_mb_per_second": 5.11,
+    "raw_payload_decimal_gb_per_day": 441.504,
+    "retention_days": 7,
+    "raw_retained_payload_decimal_gb": 3090.528,
+    "full_stream_consumer_groups": 2,
+    "aggregate_consumer_payload_decimal_mb_per_second": 10.22
+  },
+  "limitations": [
+    "Two model calls per batch assumes separate CTR/CVR endpoints, not a fused model",
+    "Batch-64 capacity cannot be scaled linearly to partial batches without measurement",
+    "Rates assume every opportunity yields an impression; no-fill/win rate can change this",
+    "Payload sizing excludes protocol overhead, compression, replication and metadata",
+    "Event Hubs tier, units, partitions, hot keys and egress limits are not selected"
+  ]
+}

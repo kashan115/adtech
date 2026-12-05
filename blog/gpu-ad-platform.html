@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eight ad-platform labs on an RTX 4090</title><style>:root{color-scheme:light;--ink:#203147;--accent:#246d55}*{box-sizing:border-box}body{margin:0;background:#fffdf5;color:var(--ink);font:18px/1.7 system-ui,sans-serif}main{max-width:1120px;padding:36px 24px;margin:auto}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.13}h2{border-top:2px solid #d5d9cf;padding-top:32px;margin-top:55px;line-height:1.3}h3{line-height:1.35}a{color:#175b89;text-underline-offset:3px}a:focus-visible{outline:3px solid #ae622e;outline-offset:3px}img{max-width:100%;height:auto}p:has(>a>img){max-width:100%;overflow-x:auto;padding:6px 0 12px}p>a:has(>img){display:block;min-width:960px}p>a>img{display:block;width:100%}p>a:has(>img):focus-visible{outline-offset:-3px}pre{padding:18px;background:#edf0e9;border-left:4px solid var(--accent);overflow:auto;font-size:14px;line-height:1.55}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}table{border-collapse:collapse;display:block;max-width:100%;overflow:auto;font-size:14px;margin:24px 0}th,td{padding:10px 12px;border:1px solid #ccd3cb;text-align:left}th{background:#e8eee5}tr:nth-child(even){background:#f5f6ef}.toc{border:1px dashed var(--accent);padding:16px 25px;background:#f1f4ec}.toc ul{padding-left:22px}.skip{position:absolute;left:8px;top:-60px}.skip:focus{top:8px;background:white;padding:8px}footer{padding-top:30px;font-size:14px;border-top:1px solid #ccd3cb}@media(max-width:600px){main{padding:24px 14px}body{font-size:16px}}@media print{body{background:white;font-size:11pt}main{max-width:none;padding:0}p:has(>a>img){overflow:visible}p>a:has(>img){min-width:0}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{font-size:9pt;overflow:visible}h2,h3{break-after:avoid}.toc,.skip{display:none}a{color:inherit}}</style></head><body><a class="skip" href="#content">Skip to article</a><main id="content"><h1 id="from-a-click-to-a-gpu-build-and-measure-an-ad-platform-in-eight-labs">From a click to a GPU: build and measure an ad platform in eight labs</h1>
+<p>What happens between opening a page and seeing an advertisement? A system has
+to find candidates, predict useful outcomes, apply commercial rules, return an
+answer before its deadline, and record what happened. A fast neural network is
+only one piece of that system.</p>
+<p>This tutorial follows <strong>100,000 real Criteo impression rows</strong> through eight
+local labs on an <strong>NVIDIA GeForce RTX 4090</strong>, with fresh CPU comparisons.
+You will see the actual input/output contracts, commands, results, and places
+where a GPU does not help. This is a learning system, not a production DSP.</p>
+<p><a href="gpu-pipeline.svg"><img alt="Ad-platform decision path and learning loop, with conceptual production steps distinguished from measured labs" src="gpu-pipeline.svg" /></a></p>
+<p>The diagrams use the same pastel-box-and-arrow format as the earlier blog.
+On a narrow screen, scroll a diagram sideways; select it to open the full-size SVG.
+The overview's top lane is conceptual architecture, not a claim that the
+benchmark executes a complete production request path.</p>
+<p><strong>Evidence run:</strong> <code>rtx4090-20261204</code>. Dates inside evidence are UTC. The tables and
+worked examples below are generated from saved JSON, not typed benchmark claims.
+The <a href="../recordings/rtx4090-20261204/manifest.json">evidence manifest</a> pins published file hashes.
+Original recordings elsewhere in the repository have not been overwritten.</p>
+<div class="toc">
+<ul>
+<li><a href="#from-a-click-to-a-gpu-build-and-measure-an-ad-platform-in-eight-labs">From a click to a GPU: build and measure an ad platform in eight labs</a><ul>
+<li><a href="#start-here-the-whole-platform-is-a-small-shop">Start here: the whole platform is a small shop</a></li>
+<li><a href="#0-first-understand-what-is-real">0. First understand what is real</a></li>
+<li><a href="#1-prepare-the-windows-gpu-environment">1. Prepare the Windows GPU environment</a></li>
+<li><a href="#2-download-and-trace-the-input-data">2. Download and trace the input data</a></li>
+<li><a href="#3-lab-1-learn-the-probability-of-a-click">3. Lab 1: learn the probability of a click</a></li>
+<li><a href="#4-lab-2-retrieve-100-candidates-instead-of-scoring-everything">4. Lab 2: retrieve 100 candidates instead of scoring everything</a></li>
+<li><a href="#5-lab-3-turn-predictions-and-bids-into-a-ranking">5. Lab 3: turn predictions and bids into a ranking</a></li>
+<li><a href="#6-lab-4-eligibility-quality-and-an-auction-price">6. Lab 4: eligibility, quality and an auction price</a></li>
+<li><a href="#7-lab-5-serve-the-same-model-on-cpu-and-gpu">7. Lab 5: serve the same model on CPU and GPU</a><ul>
+<li><a href="#three-different-timing-boundaries">Three different timing boundaries</a></li>
+<li><a href="#why-isnt-the-gpu-faster-are-these-results-correct">Why isn't the GPU faster? Are these results correct?</a></li>
+<li><a href="#the-follow-up-we-actually-ran-more-work-then-more-traffic">The follow-up we actually ran: more work, then more traffic</a></li>
+</ul>
+</li>
+<li><a href="#8-lab-6-replay-clicks-without-counting-duplicates">8. Lab 6: replay clicks without counting duplicates</a></li>
+<li><a href="#9-lab-7-measure-what-happens-when-workers-misbehave">9. Lab 7: measure what happens when workers misbehave</a></li>
+<li><a href="#10-lab-8-reason-about-capacity-without-pretending-to-deploy">10. Lab 8: reason about capacity without pretending to deploy</a></li>
+<li><a href="#11-where-every-input-and-output-lives">11. Where every input and output lives</a></li>
+<li><a href="#12-reproduce-the-complete-experiment">12. Reproduce the complete experiment</a></li>
+<li><a href="#what-this-experiment-teaches">What this experiment teaches</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="start-here-the-whole-platform-is-a-small-shop">Start here: the whole platform is a small shop</h2>
+<p>Imagine you run a noticeboard with <strong>one empty advertising slot</strong>. A hundred
+advertisers might want it. You cannot ask every advertiser a slow question
+while the reader waits.</p>
+<p>The eight labs answer eight ordinary questions, in order:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Plain question</th>
+<th>What you hand to the next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Learn</td>
+<td>From past examples, how likely is a click?</td>
+<td>A saved prediction recipe: the checkpoint</td>
+</tr>
+<tr>
+<td>2. Retrieve</td>
+<td>Which 100 candidates should we even consider?</td>
+<td>A shortlist of exact source-row IDs</td>
+</tr>
+<tr>
+<td>3. Rank</td>
+<td>Which candidate has the greatest expected value?</td>
+<td>Candidates with probabilities, bids and scores</td>
+</tr>
+<tr>
+<td>4. Auction</td>
+<td>Who is allowed to win, and at what price?</td>
+<td>A winner, a price, or an explicit no-fill</td>
+</tr>
+<tr>
+<td>5. Serve</td>
+<td>Can software return the prediction before a deadline?</td>
+<td>HTTP responses, latency and error evidence</td>
+</tr>
+<tr>
+<td>6. Remember</td>
+<td>What happened, without counting the same event twice?</td>
+<td>Durable events and current counters</td>
+</tr>
+<tr>
+<td>7. Fail safely</td>
+<td>What if one worker slows down or disappears?</td>
+<td>Timely-success measurements, not just happy-path speed</td>
+</tr>
+<tr>
+<td>8. Plan</td>
+<td>Given measured service and stated assumptions, what might we need?</td>
+<td>A worksheet, not a deployed cloud platform</td>
+</tr>
+</tbody>
+</table>
+<p>This is a teaching chain, <strong>not one fully integrated live request path</strong>.
+The benchmark serves the prediction model directly; it does not run retrieval,
+auction and a feedback lookup on every HTTP request. Lab 6 does not retrain
+the model automatically.</p>
+<p><strong>A number you can explain to a friend:</strong> if click probability is 0.02 and
+the bid is $1 per click, expected value is $0.02 per impression, or $20 per
+1,000 impressions. That does not promise a click, an invoice or $20 of real
+revenue. It is an expectation under those assumed inputs.</p>
+<p><strong>Choose one route.</strong> To understand, read the story and each lab's input/output
+first. To run everything, do section 1's environment setup, then jump to
+section 12's single runner. The individual commands are the alternative
+step-by-step route; do not run both routes into the same output folders.</p>
+<h2 id="0-first-understand-what-is-real">0. First understand what is real</h2>
+<table>
+<thead>
+<tr>
+<th>Real and measured</th>
+<th>Explicitly simulated or assumed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Criteo feature rows and historical binary click labels</td>
+<td>Candidate/user identities: row proxies, not identified real ads or people</td>
+</tr>
+<tr>
+<td>Logistic, MLP and DLRM-style model training on CPU and CUDA</td>
+<td>Query vectors: noisy versions of learned row representations</td>
+</tr>
+<tr>
+<td>FAISS CPU retrieval and exact-neighbor agreement</td>
+<td>CPC bids, quality, countries, frequency counts and conditional conversion probability</td>
+</tr>
+<tr>
+<td>CUDA PyTorch, CUDA ONNX Runtime, and local PyTorch HTTP serving</td>
+<td>Replica scaling and dollar prices in the architecture worksheet</td>
+</tr>
+<tr>
+<td>SQLite replay and actual slow/killed worker processes</td>
+<td>Historical clicks are not caused by the simulated auction</td>
+</tr>
+</tbody>
+</table>
+<p>No Azure resources, Kafka broker, TensorRT engine, Triton server, GPU fleet,
+or multi-node network were used. A provider appearing in an installed library
+does not mean its server or engine was executed.</p>
+<p>Criteo supplied <strong>click labels, not conversion labels</strong>. The sample is a
+consecutive prefix rather than a random population sample. Its click fraction
+is not a forecast of live CTR, and predicted probabilities are not established
+as calibrated production probabilities. Keep those limits in mind whenever
+money appears in an example.</p>
+<h2 id="1-prepare-the-windows-gpu-environment">1. Prepare the Windows GPU environment</h2>
+<p>The measured host has an Intel Core i9-14900KF, 32 logical processors, an RTX
+4090 with about 24 GiB VRAM, and NVIDIA driver 610.88. Python is 3.12.4.
+Training uses four CPU threads; serving workers use one each.</p>
+<p>Start from the repository root. Check the driver before installing packages:</p>
+<pre><code class="language-powershell">nvidia-smi
+python --version
+python -m venv .venv
+</code></pre>
+<p>These are the <strong>versions that actually worked on this host</strong>:</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m pip install &quot;torch==2.8.0&quot; --index-url https://download.pytorch.org/whl/cu128
+.\.venv\Scripts\python.exe -m pip install -e &quot;.[ml,retrieval,serve,export-gpu,dev,docs]&quot; &quot;numpy==2.2.6&quot; &quot;faiss-cpu==1.12.0&quot; &quot;onnxruntime-gpu==1.20.2&quot;
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -c &quot;import torch; assert torch.cuda.is_available(); print(torch.__version__, torch.cuda.get_device_name(0)); print(torch.ones(8,device='cuda').sum().item())&quot;
+</code></pre>
+<p>The last line executes GPU work; a driver listing by itself would not prove
+PyTorch can use CUDA. PyTorch wheels include their matching CUDA runtime; this
+recipe did not require a separate CUDA Toolkit installation.</p>
+<p><strong>Do not install <code>export</code> and <code>export-gpu</code> together.</strong> They select CPU and GPU
+distributions that share the same <code>onnxruntime</code> import namespace. If switching,
+uninstall the other runtime distribution first. The GPU distribution also
+supports CPU execution, so it can produce both comparison runs.</p>
+<p>There were real setup failures worth documenting: PyTorch 2.11 failed to load
+<code>c10.dll</code>; ONNX Runtime GPU 1.26.0, 1.23.2 and 1.21.0 failed during native import;
+FAISS 1.16.0 crashed during HNSW preparation. The versions above resolved those
+observed failures. This establishes a working combination, not a diagnosis of
+every upstream cause or a claim that those releases fail everywhere.</p>
+<p>Recorded NumPy versions: CPU training <strong>2.2.6</strong>, CUDA training <strong>2.2.6</strong>, CPU serving <strong>2.2.6</strong>, CUDA serving <strong>2.2.6</strong>. Each report records its own environment. The
+<a href="../recordings/rtx4090-20261204/requirements-windows-gpu.txt">package snapshot</a> describes the final
+environment, not every earlier failed attempt. New runs can produce different
+weights and timings.</p>
+<h2 id="2-download-and-trace-the-input-data">2. Download and trace the input data</h2>
+<p>Review <a href="https://ailab.criteo.com/kaggle-contest-dataset-now-available-academic-use/">Criteo's original release terms</a>
+before downloading. These examples and data-derived adaptations retain
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>:
+attribute Criteo, preserve noncommercial/share-alike terms, and do not infer
+permission for production use from this tutorial.</p>
+<p>Create a new run name so frozen evidence is never overwritten:</p>
+<pre><code class="language-powershell">$run = &quot;rtx4090-&quot; + (Get-Date -Format &quot;yyyyMMdd-HHmmss&quot;)
+$data = &quot;.\data\criteo-$run&quot;
+$root = &quot;.\artifacts\$run&quot;
+$env:OMP_NUM_THREADS = &quot;4&quot;
+$env:MKL_NUM_THREADS = &quot;4&quot;
+$env:OPENBLAS_NUM_THREADS = &quot;4&quot;
+.\.venv\Scripts\python.exe -m adtech_lab.criteo_experiment download --rows 100000 --output $data
+</code></pre>
+<p><strong>Input:</strong> a public compressed Criteo archive. <strong>Process:</strong> stream past its
+unlabeled test member, then retain exactly 100,000 labeled training rows.
+<strong>Outputs:</strong> <code>train.txt</code> and <code>source.json</code> inside <code>$data</code>.</p>
+<pre><code class="language-json">{
+  &quot;rows&quot;: 100000,
+  &quot;sample_bytes&quot;: 24328072,
+  &quot;compressed_bytes_read&quot;: 541173760,
+  &quot;sample_sha256&quot;: &quot;60f36a031bfe6f8ed9d9afeb5fdb4421091e98f3e1df236f38f18808d0493802&quot;,
+  &quot;full_archive_checksum_verified&quot;: false
+}
+</code></pre>
+<p>The downloader transferred much more than the retained sample because it had
+to stream past the test member. It caps compressed transfer at 1 GiB.
+The SHA-256 receipt identifies the saved prefix. It does <strong>not</strong> verify the
+complete archive MD5 or the final gzip CRC; the complete archive was not read.</p>
+<p>Each row contains one binary label, 13 numeric features, and 26 categorical
+features. Original column semantics are anonymized. Missing numeric values are
+encoded as zero, numeric transforms are fitted on training rows only, and
+categorical values are deterministically hashed into field-specific embeddings.</p>
+<p>Here is one actual held-out input, not a fabricated feature example:</p>
+<pre><code class="language-json">{
+  &quot;source_row_1_based&quot;: 80001,
+  &quot;observed_click&quot;: 0,
+  &quot;record&quot;: {
+    &quot;dense&quot;: [
+      0.0,
+      3.0,
+      14.0,
+      16.0,
+      7744.0,
+      27.0,
+      17.0,
+      17.0,
+      150.0,
+      0.0,
+      6.0,
+      0.0,
+      16.0
+    ],
+    &quot;categorical&quot;: [
+      &quot;05db9164&quot;,
+      &quot;09e68b86&quot;,
+      &quot;55662c2a&quot;,
+      &quot;fdfa42c7&quot;,
+      &quot;25c83c98&quot;,
+      &quot;7e0ccccf&quot;,
+      &quot;0dbf2675&quot;,
+      &quot;0b153874&quot;,
+      &quot;a73ee510&quot;,
+      &quot;753998f6&quot;,
+      &quot;88196a93&quot;,
+      &quot;73ec8601&quot;,
+      &quot;1211c647&quot;,
+      &quot;07d13a8f&quot;,
+      &quot;36721ddc&quot;,
+      &quot;30d956c5&quot;,
+      &quot;e5ba7672&quot;,
+      &quot;5aed7436&quot;,
+      &quot;cd11c728&quot;,
+      &quot;a458ea53&quot;,
+      &quot;d2c76b5b&quot;,
+      &quot;c9d4222a&quot;,
+      &quot;32c7478e&quot;,
+      &quot;d6b4eb86&quot;,
+      &quot;9d93af03&quot;,
+      &quot;7169cb16&quot;
+    ]
+  }
+}
+</code></pre>
+<p>The publisher deliberately retains only three attributed raw-feature examples.
+The full dataset, trained weights, full prediction CSVs, complete 64-row serving
+fixture, vectors and database remain in ignored local folders.</p>
+<h2 id="3-lab-1-learn-the-probability-of-a-click">3. Lab 1: learn the probability of a click</h2>
+<p><a href="lab1-training.svg"><img alt="Lab 1 workflow: split real rows, train on 80K, and evaluate on a separate 20K holdout" src="lab1-training.svg" /></a></p>
+<p><strong>Goal:</strong> given the 39 features of an impression, estimate <code>P(click | features)</code>.</p>
+<p><strong>Think of it as learning from marked homework.</strong> Each past impression has
+features and a known answer: click (1) or no click (0). Training adjusts the
+recipe using the training pages; the holdout pages check whether it learned
+something useful instead of merely memorizing those pages.</p>
+<p><strong>Input:</strong> first 80,000 rows for training, final 20,000 for holdout. This is a
+row-order split, not a verified time split. <strong>Output:</strong> three model checkpoints,
+20,000-row holdout prediction CSVs, metrics, preprocessing and hash receipts.</p>
+<pre><code class="language-powershell">foreach ($device in @(&quot;cpu&quot;, &quot;cuda&quot;)) {
+    .\.venv\Scripts\python.exe -m adtech_lab.criteo_experiment run --data $data --output &quot;$root\training-$device&quot; --device $device --buckets 4096 --embedding-dim 16 --epochs 5 --batch-size 512 --threads 4 --iterations 1000 --warmup 100 --seed 42
+}
+</code></pre>
+<p>The logistic model combines numeric weights and one learned scalar per hashed
+category. The MLP concatenates numeric features and category embeddings, then
+uses nonlinear hidden layers. The DLRM-style model adds pairwise feature
+interactions. All use Adam, learning rate 0.001, five epochs and float32.</p>
+<p>An <strong>epoch</strong> is one pass through training data; a <strong>batch</strong> is the group used for
+one optimizer update. The holdout labels never update the weights or numeric
+normalization. A checkpoint stores both weights and preprocessing, so serving
+can apply the same transformations.</p>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Model</th>
+<th>Train seconds</th>
+<th>Holdout AUC</th>
+<th>Log loss</th>
+<th>Batch-1 forward p50 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>logistic</td>
+<td>2.70</td>
+<td>0.7708</td>
+<td>0.4564</td>
+<td>0.1743</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>mlp</td>
+<td>7.39</td>
+<td>0.7345</td>
+<td>0.5018</td>
+<td>0.1994</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>dlrm</td>
+<td>8.11</td>
+<td>0.7108</td>
+<td>0.5503</td>
+<td>0.2310</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>logistic</td>
+<td>2.18</td>
+<td>0.7708</td>
+<td>0.4564</td>
+<td>0.4781</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>mlp</td>
+<td>2.15</td>
+<td>0.7344</td>
+<td>0.5027</td>
+<td>0.3723</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>dlrm</td>
+<td>2.48</td>
+<td>0.7147</td>
+<td>0.5459</td>
+<td>0.4728</td>
+</tr>
+</tbody>
+</table>
+<p>AUC measures how well clicks rank above non-clicks: higher is better.
+Log loss measures the quality of predicted probabilities and penalizes confident
+mistakes: lower is better. More model complexity does not guarantee better
+generalization on this small, untuned prefix.</p>
+<p>Measured CPU/CUDA training-time ratios (above 1 means CUDA was faster): <strong>logistic: 1.24x</strong>; <strong>mlp: 3.43x</strong>; <strong>dlrm: 3.27x</strong>. These ratios describe this configuration and this single run.</p>
+<p>These are <strong>separately trained</strong> CPU/CUDA models with matching configurations,
+not the same weights moved between devices. The same seed does not promise
+bit-identical cross-device optimization. GPU kernels, minibatch transfers,
+launch overhead, and loss synchronization all contribute to training time.
+We used the logistic model downstream as an explicit teaching choice after
+seeing these holdout results, not as a new independent model-selection test.</p>
+<p>One real held-out prediction comparison:</p>
+<pre><code class="language-json">{
+  &quot;cpu&quot;: {
+    &quot;source_row_1_based&quot;: 80001,
+    &quot;predictions&quot;: {
+      &quot;logistic&quot;: 0.28870779275894165,
+      &quot;mlp&quot;: 0.11892494559288025,
+      &quot;dlrm&quot;: 0.6124013662338257
+    }
+  },
+  &quot;cuda&quot;: {
+    &quot;source_row_1_based&quot;: 80001,
+    &quot;predictions&quot;: {
+      &quot;logistic&quot;: 0.28870782256126404,
+      &quot;mlp&quot;: 0.11961094290018082,
+      &quot;dlrm&quot;: 0.7870434522628784
+    }
+  }
+}
+</code></pre>
+<p><strong>Teach it back:</strong> does a predicted <code>0.2</code> mean the label must be <code>1</code>?
+No. It is a probability estimate, not the historical answer. A single observed
+no-click does not by itself prove a 20% prediction wrong. Compare many held-out
+predictions using the metrics above.</p>
+<h2 id="4-lab-2-retrieve-100-candidates-instead-of-scoring-everything">4. Lab 2: retrieve 100 candidates instead of scoring everything</h2>
+<p><a href="lab2-retrieval.svg"><img alt="Lab 2 workflow: encode real rows on CPU or CUDA, search CPU FAISS indexes, and preserve the 100 returned row identities" src="lab2-retrieval.svg" /></a></p>
+<p><strong>Think of it as a library index.</strong> Before reading every book, find a short
+shelf of plausible matches. An embedding is a list of learned numbers used
+to compare rows; a nearest-neighbor index searches those lists quickly.</p>
+<p><strong>Input:</strong> all 100,000 feature rows and the CPU-trained MLP checkpoint.
+<strong>Process:</strong> take its 64-dimensional penultimate-layer activations, normalize
+them, generate 10,000 seeded noisy row-proxy queries, and compare FAISS exact
+inner-product search with HNSW approximate search.
+<strong>Output:</strong> 100 candidate row indices per query, recall/latency reports and local
+vector/index files. The first query's exact returned IDs feed Lab 3.</p>
+<pre><code class="language-powershell">foreach ($device in @(&quot;cpu&quot;, &quot;cuda&quot;)) {
+    .\.venv\Scripts\python.exe -m adtech_lab.real_data_labs --data $data --training &quot;$root\training-cpu&quot; --output &quot;$root\$device&quot; --stage prepare --device $device
+}
+</code></pre>
+<p>This preparation command also executes Labs 3, 4 and 6. The CUDA path uses CUDA
+for MLP representation extraction and logistic ranking. <strong>FAISS search remains
+CPU on both paths</strong>; <code>faiss-cpu</code> is not a GPU index.</p>
+<table>
+<thead>
+<tr>
+<th>Encoder</th>
+<th>CPU index</th>
+<th>Encode seconds</th>
+<th>Recall@100</th>
+<th>Search p50 ms</th>
+<th>Search QPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>flat</td>
+<td>1.935</td>
+<td>1.0000</td>
+<td>0.662</td>
+<td>1390.8</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>hnsw-128</td>
+<td>1.935</td>
+<td>0.7356</td>
+<td>0.106</td>
+<td>9169.4</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>hnsw-256</td>
+<td>1.935</td>
+<td>0.8444</td>
+<td>0.194</td>
+<td>5045.7</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>flat</td>
+<td>1.979</td>
+<td>1.0000</td>
+<td>0.749</td>
+<td>1257.8</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>hnsw-128</td>
+<td>1.979</td>
+<td>0.7354</td>
+<td>0.102</td>
+<td>9658.3</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>hnsw-256</td>
+<td>1.979</td>
+<td>0.8444</td>
+<td>0.190</td>
+<td>5142.0</td>
+</tr>
+</tbody>
+</table>
+<p>Recall@100 is the overlap with exhaustive nearest neighbors, not relevance,
+CTR or business lift. HNSW trades search work and memory for approximate
+agreement. The two HNSW settings construct independent graphs, so their
+differences are not an isolated same-graph search-budget experiment.</p>
+<p>The MLP is not a trained user/ad two-tower retrieval model. Queries and candidate
+identities are proxies, and the catalog contains both training and holdout rows.
+This lab demonstrates mechanics, not held-out real-ad retrieval quality.
+CPU/CUDA activations and approximate graph construction can yield slightly
+different shortlists; each pipeline preserves its own exact row identity.</p>
+<p><strong>Teach it back:</strong> does 99% recall mean 99% of people clicked? No. Here it means
+the approximate shortlist mostly agrees with exact vector search. The common
+mistake is treating search agreement as real-ad relevance.</p>
+<h2 id="5-lab-3-turn-predictions-and-bids-into-a-ranking">5. Lab 3: turn predictions and bids into a ranking</h2>
+<p><a href="lab3-ranking.svg"><img alt="Lab 3 workflow: score the retrieved rows with identical weights, combine CTR with simulated bids, and sort expected values" src="lab3-ranking.svg" /></a></p>
+<p><strong>Think of it as comparing expected earnings, not just popularity.</strong> An ad
+with twice the predicted click chance can still have lower expected value
+if its per-click bid is much smaller.</p>
+<p><strong>Input:</strong> those exact 100 retrieved rows, the same CPU-trained logistic weights
+on the selected device, and seeded simulated commercial fields.
+<strong>Process:</strong> predict CTR, then rank CPC candidates by expected CPM:</p>
+<pre><code class="language-text">expected dollars per 1,000 impressions = 1000 x P(click) x dollars per click
+</code></pre>
+<p>The factor 1,000 converts per-impression expected revenue into CPM units.
+It does not mean 1,000 clicks or 1,000 HTTP requests.</p>
+<pre><code class="language-json">{
+  &quot;cpu_pipeline_top_candidate&quot;: {
+    &quot;ad&quot;: {
+      &quot;ad_id&quot;: &quot;proxy-ad-021967&quot;,
+      &quot;bid_usd&quot;: 2.9390558790918897,
+      &quot;billing&quot;: &quot;cpc&quot;,
+      &quot;quality&quot;: 0.8805698509951765,
+      &quot;countries&quot;: [
+        &quot;US&quot;
+      ],
+      &quot;active&quot;: true,
+      &quot;remaining_budget_usd&quot;: 100.0,
+      &quot;frequency_cap&quot;: 5,
+      &quot;user_impressions&quot;: 0
+    },
+    &quot;p_ctr&quot;: 0.4654316008090973,
+    &quot;p_cvr_given_click&quot;: 0.1337803995913544,
+    &quot;expected_cpm_usd&quot;: 1367.9294826731268,
+    &quot;advertiser_value_per_impression_usd&quot;: 3.1132812769342393
+  },
+  &quot;source_row_1_based&quot;: 21968,
+  &quot;worked_expected_cpm&quot;: 1367.9294826731268
+}
+</code></pre>
+<p><strong>Output:</strong> the full sorted candidate list with source-row mapping, predictions,
+bids, quality and expected values. Check the Lab 3 input/output links below to
+trace any candidate back to its exact original row index.</p>
+<p>The conditional conversion probability is sampled, not learned from Criteo.
+It does not affect the CPC ranking objective here. Advertiser conversion value
+is a different objective from platform CPC revenue. These dollar values are
+illustrative mechanics, not measured earnings or proof of calibration.</p>
+<p><strong>Teach it back:</strong> if probability doubles and the CPC bid halves, what happens
+to expected CPM? It stays the same: their product is unchanged. Do not mix
+dollars per click with dollars per 1,000 impressions.</p>
+<h2 id="6-lab-4-eligibility-quality-and-an-auction-price">6. Lab 4: eligibility, quality and an auction price</h2>
+<p><a href="lab4-auction.svg"><img alt="Lab 4 workflow: check eligibility, order by quality-adjusted value, and return a winner and price or no fill" src="lab4-auction.svg" /></a></p>
+<p><strong>Think of it as a race with entry rules.</strong> A fast runner who is not eligible
+cannot win. Ranking comes first; checking country, budget and frequency rules
+can remove its apparent leader. Pricing is then a separate question.</p>
+<p><strong>Input:</strong> Lab 3's unchanged ranked candidates. <strong>Process:</strong> reject inactive ads,
+wrong-country ads, exhausted budgets, frequency-capped ads and below-floor ads.
+Order remaining candidates by <code>expected_CPM x quality^exponent</code>.</p>
+<p>For second price with exponent 1 and zero score increment, the unbounded
+threshold is <code>runner_score / winner_quality</code>. The implementation applies the
+CPM floor and never charges more than the winner's unadjusted expected CPM.</p>
+<pre><code class="language-json">{
+  &quot;cpu_pipeline&quot;: {
+    &quot;eligible_count&quot;: 61,
+    &quot;winner&quot;: &quot;proxy-ad-021967&quot;,
+    &quot;winner_expected_cpm&quot;: 1367.9294826731268,
+    &quot;winner_quality&quot;: 0.8805698509951765,
+    &quot;runner_expected_cpm&quot;: 827.0391651647541,
+    &quot;runner_quality&quot;: 0.8812660735353262,
+    &quot;first_price_cpm&quot;: 1367.9294826731268,
+    &quot;second_price_cpm&quot;: 827.6930636689143,
+    &quot;no_fill_winner&quot;: null
+  }
+}
+</code></pre>
+<p><strong>Output:</strong> winner, clearing eCPM, eligible count and rejection reasons for
+first-price, second-price, no-quality and deliberately no-fill cases.
+Rejection flags can overlap, so summing flag counts need not equal rejected ads.</p>
+<p>An eligible winner can differ from the highest original ranking candidate.
+These are snapshot budget checks, not atomic budget reservations or pacing.
+The eCPM price is an educational conversion, not actual CPC settlement.
+Auction rules run on CPU: moving ordinary business checks to CUDA is not the goal.</p>
+<p><strong>Teach it back:</strong> must the highest Lab 3 score win? No; it can be ineligible,
+and quality can change ordering. If nobody qualifies, <code>winner: null</code> is the
+correct no-fill result, not a reason to invent a winner.</p>
+<h2 id="7-lab-5-serve-the-same-model-on-cpu-and-gpu">7. Lab 5: serve the same model on CPU and GPU</h2>
+<p><a href="lab5-serving.svg"><img alt="Lab 5 diagram: separate PyTorch resident, ONNX host I/O, and end-to-end HTTP timing boundaries" src="lab5-serving.svg" /></a></p>
+<p><strong>Think of it as opening a counter around the recipe.</strong> The model does the
+calculation; the service must also receive a request, check its shape, wait
+for a worker and send the answer back. A faster calculator does not remove
+the counter's other work.</p>
+<p>Now isolate <strong>inference placement</strong>, not training: both pipelines load exactly
+the same CPU-trained logistic checkpoint. The CUDA-trained models from Lab 1
+remain a separate training comparison.</p>
+<p><strong>Input:</strong> held-out rows 80,001 through 80,064, in batches 1, 8, 32 and 64.
+<strong>Outputs:</strong> exported ONNX, parity checks, model-forward timings, real HTTP
+request/response samples and worker cleanup receipts.</p>
+<pre><code class="language-powershell">foreach ($device in @(&quot;cpu&quot;, &quot;cuda&quot;)) {
+    .\.venv\Scripts\python.exe -m adtech_lab.real_data_labs --data $data --training &quot;$root\training-cpu&quot; --output &quot;$root\$device&quot; --stage serve --device $device --onnx-provider $device --base-port 19380
+}
+</code></pre>
+<h3 id="three-different-timing-boundaries">Three different timing boundaries</h3>
+<p>PyTorch model-forward measurements use preprocessed resident tensors, 100 warmup
+calls, 1,000 timed calls and CUDA synchronization. They include sigmoid here,
+unlike Lab 1's logits-forward timing. They exclude parsing, feature transforms,
+network and queues.</p>
+<p>ONNX <code>session.run</code> uses host NumPy inputs and returns host outputs, including
+host/device copies when using CUDA. It is not a pure GPU-kernel or resident
+I/O-binding comparison. Numerical parity is checked at each batch size.</p>
+<p>HTTP uses the PyTorch service on loopback, with preprocessing, queueing,
+serialization and client scheduling included. Four ten-second trials offer
+40 requests per second, one for each batch size. Fixed payload reuse is not a
+production traffic distribution or a dynamic-batch-fill experiment.</p>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Boundary</th>
+<th>Batch</th>
+<th>p50 ms</th>
+<th>p99 ms</th>
+<th>Examples/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>PyTorch resident</td>
+<td>1</td>
+<td>0.1868</td>
+<td>0.2616</td>
+<td>5235.1</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>PyTorch resident</td>
+<td>8</td>
+<td>0.2204</td>
+<td>0.3596</td>
+<td>35034.9</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>PyTorch resident</td>
+<td>32</td>
+<td>0.2263</td>
+<td>0.3655</td>
+<td>135858.5</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>PyTorch resident</td>
+<td>64</td>
+<td>0.2291</td>
+<td>0.3957</td>
+<td>269849.7</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>ONNX host I/O</td>
+<td>1</td>
+<td>0.0324</td>
+<td>0.0393</td>
+<td>29854.7</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>ONNX host I/O</td>
+<td>8</td>
+<td>0.0333</td>
+<td>0.0463</td>
+<td>230475.8</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>ONNX host I/O</td>
+<td>32</td>
+<td>0.0354</td>
+<td>0.0726</td>
+<td>866288.4</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>ONNX host I/O</td>
+<td>64</td>
+<td>0.0466</td>
+<td>0.0654</td>
+<td>1332658.7</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>PyTorch HTTP</td>
+<td>1</td>
+<td>11.5356</td>
+<td>20.3623</td>
+<td>39.9</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>PyTorch HTTP</td>
+<td>8</td>
+<td>11.7506</td>
+<td>19.5851</td>
+<td>319.9</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>PyTorch HTTP</td>
+<td>32</td>
+<td>12.0324</td>
+<td>19.9469</td>
+<td>1278.8</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>PyTorch HTTP</td>
+<td>64</td>
+<td>13.0721</td>
+<td>20.6889</td>
+<td>2556.5</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>PyTorch resident</td>
+<td>1</td>
+<td>0.6480</td>
+<td>0.9077</td>
+<td>1526.0</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>PyTorch resident</td>
+<td>8</td>
+<td>0.5054</td>
+<td>0.8439</td>
+<td>14482.2</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>PyTorch resident</td>
+<td>32</td>
+<td>0.5819</td>
+<td>0.8368</td>
+<td>53614.6</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>PyTorch resident</td>
+<td>64</td>
+<td>0.5822</td>
+<td>0.8551</td>
+<td>106126.6</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>ONNX host I/O</td>
+<td>1</td>
+<td>0.3241</td>
+<td>0.4304</td>
+<td>3050.2</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>ONNX host I/O</td>
+<td>8</td>
+<td>0.3240</td>
+<td>0.4411</td>
+<td>24288.5</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>ONNX host I/O</td>
+<td>32</td>
+<td>0.3194</td>
+<td>0.5319</td>
+<td>98816.3</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>ONNX host I/O</td>
+<td>64</td>
+<td>0.3288</td>
+<td>0.6367</td>
+<td>188697.0</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>PyTorch HTTP</td>
+<td>1</td>
+<td>11.8989</td>
+<td>20.2567</td>
+<td>39.9</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>PyTorch HTTP</td>
+<td>8</td>
+<td>12.2798</td>
+<td>20.3182</td>
+<td>319.6</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>PyTorch HTTP</td>
+<td>32</td>
+<td>13.3395</td>
+<td>22.2343</td>
+<td>1279.4</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>PyTorch HTTP</td>
+<td>64</td>
+<td>14.8092</td>
+<td>33.3399</td>
+<td>2558.0</td>
+</tr>
+</tbody>
+</table>
+<p>The separate ONNX provider audit recorded these executed node events (profiling was outside the timed benchmark):</p>
+<pre><code class="language-json">{
+  &quot;CUDAExecutionProvider&quot;: 81
+}
+</code></pre>
+<p>Any CPU node events represent explicitly visible graph partitioning, not a claim that the whole graph ran on GPU. The timed session verifies that the requested provider initializes; no provider-level CPU fallback is silently accepted.</p>
+<p>For this tiny logistic model, batch-1 PyTorch median forward latency was <strong>0.1868 ms CPU</strong> and <strong>0.6480 ms CUDA</strong>. At the fixed 40 requests/s offer, observed batch-1 HTTP timely goodput was <strong>39.94 CPU</strong> versus <strong>39.93 CUDA requests/s</strong>. A low-rate trial cannot establish peak throughput. Interpret each timing boundary separately; do not generalize these results to larger models.</p>
+<h3 id="why-isnt-the-gpu-faster-are-these-results-correct">Why isn't the GPU faster? Are these results correct?</h3>
+<p><strong>Yes, these results are plausible for this tiny model and these small batches.
+They do not mean CPU and GPU performance is generally the same.</strong> Compare the
+actual measurements rather than just the similar request-throughput numbers:</p>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>CPU</th>
+<th>RTX 4090</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logistic inference, batch 1, median</td>
+<td>0.19 ms</td>
+<td>0.65 ms</td>
+</tr>
+<tr>
+<td>ONNX inference, batch 1, median</td>
+<td>0.03 ms</td>
+<td>0.32 ms</td>
+</tr>
+<tr>
+<td>HTTP inference, batch 1, median</td>
+<td>11.54 ms</td>
+<td>11.90 ms</td>
+</tr>
+<tr>
+<td>MLP training</td>
+<td>7.39 seconds</td>
+<td>2.15 seconds</td>
+</tr>
+<tr>
+<td>DLRM training</td>
+<td>8.11 seconds</td>
+<td>2.48 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>There are five important reasons to interpret this comparison carefully:</p>
+<ol>
+<li><strong>The logistic model does very little computation.</strong> Its numeric linear layer
+   and small embedding lookups do not provide the large parallel operations
+   that make a 4090 useful. Launching many small GPU kernels and synchronizing
+   can cost more than the work being accelerated. That is consistent with the
+   measured latency; we did not profile a complete breakdown of those costs.</li>
+<li><strong>The inference batches contain only 1 to 64 rows.</strong> A GPU benefits when enough
+   independent work can run together. These small batches need not amortize
+   launch overhead, even though the same GPU trains the MLP and DLRM-style model
+   faster. Training includes forward computation, gradients and optimizer work,
+   so its workload is different from one small inference.</li>
+<li><strong>The HTTP benchmark deliberately offers only 40 requests/second.</strong> If both
+   devices keep up, both return about 40 requests/second. That is the offered
+   traffic limit, <strong>not their maximum capacity</strong>. Similar achieved throughput
+   at this rate does not establish equal peak throughput.</li>
+<li><strong>Model execution is only part of HTTP latency.</strong> Compare sub-millisecond
+   model-forward time with the much larger HTTP latency in the table.
+   Preprocessing, Python, serialization, queues and scheduling also contribute.
+   Accelerating one small component cannot remove the rest; this run does not
+   separately attribute the HTTP overhead to each component.</li>
+<li><strong>The timing boundaries are different.</strong> PyTorch's resident-tensor benchmark
+   excludes CPU/GPU input transfers, but still includes launch/synchronization
+   overhead. ONNX's host-input/host-output CUDA benchmark includes transfers.
+   HTTP includes the service path. Do not explain all three measurements as
+   transfer overhead or treat them as equivalent GPU-kernel benchmarks.</li>
+</ol>
+<p>CUDA really executed: the provider audit above records actual CUDA node events,
+not merely an installed provider name. The inference result is not explained by
+a hidden fallback to CPU. Similar CPU/CUDA prediction values are also expected:
+moving the same weights between devices should preserve the predicted answer,
+not change its meaning.</p>
+<p><strong>Practical conclusion:</strong> the measured CPU path has lower single-request latency
+for this logistic model. The GPU already helps the larger training workloads,
+but this experiment does not establish an inference cost advantage for GPU.
+A GPU speedup is something to measure for a workload, not something to promise.</p>
+<h3 id="the-follow-up-we-actually-ran-more-work-then-more-traffic">The follow-up we actually ran: more work, then more traffic</h3>
+<p>Think of a CPU as a nearby fast clerk and the GPU as a large workshop. Sending one tiny job to the workshop can cost more than doing it locally. Sending a box of independent jobs can spread that setup cost. That is an analogy, not a measured breakdown of kernel costs.</p>
+<p>We reused the <strong>same CPU-trained logistic, MLP and DLRM checkpoints</strong> on both devices. These are larger existing inference workloads, not newly enlarged architectures. We supplied 4,096 distinct held-out source rows, rather than silently repeating 64 rows. Each batch has 3 resident trials, 20 warmups and 100 timed calls per trial. Batch order reverses on alternating trials; device order is not randomized. CPU uses four threads. Float32 weights, preprocessing and numerical prediction parity are checked.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Batch</th>
+<th>CPU p50 ms</th>
+<th>CUDA p50 ms</th>
+<th>CPU examples/s</th>
+<th>CUDA examples/s</th>
+<th>CUDA / CPU throughput</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>logistic</td>
+<td>1</td>
+<td>0.1793</td>
+<td>0.4929</td>
+<td>5457.8</td>
+<td>1935.8</td>
+<td>0.35x</td>
+</tr>
+<tr>
+<td>logistic</td>
+<td>8</td>
+<td>0.2134</td>
+<td>0.4844</td>
+<td>36410.8</td>
+<td>15880.3</td>
+<td>0.44x</td>
+</tr>
+<tr>
+<td>logistic</td>
+<td>32</td>
+<td>0.2126</td>
+<td>0.6122</td>
+<td>147444.4</td>
+<td>50807.1</td>
+<td>0.34x</td>
+</tr>
+<tr>
+<td>logistic</td>
+<td>64</td>
+<td>0.2167</td>
+<td>0.6374</td>
+<td>289676.6</td>
+<td>98402.6</td>
+<td>0.34x</td>
+</tr>
+<tr>
+<td>logistic</td>
+<td>256</td>
+<td>0.2268</td>
+<td>0.6355</td>
+<td>1097205.6</td>
+<td>383568.9</td>
+<td>0.35x</td>
+</tr>
+<tr>
+<td>logistic</td>
+<td>1024</td>
+<td>0.2623</td>
+<td>0.6506</td>
+<td>3829068.0</td>
+<td>1567366.9</td>
+<td>0.41x</td>
+</tr>
+<tr>
+<td>logistic</td>
+<td>4096</td>
+<td>0.4121</td>
+<td>0.6390</td>
+<td>9737265.0</td>
+<td>6371299.3</td>
+<td>0.65x</td>
+</tr>
+<tr>
+<td>mlp</td>
+<td>1</td>
+<td>0.1975</td>
+<td>0.3856</td>
+<td>4845.9</td>
+<td>2425.5</td>
+<td>0.50x</td>
+</tr>
+<tr>
+<td>mlp</td>
+<td>8</td>
+<td>0.2587</td>
+<td>0.3996</td>
+<td>30018.9</td>
+<td>19382.8</td>
+<td>0.65x</td>
+</tr>
+<tr>
+<td>mlp</td>
+<td>32</td>
+<td>0.2713</td>
+<td>0.4759</td>
+<td>111731.5</td>
+<td>64129.8</td>
+<td>0.57x</td>
+</tr>
+<tr>
+<td>mlp</td>
+<td>64</td>
+<td>0.2857</td>
+<td>0.4691</td>
+<td>210891.2</td>
+<td>129279.6</td>
+<td>0.61x</td>
+</tr>
+<tr>
+<td>mlp</td>
+<td>256</td>
+<td>0.4457</td>
+<td>0.4672</td>
+<td>550354.2</td>
+<td>524171.3</td>
+<td>0.95x</td>
+</tr>
+<tr>
+<td>mlp</td>
+<td>1024</td>
+<td>0.8030</td>
+<td>0.4673</td>
+<td>1177252.4</td>
+<td>2083117.2</td>
+<td>1.77x</td>
+</tr>
+<tr>
+<td>mlp</td>
+<td>4096</td>
+<td>2.7246</td>
+<td>0.4490</td>
+<td>1471365.8</td>
+<td>8684479.5</td>
+<td>5.90x</td>
+</tr>
+<tr>
+<td>dlrm</td>
+<td>1</td>
+<td>0.2347</td>
+<td>0.5134</td>
+<td>4116.7</td>
+<td>1753.5</td>
+<td>0.43x</td>
+</tr>
+<tr>
+<td>dlrm</td>
+<td>8</td>
+<td>0.3242</td>
+<td>0.5587</td>
+<td>23730.5</td>
+<td>12423.4</td>
+<td>0.52x</td>
+</tr>
+<tr>
+<td>dlrm</td>
+<td>32</td>
+<td>0.3587</td>
+<td>0.6022</td>
+<td>85516.2</td>
+<td>48171.5</td>
+<td>0.56x</td>
+</tr>
+<tr>
+<td>dlrm</td>
+<td>64</td>
+<td>0.4036</td>
+<td>0.6031</td>
+<td>153122.1</td>
+<td>97153.3</td>
+<td>0.63x</td>
+</tr>
+<tr>
+<td>dlrm</td>
+<td>256</td>
+<td>0.5905</td>
+<td>0.6047</td>
+<td>417985.8</td>
+<td>395949.6</td>
+<td>0.95x</td>
+</tr>
+<tr>
+<td>dlrm</td>
+<td>1024</td>
+<td>1.1460</td>
+<td>0.6023</td>
+<td>864111.0</td>
+<td>1599160.4</td>
+<td>1.85x</td>
+</tr>
+<tr>
+<td>dlrm</td>
+<td>4096</td>
+<td>4.2903</td>
+<td>0.6202</td>
+<td>933551.7</td>
+<td>6376983.1</td>
+<td>6.83x</td>
+</tr>
+</tbody>
+</table>
+<p><strong>mlp: first tested batch with higher CUDA examples/s = 1024</strong>; <strong>dlrm: first tested batch with higher CUDA examples/s = 1024</strong>. The table reports median trial p50 and median trial throughput. These use different summaries: throughput uses total measured time, not the reciprocal of p50. A first tested win is not a universal crossover, and an isolated win need not hold at every larger batch. Per-trial results and min/max throughput remain in the <a href="../recordings/rtx4090-20261204/inference-sweep/outputs.json">sweep output</a>; <a href="../recordings/rtx4090-20261204/inference-sweep/inputs.json">inputs and hashes</a> pin the workload.</p>
+<p><strong>Now put the workshop behind the web counter.</strong> We served the MLP through real loopback HTTP, one worker per point, one CPU thread per worker, batches 1/64, and 40/160/640 offered requests/s. The service contract still caps batches at 64; the 4,096-row resident test is not a supported HTTP request. Each point lasts only six seconds and runs once. A timely response means within 100 ms of its scheduled arrival; client admission drops and HTTP failures count against offered work.</p>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Batch</th>
+<th>Offered req/s</th>
+<th>Offered timely</th>
+<th>Timely req/s</th>
+<th>Success p99 ms</th>
+<th>Non-ok</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cpu</td>
+<td>1</td>
+<td>40</td>
+<td>100.0%</td>
+<td>39.9</td>
+<td>23.10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>cpu</td>
+<td>1</td>
+<td>160</td>
+<td>100.0%</td>
+<td>159.9</td>
+<td>16.52</td>
+<td>0</td>
+</tr>
+<tr>
+<td>cpu</td>
+<td>1</td>
+<td>640</td>
+<td>100.0%</td>
+<td>640.0</td>
+<td>4.32</td>
+<td>0</td>
+</tr>
+<tr>
+<td>cpu</td>
+<td>64</td>
+<td>40</td>
+<td>100.0%</td>
+<td>40.0</td>
+<td>26.51</td>
+<td>0</td>
+</tr>
+<tr>
+<td>cpu</td>
+<td>64</td>
+<td>160</td>
+<td>100.0%</td>
+<td>160.0</td>
+<td>31.31</td>
+<td>0</td>
+</tr>
+<tr>
+<td>cpu</td>
+<td>64</td>
+<td>640</td>
+<td>4.5%</td>
+<td>27.5</td>
+<td>1201.62</td>
+<td>2978</td>
+</tr>
+<tr>
+<td>cuda</td>
+<td>1</td>
+<td>40</td>
+<td>100.0%</td>
+<td>40.0</td>
+<td>22.82</td>
+<td>0</td>
+</tr>
+<tr>
+<td>cuda</td>
+<td>1</td>
+<td>160</td>
+<td>100.0%</td>
+<td>159.8</td>
+<td>17.02</td>
+<td>0</td>
+</tr>
+<tr>
+<td>cuda</td>
+<td>1</td>
+<td>640</td>
+<td>25.5%</td>
+<td>159.8</td>
+<td>875.51</td>
+<td>1746</td>
+</tr>
+<tr>
+<td>cuda</td>
+<td>64</td>
+<td>40</td>
+<td>100.0%</td>
+<td>39.9</td>
+<td>25.96</td>
+<td>0</td>
+</tr>
+<tr>
+<td>cuda</td>
+<td>64</td>
+<td>160</td>
+<td>100.0%</td>
+<td>160.0</td>
+<td>33.32</td>
+<td>0</td>
+</tr>
+<tr>
+<td>cuda</td>
+<td>64</td>
+<td>640</td>
+<td>4.2%</td>
+<td>26.6</td>
+<td>1352.76</td>
+<td>2971</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Read the two tables separately.</strong> More resident examples/s does not promise lower HTTP latency. Raw-feature preprocessing, Python, scheduling and queues still matter; this run does not attribute each component's cost. One request at batch 64 contains 64 examples. Do not compare its request rate to batch-1 examples/s. Success-only p99 can hide rejected work, so read timely fraction and non-ok counts beside it. These finite offered rates test load response, <strong>not certified saturation or maximum capacity</strong>.</p>
+<p>This is a shared Windows workstation, not an isolated benchmark host. Background applications, clocks and temperature were not controlled. Three short resident trials are not confidence intervals. No quantization, CUDA graphs, TensorRT or compiled/fused model optimization was tested. The result is a workload-specific observation, not a GPU purchase or cloud sizing recommendation.</p>
+<p><strong>Requests are not examples.</strong> At batch 64, one request contains 64 scored rows.
+Neither unit automatically equals 64 ad opportunities: an opportunity could
+require 100 candidate scores. Keep units consistent when comparing throughput.</p>
+<p>The service exposes <code>/health</code>, <code>/ready</code>, <code>/metrics</code> and <code>/predict</code>.
+A valid request has <code>{"records":[...]}</code>; each record has exactly 13 numeric
+and 26 categorical entries. Extra fields and invalid shapes fail validation.
+Overload can return 429, an unavailable worker 503, and a deadline 504.
+Prediction output contains probabilities and model version.</p>
+<p>To inspect an actual new batch-1 HTTP response yourself, in a separate terminal:
+open that terminal in the repository root and set its own <code>$root</code> variable.
+The recorded folder is shown here; substitute your fresh run's folder if needed.</p>
+<pre><code class="language-powershell">$root = &quot;.\artifacts\rtx4090-20261204&quot;
+.\.venv\Scripts\python.exe -m adtech_lab serve --checkpoint &quot;$root\training-cpu\ctr_logistic_cpu.pt&quot; --device cuda --host 127.0.0.1 --port 19390 --threads 1
+</code></pre>
+<p>Then in the terminal where <code>$root</code> is defined:</p>
+<pre><code class="language-powershell">$fixture = Get-Content &quot;$root\cuda\local-request-records.json&quot; -Raw | ConvertFrom-Json
+$body = @{ records = @($fixture.records[0]) } | ConvertTo-Json -Depth 10
+Invoke-RestMethod http://127.0.0.1:19390/ready
+Invoke-RestMethod http://127.0.0.1:19390/predict -Method Post -ContentType &quot;application/json&quot; -Body $body
+</code></pre>
+<p>Stop that manually started server with Ctrl+C. The experiment runner starts,
+checks readiness and stops its own workers automatically. Never expose this
+unauthenticated learning service publicly.</p>
+<p><strong>Teach it back:</strong> if both devices return 40 requests/s when offered 40,
+are their limits equal? We do not know. We supplied only 40. Compare response
+time, failures and timely work under the higher tested loads as well.</p>
+<h2 id="8-lab-6-replay-clicks-without-counting-duplicates">8. Lab 6: replay clicks without counting duplicates</h2>
+<p><a href="lab6-feedback.svg"><img alt="Lab 6 workflow: historical labels become deduplicated SQLite events and replay-safe counters" src="lab6-feedback.svg" /></a></p>
+<p><strong>Think of it as keeping receipts.</strong> Saving a receipt and updating your account
+balance are different operations. If a courier delivers the same receipt
+twice, you must not credit the balance twice. A click may even arrive before
+its matching impression in the replay.</p>
+<p><strong>Input:</strong> all 20,000 held-out observed click labels, wrapped in generated
+impression/click events. IDs and replay timestamps are simulated.
+<strong>Process:</strong> append to SQLite, deliver events in reverse order, consume in chunks,
+try duplicate appends, then run a second consumer.</p>
+<pre><code class="language-json">{
+  &quot;event_count&quot;: 24705,
+  &quot;totals&quot;: {
+    &quot;impressions&quot;: 20000,
+    &quot;clicks&quot;: 4705,
+    &quot;conversions&quot;: 0,
+    &quot;feature_keys&quot;: 20000
+  },
+  &quot;duplicate_append_insertions&quot;: 0,
+  &quot;second_consumer_new_applications&quot;: 0,
+  &quot;observed_click_rate&quot;: 0.23525,
+  &quot;sample_events&quot;: [
+    {
+      &quot;event_id&quot;: &quot;criteo-row-80001:impression&quot;,
+      &quot;impression_id&quot;: &quot;criteo-row-80001&quot;,
+      &quot;event_type&quot;: &quot;impression&quot;,
+      &quot;user_id&quot;: &quot;proxy-query-000000&quot;,
+      &quot;ad_id&quot;: &quot;proxy-ad-080000&quot;,
+      &quot;event_time&quot;: &quot;2026-12-04T05:06:54.679146+00:00&quot;,
+      &quot;schema_version&quot;: 1
+    },
+    {
+      &quot;event_id&quot;: &quot;criteo-row-80002:impression&quot;,
+      &quot;impression_id&quot;: &quot;criteo-row-80002&quot;,
+      &quot;event_type&quot;: &quot;impression&quot;,
+      &quot;user_id&quot;: &quot;proxy-query-000000&quot;,
+      &quot;ad_id&quot;: &quot;proxy-ad-080001&quot;,
+      &quot;event_time&quot;: &quot;2026-12-04T05:06:54.680146+00:00&quot;,
+      &quot;schema_version&quot;: 1
+    },
+    {
+      &quot;event_id&quot;: &quot;criteo-row-80003:impression&quot;,
+      &quot;impression_id&quot;: &quot;criteo-row-80003&quot;,
+      &quot;event_type&quot;: &quot;impression&quot;,
+      &quot;user_id&quot;: &quot;proxy-query-000000&quot;,
+      &quot;ad_id&quot;: &quot;proxy-ad-080002&quot;,
+      &quot;event_time&quot;: &quot;2026-12-04T05:06:54.681146+00:00&quot;,
+      &quot;schema_version&quot;: 1
+    },
+    {
+      &quot;event_id&quot;: &quot;criteo-row-80003:click&quot;,
+      &quot;impression_id&quot;: &quot;criteo-row-80003&quot;,
+      &quot;event_type&quot;: &quot;click&quot;,
+      &quot;user_id&quot;: &quot;proxy-query-000000&quot;,
+      &quot;ad_id&quot;: &quot;proxy-ad-080002&quot;,
+      &quot;event_time&quot;: &quot;2026-12-04T05:06:54.681146+00:00&quot;,
+      &quot;schema_version&quot;: 1
+    }
+  ]
+}
+</code></pre>
+<p><strong>Output:</strong> materialized impression/click/conversion counters, backlog,
+duplicate/replay audit and sample features.
+The event ID prevents duplicate appends; the materializer prevents replay from
+applying the same fact again. Reversed delivery exercises clicks arriving before
+their impression. A durable log and a materialized feature view solve different
+problems: appending alone does not make the feature view current.</p>
+<p>This lab runs on CPU and SQLite, not GPU and not Kafka. Historical labels are
+replayed regardless of which ad won the simulated auction. Online counters do
+not feed or retrain the static CTR model. A real update path would require
+point-in-time features, mature labels, fresh evaluation and controlled rollout.</p>
+<p><strong>Teach it back:</strong> should replaying the same event IDs double the counters?
+No. The saved duplicate/replay results should show no second application.
+Historical click replay also does not prove that our toy auction caused clicks.</p>
+<h2 id="9-lab-7-measure-what-happens-when-workers-misbehave">9. Lab 7: measure what happens when workers misbehave</h2>
+<p><a href="lab7-workers.svg"><img alt="Lab 7 workflow: start owned workers, run bounded fault scenarios, count timely work, and verify cleanup" src="lab7-workers.svg" /></a></p>
+<p><strong>Think of it as two checkout clerks.</strong> One can be alive but so slow that
+customers miss their deadline. Sending equal work to both is not always wise.
+A circuit breaker temporarily avoids a repeatedly failing counter; its
+rejections still count as customers we did not serve.</p>
+<p><strong>Input:</strong> one fixed held-out row and the same logistic checkpoint.
+<strong>Process:</strong> run one/two healthy workers, overload them, delay a worker, and
+actually terminate a worker with/without a circuit breaker.</p>
+<pre><code class="language-powershell">foreach ($device in @(&quot;cpu&quot;, &quot;cuda&quot;)) {
+    .\.venv\Scripts\python.exe -m adtech_lab.real_data_labs --data $data --training &quot;$root\training-cpu&quot; --output &quot;$root\$device&quot; --stage distribute --device $device --base-port 19380
+}
+</code></pre>
+<p>Each of eight scenarios lasts 15 seconds. Healthy runs offer 80 requests/s;
+overload offers 600. The slow worker sleeps 200 ms; worker termination occurs
+around second 6. Each worker has a 32-request queue; client concurrency is 64,
+timeout/deadline is 500 ms, and timely service means within 100 ms.</p>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Scenario</th>
+<th>Offered within 100 ms</th>
+<th>Timely req/s</th>
+<th>Success p99 ms</th>
+<th>Non-ok</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>one-healthy</td>
+<td>100.0%</td>
+<td>80.0</td>
+<td>17.04</td>
+<td>0</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>two-healthy</td>
+<td>100.0%</td>
+<td>80.0</td>
+<td>18.51</td>
+<td>0</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>one-overloaded</td>
+<td>79.5%</td>
+<td>472.6</td>
+<td>447.32</td>
+<td>977</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>two-overloaded</td>
+<td>84.6%</td>
+<td>503.1</td>
+<td>388.67</td>
+<td>747</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>slow-round-robin</td>
+<td>50.0%</td>
+<td>38.8</td>
+<td>19.55</td>
+<td>598</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>slow-least-loaded</td>
+<td>93.5%</td>
+<td>74.2</td>
+<td>352.63</td>
+<td>0</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>killed-no-breaker</td>
+<td>70.0%</td>
+<td>54.2</td>
+<td>19.91</td>
+<td>360</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>killed-breaker</td>
+<td>94.3%</td>
+<td>73.0</td>
+<td>18.57</td>
+<td>68</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>one-healthy</td>
+<td>100.0%</td>
+<td>80.0</td>
+<td>20.77</td>
+<td>0</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>two-healthy</td>
+<td>100.0%</td>
+<td>80.0</td>
+<td>24.92</td>
+<td>0</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>one-overloaded</td>
+<td>65.6%</td>
+<td>390.5</td>
+<td>568.34</td>
+<td>1715</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>two-overloaded</td>
+<td>23.6%</td>
+<td>140.7</td>
+<td>657.10</td>
+<td>3516</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>slow-round-robin</td>
+<td>50.0%</td>
+<td>38.7</td>
+<td>24.18</td>
+<td>598</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>slow-least-loaded</td>
+<td>93.5%</td>
+<td>73.4</td>
+<td>368.87</td>
+<td>0</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>killed-no-breaker</td>
+<td>70.0%</td>
+<td>54.2</td>
+<td>21.71</td>
+<td>360</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>killed-breaker</td>
+<td>94.4%</td>
+<td>73.1</td>
+<td>23.73</td>
+<td>67</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Output:</strong> outcomes for all offered work, successful-response latency,
+SLO goodput, sampled queues, fault evidence and owned-process cleanup.
+An SLO is a service-level objective; here the target is that 99% of offered
+requests succeed within 100 ms.</p>
+<p>A p99 computed only from successful responses can look fine while many requests
+fail or never enter the server. Read success fraction and timely goodput beside
+latency. Circuit drops count against availability. Least-loaded routing uses
+client-observed in-flight work, not an omniscient scheduler.</p>
+<p>Two CUDA workers share <strong>one physical RTX 4090</strong>. They are two processes, not
+two GPUs or two fault-independent hosts. These single short trials do not
+certify maximum capacity, sustained p99 or statistical superiority of a router.
+Queue depths are sampled; no automatic restart or failback is tested.</p>
+<p><strong>Teach it back:</strong> if ten customers succeed quickly but ninety are rejected,
+is a low success-only p99 enough? No. Check the fraction of all offered work
+completed within the deadline. Two counters in one building also do not
+protect against losing that building.</p>
+<h2 id="10-lab-8-reason-about-capacity-without-pretending-to-deploy">10. Lab 8: reason about capacity without pretending to deploy</h2>
+<p><a href="lab8-capacity.svg"><img alt="Lab 8 workflow: combine observed goodput with stated assumptions to calculate an illustrative capacity and cost worksheet" src="lab8-capacity.svg" /></a></p>
+<p><strong>Think of it as a staffing worksheet.</strong> If one clerk demonstrably serves a
+certain number of customers on time, divide demand by usable service to get
+an illustrative staffing count, then reserve room for failure. A spreadsheet
+cannot prove new clerks, GPUs or cloud machines scale independently.</p>
+<p><strong>Input:</strong> measured one-worker timely goodput, the sample click fraction, and
+explicitly assumed demand, headroom and prices.
+<strong>Process:</strong> local arithmetic, not cloud provisioning:</p>
+<pre><code class="language-text">active replicas = ceil(target requests/s / (observed timely requests/s x usable fraction))
+provisioned replicas = active replicas + reserve
+</code></pre>
+<pre><code class="language-powershell">foreach ($device in @(&quot;cpu&quot;, &quot;cuda&quot;)) {
+    .\.venv\Scripts\python.exe -m adtech_lab.real_data_labs --data $data --training &quot;$root\training-cpu&quot; --output &quot;$root\$device&quot; --stage design --device $device
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Observed device</th>
+<th>Timely req/s</th>
+<th>Illustrative active</th>
+<th>With reserve</th>
+<th>Assumed $/hour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>79.96</td>
+<td>18</td>
+<td>19</td>
+<td>$6.90</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>79.97</td>
+<td>18</td>
+<td>19</td>
+<td>$6.90</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Output:</strong> illustrative replica/cost worksheets, stream-volume arithmetic and
+Azure service mapping. The generic GPU calculator's 2,000 requests/s/GPU and
+all prices are assumptions, not measured RTX 4090 or Azure capacity.
+The CUDA worker's achieved goodput at 80 offered requests/s is likewise <strong>not</strong>
+a saturation ceiling or a basis for a GPU fleet purchase.</p>
+<p>Possible Azure equivalents include AKS compute, Blob/ADLS records, Event Hubs
+events, a low-latency feature store, model registry and Azure Monitor. Choosing
+those services, regions, quotas, failure domains and real prices requires a
+separate architecture/deployment task. No cloud login or API call was made.</p>
+<p><strong>Teach it back:</strong> does changing an assumed GPU rate from 2,000 to 4,000 make
+the GPU faster? No. It only changes a calculator input. Actual capacity and
+cloud price still need to be measured or quoted for the target system.</p>
+<h2 id="11-where-every-input-and-output-lives">11. Where every input and output lives</h2>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>CPU input</th>
+<th>CPU output</th>
+<th>CUDA-path input</th>
+<th>CUDA-path output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab1/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab1/outputs.json">outputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab1/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab1/outputs.json">outputs.json</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab2/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab2/outputs.json">outputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab2/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab2/outputs.json">outputs.json</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab3/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab3/outputs.json">outputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab3/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab3/outputs.json">outputs.json</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab4/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab4/outputs.json">outputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab4/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab4/outputs.json">outputs.json</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab5/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab5/outputs.json">outputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab5/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab5/outputs.json">outputs.json</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab6/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab6/outputs.json">outputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab6/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab6/outputs.json">outputs.json</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab7/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab7/outputs.json">outputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab7/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab7/outputs.json">outputs.json</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab8/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cpu/lab8/outputs.json">outputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab8/inputs.json">inputs.json</a></td>
+<td><a href="../recordings/rtx4090-20261204/cuda/lab8/outputs.json">outputs.json</a></td>
+</tr>
+</tbody>
+</table>
+<p>Each <code>inputs.json</code> states whether it contains the complete input, a specification
+plus local path, or a limited example. The publication does not disguise a
+three-row example as the full 64-row benchmark fixture.
+Each <code>outputs.json</code> carries the relevant recorded result. Large queue sample
+series are omitted from public reports; the full original reports remain local.</p>
+<pre><code class="language-text">data\criteo-&lt;run&gt;\                  raw rows + download receipt (local)
+artifacts\&lt;run&gt;\training-cpu\       CPU weights + full prediction CSVs (local)
+artifacts\&lt;run&gt;\training-cuda\      CUDA weights + full prediction CSVs (local)
+artifacts\&lt;run&gt;\cpu\lab2..lab8\      full CPU reports, vectors and database
+artifacts\&lt;run&gt;\cuda\lab2..lab8\     full CUDA-path reports and local inputs
+artifacts\&lt;run&gt;\inference-sweep\    resident trials + per-point full HTTP reports
+recordings\&lt;run&gt;\cpu\lab1..lab8\     scoped input/output evidence
+recordings\&lt;run&gt;\cuda\lab1..lab8\    scoped input/output evidence
+recordings\&lt;run&gt;\inference-sweep\   scoped sweep input/output JSON, if requested
+blog\gpu-ad-platform.md             this generated article
+blog\gpu-ad-platform.html           the offline browser version
+</code></pre>
+<h2 id="12-reproduce-the-complete-experiment">12. Reproduce the complete experiment</h2>
+<p>After reviewing the terms and installing the environment, this command downloads
+fresh data, trains on both devices, runs both connected pipelines sequentially
+to avoid self-contention, and publishes scoped evidence:</p>
+<pre><code class="language-powershell">$run = &quot;rtx4090-&quot; + (Get-Date -Format &quot;yyyyMMdd-HHmmss&quot;)
+.\scripts\run_gpu_labs.ps1 -RunId $run -InferenceSweep
+</code></pre>
+<p>For this complete-script route, run only the environment setup in section 1
+first; do not execute section 2's download or the individual lab commands.
+The script creates the data/output paths itself.</p>
+<p>Use the individual commands above <strong>or</strong> the complete script, not both with the
+same output folders. Fresh-run stages intentionally refuse to overwrite existing
+outputs. The script's explicit <code>-SkipDownload</code>, <code>-SkipTraining</code> and <code>-SkipPrepare</code>
+flags reuse completed prerequisites; they do not silently skip failed stages.
+Inspect partial results after a failure, preserve them under a named failed-run
+folder, and use fresh output for the affected stage.</p>
+<p><strong>Data provenance for this run:</strong> The December refresh copied the verified November <code>train.txt</code> and <code>source.json</code> into its fresh data folder, preserving the original download receipt, then ran with <code>-SkipDownload -InferenceSweep</code>. It did not download the archive again.
+For your own new run, put both verified files
+in <code>data\criteo-&lt;your-run-id&gt;</code> before using <code>-SkipDownload</code>; otherwise use the
+normal download route. An old download timestamp is not a new download claim.</p>
+<p>If training already exists and you want <strong>only</strong> the added inference experiment,
+use a fresh sweep directory (this does not rerun or overwrite the eight labs):</p>
+<pre><code class="language-powershell">$root = &quot;.\artifacts\rtx4090-20261204&quot;
+.\.venv\Scripts\python.exe -m adtech_lab.inference_sweep --training &quot;$root\training-cpu&quot; --data &quot;.\data\criteo-rtx4090-20261204\train.txt&quot; --output &quot;$root\inference-sweep-extra&quot;
+</code></pre>
+<p>To inspect the saved eight-lab evidence without starting a server:</p>
+<pre><code class="language-powershell">$evidence = &quot;.\recordings\rtx4090-20261204&quot;
+Get-Content &quot;$evidence\cpu\lab3\inputs.json&quot; -Raw
+Get-Content &quot;$evidence\cpu\lab3\outputs.json&quot; -Raw
+Get-Content &quot;$evidence\cuda\lab5\outputs.json&quot; -Raw
+</code></pre>
+<p>Read <code>inputs.json</code> as <strong>what we supplied</strong> and <code>outputs.json</code> as <strong>what happened</strong>.
+For example, find a candidate's ID in the Lab 3 output and use the source-row
+mapping to trace it back to the exact retrieved row. Keep the CPU and CUDA
+folders separate; a CUDA folder does not mean every stage inside used a GPU.</p>
+<p>Build the article and validate the code:</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe .\scripts\build_gpu_blog.py --evidence &quot;.\recordings\$run&quot;
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m ruff check src tests scripts
+Start-Process .\blog\gpu-ad-platform.html
+</code></pre>
+<p>The HTML has no remote scripts, fonts or stylesheets. It opens offline; local
+evidence links require the repository's accompanying <code>recordings</code> directory.
+The nine SVG diagrams use matching pastel process boxes and arrows, with
+decision and learning lanes in the overview. External references
+require internet. Print the HTML to save a reading copy.</p>
+<h2 id="what-this-experiment-teaches">What this experiment teaches</h2>
+<p>A GPU is a placement and workload decision, not an automatic speedup switch.
+Measure training, resident inference and end-to-end serving separately.
+Preserve row identity through retrieval and ranking. Keep probability and
+commercial units explicit. Test failures instead of reporting only happy-path
+latency. Finally, keep real observations, simulations and future deployment
+assumptions visibly separate.</p>
+<p>The next evidence needed for a production decision would be representative
+traffic, larger/tuned workloads, repeated sustained load trials, calibrated
+probabilities, actual target-cloud measurements and proper operational controls.
+None of those are implied by this local educational run.</p><footer>Evidence run: rtx4090-20261204. Criteo data-derived examples: CC BY-NC-SA 4.0. Original illustration. No remote assets or tracking.</footer></main></body></html>

@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lab 7 CPU distributed serving: eight real experiments with replicated PyTorch workers, complete request and response examples, QPS, p99, queues, slow workers, process failures, circuit breakers, and honest capacity boundaries.">
+  <title>Lab 7: Your CPU Distributed Serving Workshop</title>
+  <style>
+    :root { color-scheme: light; --ink: #153940; --muted: #466773; --paper: #fff; --canvas: #edf5f4; --line: #d2e3e0; --accent: #087b70; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font: 16px/1.65 system-ui, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+    a { color: #086657; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible, pre:focus-visible, .table-wrap:focus-visible { outline: 3px solid #b27103; outline-offset: 4px; }
+    header { background: #173d42; color: white; padding: 48px max(24px, calc((100vw - 1080px) / 2)); }
+    header p { max-width: 910px; color: #e0f0ed; }
+    header a { color: #b1ece0; }
+    h1 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.13; max-width: 960px; margin: 12px 0 22px; }
+    h2 { font-size: 1.8rem; line-height: 1.25; margin: 8px 0 18px; }
+    h3 { font-size: 1.2rem; margin: 26px 0 10px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 750; }
+    .tags, .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tag { border: 1px solid #599493; border-radius: 99px; padding: 4px 12px; font-size: .85rem; }
+    nav { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid var(--line); }
+    nav .links { display: flex; gap: 18px; max-width: 1130px; margin: auto; padding: 15px 24px; overflow-x: auto; }
+    nav a { flex: 0 0 auto; font-size: .9rem; font-weight: 700; text-decoration: none; }
+    main { max-width: 1128px; margin: auto; padding: 26px 24px 60px; min-width: 0; }
+    section { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 4vw, 38px); margin-bottom: 24px; min-width: 0; }
+    section > :last-child { margin-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 20px; background: #f3f8f7; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+    .card h3 { margin-top: 0; }
+    .callout { border-left: 4px solid var(--accent); background: #e7f5f1; padding: 16px 20px; margin: 20px 0; }
+    .warning { border-color: #ac6500; background: #fff5e6; }
+    .muted { color: var(--muted); font-size: .92rem; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; min-width: 650px; font-size: .93rem; }
+    .wide { min-width: 950px; }
+    caption { padding: 12px 14px; text-align: left; font-weight: 700; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: #e9f3f0; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tr.highlight { background: #eaf6f0; }
+    code { font: .89em/1.5 Consolas, "Courier New", monospace; background: #edf3f2; border-radius: 4px; padding: 2px 5px; }
+    pre { background: #162f35; color: #e6f4f0; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: .9rem; }
+    pre code { background: none; padding: 0; color: inherit; }
+    li { margin: 7px 0; }
+    .flow { margin: 20px 0; }
+    .flow span { padding: 10px 14px; border-radius: 8px; background: #e8f2ee; font-weight: 650; }
+    .flow b { color: var(--accent); }
+    details { border: 1px solid var(--line); border-radius: 10px; padding: 15px 18px; margin: 12px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { text-align: center; padding: 5px 24px 35px; color: var(--muted); }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } main { padding: 18px 12px; } header { padding: 35px 22px; } h2 { font-size: 1.5rem; } }
+    @media print {
+      body { background: white; font-size: 10pt; }
+      nav { display: none; }
+      header { padding: 18px; background: white; color: black; }
+      header p, header a { color: black; }
+      main { max-width: none; padding: 0; }
+      section { border: 0; padding: 15px 0; }
+      h2, h3 { break-after: avoid; }
+      tr, .callout { break-inside: avoid; }
+      pre { white-space: pre-wrap; background: #f4f4f4; color: black; }
+      table, .wide { min-width: 0; font-size: 8pt; }
+      th, td { padding: 6px; }
+      .table-wrap { overflow: visible; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Lab 07 / CPU office desktop / saved run 20261009</div>
+    <h1>Two workers. One deadline.<br>Failures included.</h1>
+    <p>Run copies of your trained model, send controlled traffic, then make one worker slow or terminate it. Learn why more workers, lower p99, and a green readiness response are not enough to prove a reliable ad-serving system.</p>
+    <div class="tags"><span class="tag">8 recorded experiments</span><span class="tag">36,000 offered requests</span><span class="tag">1 or 2 CPU workers</span><span class="tag">No GPU required</span></div>
+    <p><a href="lab6-cpu-walkthrough.html">Previous: CPU Lab 6</a> &middot; <a href="README.md">Project overview</a> &middot; <a href="labs/07-distributed/README.md">Lab 7 reference notes</a></p>
+  </header>
+  <nav aria-label="Distributed serving workshop sections"><div class="links">
+    <a href="#start">Start here</a><a href="#topology">Workers</a><a href="#input">Input</a><a href="#output">Output</a><a href="#results">Measurements</a><a href="#accounting">Count everything</a><a href="#slow">Slow worker</a><a href="#failure">Failed worker</a><a href="#queues">Queues</a><a href="#run">Run it</a><a href="#production">Real clusters</a><a href="#artifacts">Your files</a><a href="#practice">Practice</a>
+  </div></nav>
+  <main>
+    <div class="callout"><strong>GPU follow-up completed:</strong> <a href="blog/gpu-ad-platform.html">CPU/RTX 4090 worker-failure comparisons and input/output evidence</a>. This page preserves the October CPU recording. Two CUDA workers in the follow-up share one GPU, not two fault-independent hosts.</div>
+    <div class="callout"><strong>New real-data track:</strong> <a href="real-data-labs-walkthrough.html#lab7">Eight worker scenarios using the real-trained logistic checkpoint and a real input record</a>. Both recordings are same-host CPU experiments, not multi-GPU capacity measurements.</div>
+    <section id="start">
+      <div class="eyebrow">The question this lab answers</div>
+      <h2>Do requests still finish usefully when one replica is unhealthy?</h2>
+      <div class="grid">
+        <div class="card"><h3>What actually ran</h3><p>Eight fresh-worker experiments, each with a <strong>20-second arrival window</strong>. We compared one/two workers at 100 and 600 offered requests/s, round-robin/least-loaded routing with a 200 ms delay, and termination at second 8 with/without a circuit breaker.</p></div>
+        <div class="card"><h3>What did not run</h3><p><strong>GPU NOT RUN. Multi-node NOT RUN. No worker restart or failback.</strong> No Kubernetes, Azure deployment, model sharding, training collectives, or Lab 6 feature lookup was added. All replicas and the client shared this desktop.</p></div>
+      </div>
+      <div class="callout"><strong>The headline:</strong> two healthy workers at 100 offered requests/s delivered all 2,000 requests within 100 ms, with a <strong>28.01 ms successful-response p99</strong>. The slow and failure experiments expose the requests that this healthy result alone cannot describe.</div>
+      <h3 id="environment">Your existing CPU environment was reused</h3>
+      <p><strong>Windows 11, Python 3.12.10, 16 logical CPUs, NumPy 2.5.3, PyTorch 2.14.1+cpu</strong>; CUDA availability was false. Serving used FastAPI 0.142.2, Uvicorn 0.54.0, HTTPX 0.28.1, and psutil 7.2.2. No new package download or model training was needed for these experiments.</p>
+      <p>The distributed runner now recognizes a Windows virtual-environment launcher's child interpreter, checks that readiness belongs to its own process tree, and stops those owned processes during fault injection and cleanup. The existing <code>psutil</code> dependency is now also declared in the <code>serve</code> extra for a fresh installation.</p>
+      <p class="muted">Recorded 2026-10-10 03:01:05&ndash;03:04:44 UTC, or October 9 at 20:01&ndash;20:04 at UTC-07:00. There was one short trial per scenario, in the displayed order, not a repeated statistical study. These are recorded observations, not a capacity guarantee.</p>
+    </section>
+
+    <section id="topology">
+      <div class="eyebrow">01 / replication, not sharding</div>
+      <h2>Each worker owns a full copy of the same model</h2>
+      <pre tabindex="0"><code>ONE WINDOWS DESKTOP
+
+Fixed-rate HTTP client + educational load balancer
+                  |
+          choose ONE worker
+             /           \
+            v             v
+       Worker 0       Worker 1
+       FastAPI        FastAPI
+       queue &lt;= 32    queue &lt;= 32
+       1 active job   1 active job
+       full MLP       full MLP
+             \           /
+              probability
+
+All traffic uses 127.0.0.1.
+No request is broadcast to both workers. No failed request is retried.</code></pre>
+      <p>A <strong>replica</strong> is an independent copy that can answer a complete request. This is not two halves of one model, and it is not distributed training. Adding replicas may help throughput or process-failure tolerance, but they still share the host's CPU, memory bandwidth, operating system, and failure domain.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Fixed experimental settings"><table>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Recorded value</th><th scope="col">Why it matters</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Worker count / threads</th><td>1 or 2 / 1 PyTorch intra-op thread each</td><td>One inference queue consumer per worker; HTTP request handling is asynchronous.</td></tr>
+          <tr><th scope="row">HTTP batch</th><td>1 synthetic record</td><td>Request QPS equals example QPS here. It is not automatically ad-opportunity QPS with 100 candidates.</td></tr>
+          <tr><th scope="row">Client admission bound</th><td>64 active request tasks total</td><td>An arrival is counted as a drop if the client cannot admit it.</td></tr>
+          <tr><th scope="row">Server queue</th><td>32 waiting requests per worker</td><td>The active inference is separate from waiting queue depth.</td></tr>
+          <tr><th scope="row">Deadline / timeout</th><td>500 ms server wait; 0.5 s HTTPX timeout</td><td>Neither is the same as a 100 ms scheduled-arrival SLO.</td></tr>
+          <tr><th scope="row">Teaching service target</th><td>At least 99% of offered requests succeed within 100 ms</td><td>Includes failed, rejected, dropped, and late requests in the denominator.</td></tr>
+          <tr><th scope="row">Warmup / monitoring</th><td>One model-only batch-1 call before readiness; metrics polling roughly every 100 ms</td><td>Startup is outside the arrival window. HTTP connection startup is inside it. Monitoring can be delayed.</td></tr>
+        </tbody>
+      </table></div>
+      <details><summary>Why did the Windows launcher and server have different PIDs?</summary><p>For healthy worker 0, the launcher PID was <code>115560</code>, but <code>/ready</code> returned serving-interpreter PID <code>97204</code>. Both belonged to the same freshly created process tree. Comparing readiness only with the launcher PID would reject a healthy server; terminating only that launcher could leave the interpreter behind.</p><p>The runner retains process identities, discovers descendants, rejects readiness from an unowned process, and targets the owned tree. These numbers are <strong>historical evidence, not PIDs to terminate now</strong>. Ports are checked before launch, including Windows exclusive-bind semantics, and occupied ports are rejected rather than cleared by killing another process.</p></details>
+    </section>
+
+    <section id="input">
+      <div class="eyebrow">02 / the actual request</div>
+      <h2>The model input did not change when we added a worker</h2>
+      <p>We copied the already-trained Lab 5 MLP checkpoint, unchanged. It originally came from Lab 1's synthetic CTR training. It is <strong>not Lab 3's logistic CTR model</strong>, and no new model was trained for the recorded experiment.</p>
+      <p>The load generator repeatedly posted this complete batch-1 JSON body to a selected worker's <code>/predict</code>. The values are synthetic. The categorical strings are opaque tokens, not readable ad attributes, user identifiers, or labels.</p>
+      <pre tabindex="0"><code id="request-example">{
+  "records": [
+    {
+      "dense": [
+        3.686645919375572,
+        0.9608047098299575,
+        5.75719971444334,
+        6.96268180117052,
+        0.38634088068241007,
+        0.7392053605443378,
+        3.08897834380998,
+        1.9813083467160575,
+        2.6729930644799555,
+        1.1583030804684944,
+        6.549560674896609,
+        5.91677735774124,
+        2.903830413090462
+      ],
+      "categorical": [
+        "28",
+        "52",
+        "36",
+        "2c",
+        "2d",
+        "16",
+        "9",
+        "37",
+        "58",
+        "6",
+        "55",
+        "52",
+        "1b",
+        "3f",
+        "10",
+        "4b",
+        "46",
+        "23",
+        "6",
+        "61",
+        "2c",
+        "59",
+        "43",
+        "4d",
+        "4b",
+        "13"
+      ]
+    }
+  ]
+}</code></pre>
+      <p><strong>Contract:</strong> exactly 13 finite numeric dense values and 26 categorical strings or nulls per record. The service accepts 1&ndash;64 records per request; this lab used exactly one. There is no label, bid, auction result, or feedback counter in this payload.</p>
+      <div class="flow" aria-label="Unchanged preprocessing and model path"><span>Validate raw record</span><b aria-hidden="true">&rarr;</b><span>Saved normalization + hashing</span><b aria-hidden="true">&rarr;</b><span>MLP</span><b aria-hidden="true">&rarr;</b><span>Click probability</span></div>
+      <p>Dense preprocessing clamps negative values to zero, applies <code>log1p</code>, then uses saved training normalization. Categorical preprocessing uses field-prefixed hashing into the trained buckets; missing/empty values map to bucket 0. Replicas must share <em>both</em> weights and preprocessing, not just the same filename.</p>
+      <details><summary>Checkpoint identity and input reproducibility</summary><p>The source and copied checkpoint SHA256 are <code>c8c7bfc3701f6bd4317ed44cbeac0707d80b1c7d0c3d3cde1ccf28bdedf77cbb</code>. The checkpoint has 489,345 parameters; its architecture and earlier CPU microbenchmarks are explained in <a href="lab5-cpu-walkthrough.html#input">Lab 5</a>.</p><p>The HTTP <code>model_version</code> is only the filename. It does not prove content identity; the experiment manifest records the hash separately. Reuse the <a href="artifacts/lab7-cpu-office-20261009/request-batch-1.json">saved payload</a> when comparing predictions: generating a different-sized synthetic batch can change the first record's categories even with the same seed.</p></details>
+      <div class="callout warning"><strong>Lab 6 is a separate path:</strong> its 17.27% smoothed feature statistic is not this model's prediction. These workers do not query that SQLite database, and changing its counters does not alter this model's weights or input contract.</div>
+    </section>
+
+    <section id="output">
+      <div class="eyebrow">03 / what comes back</div>
+      <h2>A probability, a model label, and two server-side timings</h2>
+      <p>This is the complete first successful response saved for healthy worker 0 at port 8622 in the two-worker baseline. The same saved input produced the same probability on every worker's captured first successful response.</p>
+      <pre tabindex="0"><code id="response-example">{
+  "probabilities": [
+    0.017288653180003166
+  ],
+  "model_version": "ctr_mlp_cpu.pt",
+  "queue_ms": 0.06120000034570694,
+  "service_ms": 1.3299998827278614
+}</code></pre>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Prediction response field meanings"><table>
+        <thead><tr><th scope="col">Field</th><th scope="col">Read it as</th><th scope="col">Do not confuse it with</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">probabilities[0]</th><td>About <strong>1.7289%</strong> predicted click probability for this synthetic record.</td><td>Measured real-world CTR, auction value, calibration quality, or revenue.</td></tr>
+          <tr><th scope="row">model_version</th><td>The loaded checkpoint filename.</td><td>A content hash or a full model/feature schema release identifier.</td></tr>
+          <tr><th scope="row">queue_ms</th><td>Wait after record construction until this job starts.</td><td>Client scheduling delay, network time, or every queue in an ad platform.</td></tr>
+          <tr><th scope="row">service_ms</th><td>Thread dispatch, preprocessing, prediction, and result preparation; injected delay when enabled.</td><td>A model-only kernel benchmark or full end-to-end request latency.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Every successful load response was checked for the expected number of finite probabilities in [0,1]. The experiment also compared each worker's saved first successful probability with a local prediction from the exact checkpoint. It did not store every response body or prove model quality.</p>
+      <p class="muted">The timings above describe one request, not its p99. The servers used in the recording have stopped; these are saved results, not live endpoints.</p>
+    </section>
+
+    <section id="results">
+      <div class="eyebrow">04 / the measurements, including uncomfortable ones</div>
+      <h2>More replicas did not make every workload healthy</h2>
+      <p>Each row is one 20-second fixed-rate arrival window plus any client drain. Batch size is 1. Both slow-worker runs disabled circuit breaking to isolate the routing-policy change; both termination runs used round-robin to isolate the circuit change. Row links open the complete source reports.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Eight measured distributed serving scenarios"><table id="experiment-results" class="wide">
+        <caption>Successful QPS is not the same as on-time goodput; latency columns include only successes</caption>
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Offered req/s</th><th scope="col">Successes / offered</th><th scope="col">Success req/s</th><th scope="col">Goodput req/s</th><th scope="col">On-time %</th><th scope="col">p99 ms</th><th scope="col">Peak seen*</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/01-one-healthy/distributed.json">One healthy / 100</a></th><td>100</td><td>2000 / 2000</td><td>99.92</td><td>99.77</td><td>99.85%</td><td>29.26</td><td>7</td></tr>
+          <tr class="highlight"><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/02-two-healthy/distributed.json">Two healthy / 100</a></th><td>100</td><td>2000 / 2000</td><td>99.96</td><td>99.96</td><td>100.00%</td><td>28.01</td><td>2</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/03-one-high-load/distributed.json">One healthy / 600</a></th><td>600</td><td>1915 / 12000</td><td>93.82</td><td>0.10</td><td>0.02%</td><td>2722.85</td><td>32</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/04-two-high-load/distributed.json">Two healthy / 600</a></th><td>600</td><td>2106 / 12000</td><td>103.44</td><td>0.00</td><td>0.00%</td><td>2425.14</td><td>28</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/05-slow-round-robin/distributed.json">Slow / round-robin</a></th><td>100</td><td>1002 / 2000</td><td>48.93</td><td>48.78</td><td>49.95%</td><td>38.12</td><td>32</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/06-slow-least-loaded/distributed.json">Slow / least-loaded</a></th><td>100</td><td>1936 / 2000</td><td>95.00</td><td>92.89</td><td>94.65%</td><td>427.69</td><td>5</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/07-killed-no-circuit/distributed.json">Killed / no circuit</a></th><td>100</td><td>1400 / 2000</td><td>68.29</td><td>68.09</td><td>69.80%</td><td>46.40</td><td>4</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/08-killed-circuit/distributed.json">Killed / circuit</a></th><td>100</td><td>1888 / 2000</td><td>94.39</td><td>94.14</td><td>94.15%</td><td>34.73</td><td>6</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">*Largest reported per-worker lifetime queue peak, not the sum across workers. For live workers we captured the final cumulative peak; a terminated worker's last observed peak is only a lower bound. The 0.02% cell is rounded: the exact result was 2 timely requests out of 12,000.</p>
+      <h3>What the healthy comparisons establish</h3>
+      <p>At 100 req/s, one worker had three late successes; two had none. Both met the chosen 99% on-time target in these short runs. Because demand was fixed at 100 req/s, two workers could not deliver 200 req/s: that demand was never offered in this comparison. The small p99 difference is not evidence of a statistically established speedup.</p>
+      <h3>What happened at 600 offered req/s?</h3>
+      <p>The <strong>combined client-and-server experiment overloaded</strong>. The one-worker run dropped 10,056 arrivals at client admission and rejected 29 at the server. The two-worker run dropped 9,894 at client admission; its 2,106 HTTP successes were all late. That is why a throughput of 103.44 successful req/s still produced zero on-time goodput.</p>
+      <div class="callout warning"><strong>Do not call this the model's maximum QPS.</strong> Most arrivals never reached a worker. Client scheduling/admission was visibly limiting delivery; shared-host contention and other overheads were not isolated or profiled. Adding a worker did not solve that whole path. We tested two offered rates, not the exact capacity knee, and these CPU figures cannot size your RTX 4090.</div>
+      <details><summary>How can successful p99 exceed the 500 ms timeout?</summary><p>Latency starts at the <em>scheduled arrival</em>, before the client actually dispatches the HTTP request. A delayed client can begin that request much later. HTTPX applies timeouts to operations such as connecting, pool acquisition, reading, and writing; the server starts its own deadline only after parsing and constructing the record. Neither enforces an absolute 500 ms budget from the original scheduled arrival.</p><p>At high offered load, successful requests could therefore have multi-second scheduled-arrival latency without server deadline errors. This is exactly why the latency boundary is stated and why a production path needs a propagated original deadline.</p></details>
+    </section>
+
+    <section id="accounting">
+      <div class="eyebrow">05 / useful requests are the economic unit</div>
+      <h2>Account for every offered opportunity</h2>
+      <pre tabindex="0"><code>offered requests = validated successes + HTTP/transport errors + local drops
+validated successes = on-time successes + late successes
+
+successful QPS = validated successes / wall seconds including client drain
+SLO goodput    = on-time successes / that same wall time
+on-time %     = 100 * on-time successes / all offered requests
+
+Killed worker + circuit, actual counts:
+2000 offered = 1888 successes + 1 transport error + 111 timeouts
+1888 successes = 1883 on-time + 5 late
+on-time fraction = 1883 / 2000 = 94.15%
+goodput = 94.14057370381471 useful requests/s</code></pre>
+      <p>An open-loop schedule keeps offering demand when a server slows. It does not wait for the preceding response before generating the next arrival. The client still has a finite admission bound; those drops remain in the report rather than disappearing.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Complete nonbaseline outcome counts"><table id="outcome-results" class="wide">
+        <caption>Mutually exclusive client outcomes for the six stress/fault runs; each row sums to offered requests</caption>
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Valid HTTP 200</th><th scope="col">HTTP 429</th><th scope="col">HTTP 504</th><th scope="col">Client timeout</th><th scope="col">Transport error</th><th scope="col">Admission drop</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One healthy / 600</th><td>1915</td><td>29</td><td>0</td><td>0</td><td>0</td><td>10056</td></tr>
+          <tr><th scope="row">Two healthy / 600</th><td>2106</td><td>0</td><td>0</td><td>0</td><td>0</td><td>9894</td></tr>
+          <tr><th scope="row">Slow / round-robin</th><td>1002</td><td>33</td><td>309</td><td>656</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">Slow / least-loaded</th><td>1936</td><td>0</td><td>5</td><td>59</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">Killed / no circuit</th><td>1400</td><td>0</td><td>0</td><td>599</td><td>1</td><td>0</td></tr>
+          <tr><th scope="row">Killed / circuit</th><td>1888</td><td>0</td><td>0</td><td>111</td><td>1</td><td>0</td></tr>
+        </tbody>
+      </table></div>
+      <p>HTTP 429 means the server queue was full. HTTP 504 is a server deadline response. A client timeout may happen before such a response is received, or during connection to a dead worker. Transport errors are other connection/request failures. Neither successful-only p99 nor attempted-HTTP p99 includes an immediate local drop as a fast prediction. No circuit-open drops, invalid responses, or HTTP 503 outcomes occurred in these eight recordings.</p>
+      <details><summary>Why not add server timeout counters to client timeout counts?</summary><p>They can describe the same requests. In slow round-robin, the server reported 965 deadline timeouts; the client observed 309 HTTP 504 responses plus 656 timeouts, also 965. Adding the server's 965 again would double-count failure. The mutually exclusive client outcomes already account for the 998 failed slow-worker requests, including 33 HTTP 429 rejections.</p></details>
+      <details><summary>How does this connect to ad-platform value?</summary><p>A prediction that misses the auction deadline may be economically useless even when its HTTP status is 200. Goodput counts timely predictions rather than merely completed computation. It still does not measure revenue, model lift, calibration, eligibility, or actual auction wins; those require the earlier stages and controlled business evaluation.</p></details>
+    </section>
+
+    <section id="slow">
+      <div class="eyebrow">06 / slow but alive is its own failure mode</div>
+      <h2>A green worker can consume nearly half your opportunities</h2>
+      <p>Only worker 0 received a nominal <strong>200 ms asynchronous delay before each inference</strong>. This is a controlled delay injection, not a measured CPU throttle, GPU fault, or hardware diagnosis. Timer granularity and scheduling affect the actual delay. Both workers remained reachable and reported <code>ready=true</code> after these runs.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Slow-worker routing and results"><table id="slow-results">
+        <caption>Same 100 req/s, 200 ms delay, queue limit, timeout, and disabled circuit; only routing changed</caption>
+        <thead><tr><th scope="col">Policy</th><th scope="col">Sent to slow / fast</th><th scope="col">Slow succeeded / failed</th><th scope="col">On-time / offered</th><th scope="col">Slow queue peak</th><th scope="col">Slow ready at end</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Round-robin</th><td>1000 / 1000</td><td>2 / 998</td><td>999 / 2000</td><td>32</td><td>true</td></tr>
+          <tr class="highlight"><th scope="row">Least-loaded</th><td>107 / 1893</td><td>43 / 64</td><td>1893 / 2000</td><td>5</td><td>true</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Round-robin</strong> alternates available endpoints, regardless of their current work. It sent about 50 requests/s to a worker whose nominal 200 ms serial delay suggests only roughly 5 jobs/s before other overhead. A longer queue cannot make that arrival/service mismatch sustainable.</p>
+      <p><strong>Least-loaded</strong> chooses the lowest <em>client-observed number of in-flight requests</em>, rotating ties. Slow requests remain in flight longer, so more later arrivals go to the fast worker. It does not read GPU utilization, server queue depth, model cost, or a predicted completion time.</p>
+      <div class="callout"><strong>The p99 trap, measured:</strong> round-robin's successful p99 was only <strong>38.12 ms</strong>, because almost all slow-worker requests failed and disappeared from the successful-latency population. Least-loaded returned more slow successes, so its successful p99 rose to <strong>427.69 ms</strong> while on-time delivery improved from <strong>49.95% to 94.65%</strong>. The lower p99 was not the healthier system.</div>
+      <p>Least-loaded was a substantial improvement, <strong>not a complete fix</strong>: 64 requests failed and 43 succeeded too late. It still missed the chosen 99% on-time target. A latency-unaware failure breaker also cannot recognize every bad 200 response; an HTTP success that arrives too late resets this implementation's failure streak.</p>
+      <details><summary>Why can in-flight routing still send work to a saturated worker?</summary><p>Client in-flight counts are only a local proxy. A timeout reduces that count even if inference is still running. Other clients, different batch costs, network delays, and queued work are invisible to this one client's selection rule. Production outlier detection and admission need signals tied to latency, remaining deadline, saturation, and actual backend capacity.</p></details>
+    </section>
+
+    <section id="failure">
+      <div class="eyebrow">07 / the process really was terminated</div>
+      <h2>A circuit breaker improved failover, but did not erase the outage</h2>
+      <p>Worker 0's owned serving process tree was terminated at second 8 of each 20-second run. Worker 1 remained ready. These were actual process terminations on this Windows desktop, not synthetic HTTP 503 responses. The failed worker was <strong>not restarted</strong>.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Worker termination and circuit comparison"><table id="failure-results">
+        <thead><tr><th scope="col">Circuit threshold</th><th scope="col">Actual fault callback, s</th><th scope="col">Worker 0 sent / failed</th><th scope="col">Worker 1 successes</th><th scope="col">On-time / offered</th><th scope="col">Open counter</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0: disabled</th><td>8.000432</td><td>1000 / 600</td><td>1000</td><td>1396 / 2000</td><td>0</td></tr>
+          <tr class="highlight"><th scope="row">3 failures</th><td>8.001958</td><td>512 / 112</td><td>1488</td><td>1883 / 2000</td><td>37</td></tr>
+        </tbody>
+      </table></div>
+      <p>Without the breaker, round-robin continued assigning half the traffic to the terminated worker. With the breaker, three consecutive failures made that endpoint temporarily unavailable to selection for <strong>two seconds</strong>. New arrivals could then use the survivor. There is no retry of an already failed request.</p>
+      <p>Both runs got 400 successful responses from worker 0 before termination. The breaker reduced its eventual failures from 600 to 112 and raised on-time delivery from 69.80% to 94.15%. That is real protection, but it did not satisfy the 99% target.</p>
+      <details><summary>Why 112 failures when the threshold was only three?</summary><p>The first failures take time to return, so more requests can already be in flight. Opening the circuit does not cancel those requests. Additional groups of three in-flight failures can increment the open counter and extend the unavailable-until time again. After cooldown, the endpoint becomes eligible for ordinary routing; there is no single-probe half-open state or separate health-confirmed recovery.</p><p>Consequently, <strong>37 open-counter increments do not mean 37 distinct outages</strong>. There was one intentional termination. This simple lab breaker is useful for learning, not a complete production recovery state machine.</p></details>
+      <details><summary>What does the monitoring timeline actually tell us?</summary><p>The first monitor cycle containing a worker-0 error began at 8.112136 s without the breaker and 8.129298 s with it. Those are <em>cycle-start timestamps</em>; the request may then wait for a timeout. They are not exact detection latency, repair time, or an RTO. The actual fault-callback timestamps are recorded separately, and final metrics confirmed that the survivor remained ready.</p><p>The reports do not contain a full per-request recovery trace or a worker restart. Describing this as a measured repair/failback time would be incorrect.</p></details>
+      <h3>Actual console output from the protected termination run</h3>
+      <p>Complete saved <a href="artifacts/lab7-cpu-office-20261009/08-killed-circuit/cli.stdout.json">CLI output</a>. The linked <code>distributed.json</code> contains the additional on-time count, queue samples, first responses, lifecycle evidence, fault time, and verified cleanup.</p>
+      <pre tabindex="0"><code id="console-example">{
+  "report": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab7-cpu-office-20261009\\08-killed-circuit\\distributed.json",
+  "outcomes": {
+    "ok": 1888,
+    "transport_error": 1,
+    "timeout": 111
+  },
+  "success_latency": {
+    "samples": 1888,
+    "mean_ms": 12.719504880251252,
+    "p50_ms": 9.872099850326777,
+    "p95_ms": 25.04385008942336,
+    "p99_ms": 34.72671621479074
+  },
+  "slo_goodput_requests_per_second": 94.14057370381471,
+  "workers": [
+    {
+      "url": "http://127.0.0.1:8634",
+      "sent": 512,
+      "succeeded": 400,
+      "failed": 112,
+      "circuit_opens": 37
+    },
+    {
+      "url": "http://127.0.0.1:8635",
+      "sent": 1488,
+      "succeeded": 1488,
+      "failed": 0,
+      "circuit_opens": 0
+    }
+  ]
+}</code></pre>
+    </section>
+
+    <section id="queues">
+      <div class="eyebrow">08 / the queue you did not sample can still hurt you</div>
+      <h2>Sampled depth and lifetime peak answer different questions</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Sampled queue depths versus cumulative peaks"><table id="queue-results">
+        <thead><tr><th scope="col">Scenario / worker</th><th scope="col">Largest sampled depth</th><th scope="col">Final cumulative peak</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One healthy / 100 / worker 0</th><td>1</td><td>7</td><td>The monitor missed a short-lived larger queue.</td></tr>
+          <tr><th scope="row">One healthy / 600 / worker 0</th><td>0</td><td>32</td><td>A zero sampled queue did not mean no queueing or no rejections.</td></tr>
+          <tr><th scope="row">Two healthy / 600 / worker 0</th><td>0</td><td>26</td><td>Delayed polling and brief bursts can hide occupied queues.</td></tr>
+          <tr><th scope="row">Two healthy / 600 / worker 1</th><td>0</td><td>28</td><td>Per-worker peaks should not be mistaken for simultaneous summed depth.</td></tr>
+          <tr><th scope="row">Slow / round-robin / worker 0</th><td>32</td><td>32</td><td>Sustained congestion was visible in both signals.</td></tr>
+          <tr><th scope="row">Slow / least-loaded / worker 0</th><td>5</td><td>5</td><td>Less queue buildup, but still some deadlines and late successes.</td></tr>
+        </tbody>
+      </table></div>
+      <p><code>queue_depth</code> counts waiting requests. <code>inflight</code> is the server's current-job indicator, not the client's in-flight counter. <code>lifetime_max_queue_depth</code> remembers the largest waiting depth observed by that worker. These experiments used fresh workers, with zero received requests at the pre-load snapshot; the model-only readiness warmup did not enter the request queue.</p>
+      <p>The monitor polls workers sequentially and then sleeps roughly 100 ms. Slow or failed probes and client scheduling can stretch the interval, and a cycle's worker observations are not simultaneous. A terminated worker cannot provide a final cumulative peak, so its earlier samples are only lower-bound evidence.</p>
+      <h3>A completed inference is not necessarily a delivered prediction</h3>
+      <p>Slow round-robin worker 0 reported <strong>106 completed inferences but only 2 successful HTTP predictions</strong>. Its server deadline counter was 965. Pending expired work is skipped, but once inference is running it cannot be preempted by this queue implementation; an expired result may no longer be useful.</p>
+      <p>This is not a measurement of wasted GPU milliseconds: the experiment used CPU inference plus an asynchronous delay. It demonstrates the distinction between backend work completed and useful responses delivered.</p>
+      <div class="callout warning"><strong>Do not fix overload by making queues unlimited.</strong> A larger buffer can convert a fast rejection into an expensive, late response. Production admission should consider remaining deadline and capacity, with explicit shedding or a bounded fallback policy rather than silent success-shaped defaults.</div>
+    </section>
+
+    <section id="run">
+      <div class="eyebrow">09 / run the lab yourself, without leaving servers behind</div>
+      <h2>Three short practice runs, then the full experiment</h2>
+      <p>Use PowerShell in this project. The existing environment is ready. Each <code>distributed</code> command starts fresh loopback workers, waits for owned readiness, generates bounded traffic, records results, and stops its workers before returning. You do not need a second terminal or a manually running server.</p>
+      <h3>1. Choose the unchanged model and a new output folder</h3>
+      <pre tabindex="0"><code id="practice-setup">Set-Location C:\Users\kkashanjat\ADTECH
+$checkpoint = ".\artifacts\lab7-cpu-office-20261009\checkpoint\ctr_mlp_cpu.pt"
+$run = Join-Path ".\artifacts" ("lab7-practice-" + [guid]::NewGuid().ToString("N"))
+$healthyOutput = Join-Path $run "healthy"
+$slowOutput = Join-Path $run "slow"
+$failedOutput = Join-Path $run "failed"
+$env:NO_PROXY = "127.0.0.1,localhost"
+$env:no_proxy = $env:NO_PROXY</code></pre>
+      <p>The proxy bypass is scoped to this PowerShell process and its children. Use fresh output folders: the generic CLI can replace report files at an existing destination. The full recorded experiment runner below additionally refuses a populated output directory.</p>
+      <h3>2. Two healthy workers, five seconds of traffic</h3>
+      <pre tabindex="0"><code id="healthy-command">.\.venv\Scripts\adlab.exe distributed --checkpoint $checkpoint --workers 2 --base-port 8660 --device cpu --duration 5 --rate 100 --concurrency 64 --batch-size 1 --timeout 0.5 --slo-ms 100 --max-queue 32 --policy least-loaded --circuit-failures 0 --output $healthyOutput</code></pre>
+      <p>This schedules 500 requests. Read the <code>outcomes</code>, <code>success_latency</code>, and <code>slo_goodput_requests_per_second</code> in the console, then inspect the report for the all-offered on-time fraction. Timing values will vary; do not require your machine to reproduce the saved decimals.</p>
+      <h3>3. Slow worker, then actual termination with protection</h3>
+      <pre tabindex="0"><code id="fault-commands">.\.venv\Scripts\adlab.exe distributed --checkpoint $checkpoint --workers 2 --base-port 8662 --device cpu --duration 5 --rate 100 --concurrency 64 --batch-size 1 --timeout 0.5 --slo-ms 100 --max-queue 32 --slow-worker-ms 200 --policy least-loaded --circuit-failures 0 --output $slowOutput
+.\.venv\Scripts\adlab.exe distributed --checkpoint $checkpoint --workers 2 --base-port 8664 --device cpu --duration 5 --rate 100 --concurrency 64 --batch-size 1 --timeout 0.5 --slo-ms 100 --max-queue 32 --kill-worker-after 2 --policy round-robin --circuit-failures 3 --output $failedOutput</code></pre>
+      <p>These are five-second practice runs, not the 20-second recorded table. Keep all other settings fixed when comparing <code>round-robin</code> with <code>least-loaded</code>, or <code>--circuit-failures 0</code> with <code>3</code>. Never kill an arbitrary PID to simulate a fault; the command targets only its own worker 0.</p>
+      <h3>4. Inspect useful delivery and lifecycle evidence</h3>
+      <pre tabindex="0"><code id="inspect-command">$result = Get-Content (Join-Path $failedOutput "distributed.json") -Raw | ConvertFrom-Json
+$result | Select-Object offered_requests, successful_requests_within_slo, successful_requests_per_second, slo_goodput_requests_per_second, fraction_offered_successful_within_slo
+$result.workers | Format-Table
+$result.fault_injection | Format-List
+$result.cleanup | Format-List</code></pre>
+      <details><summary>Repeat all eight recorded configurations in a new folder</summary><p>This takes several minutes and includes deliberate 600 req/s overload points. Do not run competing benchmarks at the same time. The runner copies the trained checkpoint, records actual CLI commands and logs, checks model identity/accounting/cleanup, and writes new evidence without replacing the original recording.</p>
+        <pre tabindex="0"><code id="repeat-command">$repeat = Join-Path ".\artifacts" ("lab7-repeat-" + [guid]::NewGuid().ToString("N"))
+.\.venv\Scripts\python.exe .\artifacts\lab7-cpu-office-20261009\run_cpu_distributed.py --output $repeat</code></pre>
+        <p>The default is 20 seconds per scenario, 100/600 offered req/s, and termination at 40% of the arrival window. The eight scenarios use separate ports within 8620&ndash;8635. A different <code>--base-port</code> moves the sixteen-port span.</p>
+      </details>
+      <details><summary>Short full-runner exercise, without treating it as capacity evidence</summary><pre tabindex="0"><code id="quick-command">$quick = Join-Path ".\artifacts" ("lab7-quick-" + [guid]::NewGuid().ToString("N"))
+.\.venv\Scripts\python.exe .\artifacts\lab7-cpu-office-20261009\run_cpu_distributed.py --output $quick --duration 2 --base-port 8700</code></pre><p>This exercises all eight paths with much smaller sample sizes. Use it to learn the workflow, not to establish p99 or capacity. Model startup is outside the two-second arrival window and still takes time.</p></details>
+      <details><summary>If startup fails or a port is occupied</summary><p>Read the specific run's <code>worker-0.log</code>, <code>worker-1.log</code>, and runner <code>cli.stderr.log</code> when present. Choose another unused loopback port range. Do not disable endpoint ownership checks or terminate an unrelated listener. On Windows, avoid selecting server ports from the dynamic client-port range, where readiness connections may race for the same ports.</p><p>The core runner has bounded startup waits and cleanup on a load failure. The saved <code>cleanup.all_owned_processes_stopped</code> is only written after cleanup succeeds; model or orchestration errors are not converted into successful benchmark reports.</p></details>
+    </section>
+
+    <section id="production">
+      <div class="eyebrow">10 / what transfers to a real cluster</div>
+      <h2>Replicas help only when the rest of the path can use them</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Local experiment versus production cluster responsibilities"><table>
+        <thead><tr><th scope="col">This lab</th><th scope="col">Real-system extension</th><th scope="col">Question to answer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Client-side endpoint selection</th><td>Gateway/service discovery with latency and saturation signals</td><td>Can traffic reach only usable, compatible, sufficiently fast replicas?</td></tr>
+          <tr><th scope="row">Two processes on one host</th><td>Replicas across the required node/zone failure domains</td><td>Does a single host failure remove all nominal redundancy?</td></tr>
+          <tr><th scope="row">Local model and preprocessing</th><td>Versioned model, feature schema, artifact hash, canary and rollback</td><td>Can a replica answer quickly but with incompatible features or weights?</td></tr>
+          <tr><th scope="row">Server-local 500 ms deadline</th><td>Original deadline propagated through retrieval, features, ranking, and bidding</td><td>How much useful budget remains before starting expensive work?</td></tr>
+          <tr><th scope="row">Failure-only cooldown</th><td>Latency-aware outlier handling, controlled half-open probes, recovery gating</td><td>Can a slow 200 response be recognized as a failed business deadline?</td></tr>
+          <tr><th scope="row">No retries or restart</th><td>Bounded retries, safe draining, rescheduling, model reload and warmup</td><td>Will recovery traffic overload the survivor or create duplicate work?</td></tr>
+          <tr><th scope="row">Identical batch-1 synthetic input</th><td>Realistic batch sizes, feature diversity, bursts, cold caches, isolated load generators</td><td>Does the observed capacity survive the real request mix and sustained load?</td></tr>
+        </tbody>
+      </table></div>
+      <h3>How many workers or GPUs would you need?</h3>
+      <pre tabindex="0"><code>Let q = measured sustainable per-worker QPS meeting BOTH latency and error targets
+Let u = chosen usable-capacity fraction, 0 &lt; u &lt;= 1
+Let T = target request QPS, in the same request/batch units
+Let f = worker-equivalent capacity lost in the chosen failure scenario
+
+Require (N - f) * q * u &gt;= T
+First sizing estimate: N &gt;= ceil(T / (q * u)) + f
+
+Then validate real scaling, failure redistribution, and shared bottlenecks.</code></pre>
+      <p>Our two short offered-rate points do not establish <code>q</code>, and CPU request throughput does not establish GPU throughput. Failure reserve must match the real domain: if both replicas share a host, losing that host removes both. Do not treat two same-host workers as N+1 host redundancy.</p>
+      <details><summary>Inference replication, model sharding, and distributed training are different</summary><p><strong>Inference replicas</strong> each hold a complete model and serve separate requests, as here. <strong>Sharded inference</strong> partitions weights or embedding tables; one prediction can depend on multiple workers and network transfers. Recommendation embedding traffic and the slowest participating shard may dominate the tail.</p><p><strong>Distributed training</strong> synchronizes gradients or partitions training state and needs collective/network and checkpoint recovery analysis. None of those collectives ran here.</p></details>
+      <details><summary>What changes when your RTX 4090 is available?</summary><p>Use a CUDA-enabled PyTorch environment and measure the same request contract, batching, deadlines, errors, and useful goodput. The current <code>distributed --device cuda</code> places replicas on the same default GPU; it does not assign one GPU per process. Extra processes duplicate model/runtime resources and contend for that GPU.</p><p>This is not a TensorRT/Triton measurement, proof of multi-GPU scaling, or a substitute for a datacenter interconnect. Start with <a href="lab5-cpu-walkthrough.html#gpu-next">Lab 5's deferred GPU steps</a>, then explicitly design and measure device/node placement.</p></details>
+    </section>
+
+    <section id="artifacts">
+      <div class="eyebrow">11 / all evidence stays with your project</div>
+      <h2>Your files</h2>
+      <pre tabindex="0"><code>C:\Users\kkashanjat\ADTECH\
+  lab7-cpu-walkthrough.html
+  artifacts\lab7-cpu-office-20261009\
+    run_cpu_distributed.py
+    analysis.json
+    summary.csv
+    request-batch-1.json
+    expected-probabilities.json
+    checkpoint\ctr_mlp_cpu.pt
+    01-one-healthy\
+    02-two-healthy\
+    03-one-high-load\
+    04-two-high-load\
+    05-slow-round-robin\
+    06-slow-least-loaded\
+    07-killed-no-circuit\
+    08-killed-circuit\</code></pre>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Recorded distributed serving evidence files"><table>
+        <thead><tr><th scope="col">File</th><th scope="col">What to inspect</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/analysis.json">analysis.json</a></th><td>Environment, commands, parameters, comparison rows, queue evidence, fault times, limitations, and source/artifact hashes.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/summary.csv">summary.csv</a></th><td>Eight compact rows for sorting and comparing in a spreadsheet.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/request-batch-1.json">request-batch-1.json</a> / <a href="artifacts/lab7-cpu-office-20261009/expected-probabilities.json">expected-probabilities.json</a></th><td>The complete posted payload and its local checkpoint prediction.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/checkpoint/ctr_mlp_cpu.pt">checkpoint\ctr_mlp_cpu.pt</a></th><td>A byte-identical copy of Lab 5's trained model; do not load checkpoints from untrusted sources.</td></tr>
+          <tr><th scope="row">Each scenario's distributed.json</th><td>All outcome counts, QPS, latency summaries, raw queue samples, first responses, worker lifecycle and cleanup. Linked from the measurements table.</td></tr>
+          <tr><th scope="row">Each scenario's queue-evidence.json and logs</th><td>Derived per-worker peaks and monitor errors, CLI output/error logs, and owned worker logs. A quiet log is not a substitute for the JSON outcomes.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab7-cpu-office-20261009/run_cpu_distributed.py">run_cpu_distributed.py</a></th><td>The reproducible experiment driver; reuses the existing CLI instead of implementing another serving stack.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The manifest confirms the prior Lab 5 checkpoint and runner, plus the selected Lab 6 saved analysis/events/database, were unchanged. Source fingerprints identify the implementation used for this recording. All owned workers were stopped after each run; opening this HTML does not start a service or send traffic.</p>
+    </section>
+
+    <section id="practice">
+      <div class="eyebrow">12 / explain it back</div>
+      <h2>Mastery checks</h2>
+      <details><summary>Why did adding a second worker at 100 offered req/s not double measured QPS?</summary><p>The offered demand stayed at 100 requests/s. Successful throughput cannot double without additional offered requests. This comparison shows delivery and latency under that demand, not maximum capacity or a scaling coefficient.</p></details>
+      <details><summary>Which slow-worker policy was healthier, despite having the worse successful p99?</summary><p>Least-loaded: 1,893 of 2,000 requests were timely, compared with 999 for round-robin. Its higher successful p99 included more slow successes. Both missed the chosen 99% all-offered on-time target.</p></details>
+      <details><summary>Why did the circuit breaker not limit lost requests to three?</summary><p>Failure detection takes time, already-sent requests remain in flight, subsequent failures can extend the open window, and cooldown lets the still-dead worker become eligible again. This implementation has no single-probe half-open state and does not retry failed requests.</p></details>
+      <details><summary>The high-load queue samples were zero. Was the system healthy?</summary><p>No. Cumulative peaks reached 32 with one worker and 26/28 with two. Client admission dropped most arrivals, and nearly all or all successes were late. Sampled queue depth alone missed the problem.</p></details>
+      <details><summary>Why is ready=true weaker than a useful prediction?</summary><p>It says the worker's inference task is running, not that this request can meet its remaining deadline. Both slow-worker runs ended ready while producing late or failed requests.</p></details>
+      <details><summary>What would make the next capacity measurement stronger?</summary><p>Use realistic inputs and batches, isolate the load generator, record client scheduling lag and host/device utilization, sweep intermediate rates with steady-state repeats, randomize comparison order, and report uncertainty. Validate both healthy and failure-survivor capacity at the chosen latency/error target.</p></details>
+      <details><summary>Did we prove failback, GPU scaling, or fresh-feature integration?</summary><p>No. The failed worker stayed down, all replicas were CPU processes on one desktop, and the model did not read Lab 6 features. Those are separate integration and deployment exercises.</p></details>
+      <div id="next" class="callout"><strong>Lab 8 is now complete locally:</strong> open the <a href="lab8-azure-walkthrough.html">Azure architecture and economics walkthrough</a>. Ten calculator scenarios explain request units, GPU/node/zone reserves and useful-delivery costs. The GPU rates/prices are explicitly hypothetical; the architecture is a design, not a deployed Azure platform.</div>
+      <p><a href="labs/07-distributed/README.md">Review the Lab 7 notes and exercises</a> &middot; <a href="lab8-azure-walkthrough.html">Read Lab 8</a></p>
+      <p class="muted">Implementation references: <a href="src/adtech_lab/distributed.py">worker ownership and orchestration</a>, <a href="src/adtech_lab/loadgen.py">routing, scheduling and accounting</a>, <a href="src/adtech_lab/serving.py">queues and deadlines</a>, and <a href="tests/test_distributed.py">lifecycle regression cases</a>. This offline guide has no scripts, external fonts, assets, or telemetry.</p>
+    </section>
+  </main>
+  <footer>Measure the requests you offered, not only the predictions that survived. Useful capacity includes deadlines, overload, and failures.</footer>
+</body>
+</html>

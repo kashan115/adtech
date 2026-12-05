@@ -1,0 +1,1996 @@
+{
+  "prediction_source": {
+    "kind": "trained_checkpoints_on_synthetic_candidate_features",
+    "ctr": {
+      "checkpoint_version": 1,
+      "model": "logistic",
+      "target": "ctr",
+      "data_source": "synthetic_ctr",
+      "embedding_dim": 16,
+      "preprocessor": {
+        "buckets": 1024,
+        "mean": [
+          1.4053397178649902,
+          1.4023692607879639,
+          1.4032554626464844,
+          1.3901058435440063,
+          1.4040495157241821,
+          1.407249093055725,
+          1.402900218963623,
+          1.4152477979660034,
+          1.4057552814483643,
+          1.4151045083999634,
+          1.4101160764694214,
+          1.4121421575546265,
+          1.4134790897369385
+        ],
+        "scale": [
+          0.7072863578796387,
+          0.7121235728263855,
+          0.7102012038230896,
+          0.7076572179794312,
+          0.712009072303772,
+          0.7104836702346802,
+          0.7025967836380005,
+          0.7096291780471802,
+          0.7099093794822693,
+          0.7115985155105591,
+          0.7165066003799438,
+          0.7175638675689697,
+          0.7098208665847778
+        ],
+        "schema_version": 1,
+        "hash_algorithm": "blake2b-64-field-prefixed-v1"
+      },
+      "seed": 42
+    },
+    "cvr": {
+      "checkpoint_version": 1,
+      "model": "logistic",
+      "target": "cvr",
+      "data_source": "synthetic_cvr",
+      "embedding_dim": 16,
+      "preprocessor": {
+        "buckets": 1024,
+        "mean": [
+          1.4084501266479492,
+          1.4038347005844116,
+          1.3975284099578857,
+          1.4079257249832153,
+          1.4014273881912231,
+          1.406528353691101,
+          1.3943867683410645,
+          1.4008811712265015,
+          1.4035277366638184,
+          1.4015566110610962,
+          1.3986166715621948,
+          1.4032753705978394,
+          1.4180060625076294
+        ],
+        "scale": [
+          0.7129248380661011,
+          0.7048352956771851,
+          0.7048184871673584,
+          0.7101640701293945,
+          0.7076497077941895,
+          0.7070785760879517,
+          0.7000581622123718,
+          0.6997920274734497,
+          0.7131621241569519,
+          0.694525420665741,
+          0.7062380909919739,
+          0.7015982270240784,
+          0.71004718542099
+        ],
+        "schema_version": 1,
+        "hash_algorithm": "blake2b-64-field-prefixed-v1"
+      },
+      "seed": 43
+    }
+  },
+  "candidate_count": 100,
+  "cvr_definition": "P(conversion | click, context)",
+  "ranking_objective": "expected seller revenue in USD per 1000 impressions, before quality",
+  "candidates": [
+    {
+      "ad": {
+        "ad_id": "ad-069166",
+        "bid_usd": 1.9290362671426022,
+        "billing": "cpc",
+        "quality": 0.857785244761729,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.49071258306503296,
+      "p_cvr_given_click": 0.1176319345831871,
+      "expected_cpm_usd": 946.6023694756753,
+      "advertiser_value_per_impression_usd": 2.886173501610756
+    },
+    {
+      "ad": {
+        "ad_id": "ad-035871",
+        "bid_usd": 2.9056669053683857,
+        "billing": "cpc",
+        "quality": 0.7026333549066883,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.32249727845191956,
+      "p_cvr_given_click": 0.07189131528139114,
+      "expected_cpm_usd": 937.0696690691157,
+      "advertiser_value_per_impression_usd": 1.1592376977205276
+    },
+    {
+      "ad": {
+        "ad_id": "ad-080581",
+        "bid_usd": 1.9453454736304119,
+        "billing": "cpc",
+        "quality": 0.6222872030140005,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.39240702986717224,
+      "p_cvr_given_click": 0.12741391360759735,
+      "expected_cpm_usd": 763.3672393728574,
+      "advertiser_value_per_impression_usd": 2.499905787408352
+    },
+    {
+      "ad": {
+        "ad_id": "ad-071736",
+        "bid_usd": 2.4985431267609393,
+        "billing": "cpc",
+        "quality": 0.7978091421800859,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.27311617136001587,
+      "p_cvr_given_click": 0.0832711011171341,
+      "expected_cpm_usd": 682.3925327588305,
+      "advertiser_value_per_impression_usd": 1.1371342465281487
+    },
+    {
+      "ad": {
+        "ad_id": "ad-077383",
+        "bid_usd": 2.6800225206594552,
+        "billing": "cpc",
+        "quality": 0.8010207672172382,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.24264948070049286,
+      "p_cvr_given_click": 0.13109135627746582,
+      "expected_cpm_usd": 650.3060729036428,
+      "advertiser_value_per_impression_usd": 1.590462401509285
+    },
+    {
+      "ad": {
+        "ad_id": "ad-007032",
+        "bid_usd": 1.7182621624431353,
+        "billing": "cpc",
+        "quality": 0.8016510999621194,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.3706226646900177,
+      "p_cvr_given_click": 0.10669034719467163,
+      "expected_cpm_usd": 636.8269012807069,
+      "advertiser_value_per_impression_usd": 1.9770929589867592
+    },
+    {
+      "ad": {
+        "ad_id": "ad-016356",
+        "bid_usd": 2.8855074147042794,
+        "billing": "cpc",
+        "quality": 0.74115887356231,
+        "countries": [
+          "GB"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.1886674016714096,
+      "p_cvr_given_click": 0.09642865508794785,
+      "expected_cpm_usd": 544.401186435843,
+      "advertiser_value_per_impression_usd": 0.9096471592783928
+    },
+    {
+      "ad": {
+        "ad_id": "ad-000899",
+        "bid_usd": 2.321416329953897,
+        "billing": "cpc",
+        "quality": 0.7403314388607123,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.23023721575737,
+      "p_cvr_given_click": 0.14821259677410126,
+      "expected_cpm_usd": 534.4764324222773,
+      "advertiser_value_per_impression_usd": 1.7062027007341385
+    },
+    {
+      "ad": {
+        "ad_id": "ad-013520",
+        "bid_usd": 1.898143029588005,
+        "billing": "cpc",
+        "quality": 0.6493215820853697,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.2792755961418152,
+      "p_cvr_given_click": 0.130073681473732,
+      "expected_cpm_usd": 530.1050261506213,
+      "advertiser_value_per_impression_usd": 1.8163202330470085
+    },
+    {
+      "ad": {
+        "ad_id": "ad-016720",
+        "bid_usd": 1.4682483480660724,
+        "billing": "cpc",
+        "quality": 0.9260177506559186,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.35868120193481445,
+      "p_cvr_given_click": 0.10704848915338516,
+      "expected_cpm_usd": 526.6330822231447,
+      "advertiser_value_per_impression_usd": 1.9198140129446983
+    },
+    {
+      "ad": {
+        "ad_id": "ad-079444",
+        "bid_usd": 1.8474599520429948,
+        "billing": "cpc",
+        "quality": 0.504196038491789,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.2797163724899292,
+      "p_cvr_given_click": 0.09126027673482895,
+      "expected_cpm_usd": 516.7647961058851,
+      "advertiser_value_per_impression_usd": 1.2763496488332748
+    },
+    {
+      "ad": {
+        "ad_id": "ad-008005",
+        "bid_usd": 2.512599986456329,
+        "billing": "cpc",
+        "quality": 0.6816486012717663,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.20562922954559326,
+      "p_cvr_given_click": 0.1075824722647667,
+      "expected_cpm_usd": 516.663999371283,
+      "advertiser_value_per_impression_usd": 1.106104999780655
+    },
+    {
+      "ad": {
+        "ad_id": "ad-012434",
+        "bid_usd": 1.792546569553309,
+        "billing": "cpc",
+        "quality": 0.6888212433160157,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.2846154272556305,
+      "p_cvr_given_click": 0.13155819475650787,
+      "expected_cpm_usd": 510.1864077690298,
+      "advertiser_value_per_impression_usd": 1.8721746280789375
+    },
+    {
+      "ad": {
+        "ad_id": "ad-047739",
+        "bid_usd": 2.9476073418761084,
+        "billing": "cpc",
+        "quality": 0.9252832599445309,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.17219801247119904,
+      "p_cvr_given_click": 0.10312292724847794,
+      "expected_cpm_usd": 507.57212581657996,
+      "advertiser_value_per_impression_usd": 0.8878781460225582
+    },
+    {
+      "ad": {
+        "ad_id": "ad-080496",
+        "bid_usd": 1.5498612396074847,
+        "billing": "cpc",
+        "quality": 0.5352409749366198,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.3197568356990814,
+      "p_cvr_given_click": 0.08409686386585236,
+      "expected_cpm_usd": 495.57872574954513,
+      "advertiser_value_per_impression_usd": 1.3445273973047733
+    },
+    {
+      "ad": {
+        "ad_id": "ad-099692",
+        "bid_usd": 2.8357557553518897,
+        "billing": "cpc",
+        "quality": 0.9452756727605043,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.17429213225841522,
+      "p_cvr_given_click": 0.1171233132481575,
+      "expected_cpm_usd": 494.24991716435375,
+      "advertiser_value_per_impression_usd": 1.020683627575636
+    },
+    {
+      "ad": {
+        "ad_id": "ad-006731",
+        "bid_usd": 2.172821120220539,
+        "billing": "cpc",
+        "quality": 0.9491378553424761,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.22351029515266418,
+      "p_cvr_given_click": 0.0863095074892044,
+      "expected_cpm_usd": 485.64788989443514,
+      "advertiser_value_per_impression_usd": 0.9645531885325909
+    },
+    {
+      "ad": {
+        "ad_id": "ad-062991",
+        "bid_usd": 1.4614379780800328,
+        "billing": "cpc",
+        "quality": 0.9744144341610856,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.3217586278915405,
+      "p_cvr_given_click": 0.11638247966766357,
+      "expected_cpm_usd": 470.2302785756186,
+      "advertiser_value_per_impression_usd": 1.8723532557487488
+    },
+    {
+      "ad": {
+        "ad_id": "ad-040491",
+        "bid_usd": 2.82438463557297,
+        "billing": "cpc",
+        "quality": 0.7704777580109097,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.16542910039424896,
+      "p_cvr_given_click": 0.14600199460983276,
+      "expected_cpm_usd": 467.23540943017514,
+      "advertiser_value_per_impression_usd": 1.2076489627361298
+    },
+    {
+      "ad": {
+        "ad_id": "ad-026347",
+        "bid_usd": 2.87102029098719,
+        "billing": "cpc",
+        "quality": 0.5615529249332082,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.15415142476558685,
+      "p_cvr_given_click": 0.08183953911066055,
+      "expected_cpm_usd": 442.5718683865851,
+      "advertiser_value_per_impression_usd": 0.6307840812951326
+    },
+    {
+      "ad": {
+        "ad_id": "ad-005064",
+        "bid_usd": 2.9982793752217627,
+        "billing": "cpc",
+        "quality": 0.975130538412289,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.13373494148254395,
+      "p_cvr_given_click": 0.12434520572423935,
+      "expected_cpm_usd": 400.97471679360086,
+      "advertiser_value_per_impression_usd": 0.8314649574458599
+    },
+    {
+      "ad": {
+        "ad_id": "ad-078834",
+        "bid_usd": 2.778881529842299,
+        "billing": "cpc",
+        "quality": 0.65688440155953,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.14283758401870728,
+      "p_cvr_given_click": 0.12508341670036316,
+      "expected_cpm_usd": 396.9287239968832,
+      "advertiser_value_per_impression_usd": 0.893330667167902
+    },
+    {
+      "ad": {
+        "ad_id": "ad-095065",
+        "bid_usd": 2.9100965527443754,
+        "billing": "cpc",
+        "quality": 0.7497993122807458,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.13466934859752655,
+      "p_cvr_given_click": 0.11533327400684357,
+      "expected_cpm_usd": 391.9008071139926,
+      "advertiser_value_per_impression_usd": 0.7765928283333778
+    },
+    {
+      "ad": {
+        "ad_id": "ad-077441",
+        "bid_usd": 2.503550058767838,
+        "billing": "cpc",
+        "quality": 0.7905240197014989,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.1552371382713318,
+      "p_cvr_given_click": 0.16098913550376892,
+      "expected_cpm_usd": 388.64394664214365,
+      "advertiser_value_per_impression_usd": 1.2495745904743671
+    },
+    {
+      "ad": {
+        "ad_id": "ad-099388",
+        "bid_usd": 1.7109551410624786,
+        "billing": "cpc",
+        "quality": 0.8698645155771121,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.22582219541072845,
+      "p_cvr_given_click": 0.1751023679971695,
+      "expected_cpm_usd": 386.37164620400154,
+      "advertiser_value_per_impression_usd": 1.9771000370383263
+    },
+    {
+      "ad": {
+        "ad_id": "ad-007183",
+        "bid_usd": 2.1778690806916323,
+        "billing": "cpc",
+        "quality": 0.5661004005243135,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.17332643270492554,
+      "p_cvr_given_click": 0.1137501522898674,
+      "expected_cpm_usd": 377.4822786546363,
+      "advertiser_value_per_impression_usd": 0.9857954457402229
+    },
+    {
+      "ad": {
+        "ad_id": "ad-021953",
+        "bid_usd": 1.8847303126551547,
+        "billing": "cpc",
+        "quality": 0.986612922063367,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.20016424357891083,
+      "p_cvr_given_click": 0.17022988200187683,
+      "expected_cpm_usd": 377.25561738286314,
+      "advertiser_value_per_impression_usd": 1.7036966979503632
+    },
+    {
+      "ad": {
+        "ad_id": "ad-066143",
+        "bid_usd": 2.0159962649926033,
+        "billing": "cpc",
+        "quality": 0.9669651813425675,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.17417456209659576,
+      "p_cvr_given_click": 0.09685447812080383,
+      "expected_cpm_usd": 351.1352666434593,
+      "advertiser_value_per_impression_usd": 0.843479298055172
+    },
+    {
+      "ad": {
+        "ad_id": "ad-022165",
+        "bid_usd": 2.9171116405814566,
+        "billing": "cpc",
+        "quality": 0.7780645715676802,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.11905767768621445,
+      "p_cvr_given_click": 0.10362419486045837,
+      "expected_cpm_usd": 347.3045374790513,
+      "advertiser_value_per_impression_usd": 0.6168628111481667
+    },
+    {
+      "ad": {
+        "ad_id": "ad-008125",
+        "bid_usd": 2.6874562758432705,
+        "billing": "cpc",
+        "quality": 0.7621170110834836,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.12444061040878296,
+      "p_cvr_given_click": 0.09565439075231552,
+      "expected_cpm_usd": 334.4286994128512,
+      "advertiser_value_per_impression_usd": 0.5951645318418741
+    },
+    {
+      "ad": {
+        "ad_id": "ad-047846",
+        "bid_usd": 1.2836700514455393,
+        "billing": "cpc",
+        "quality": 0.9454791558565682,
+        "countries": [
+          "GB"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.2551504075527191,
+      "p_cvr_given_click": 0.08559273183345795,
+      "expected_cpm_usd": 327.5289367895493,
+      "advertiser_value_per_impression_usd": 1.0919510386884212
+    },
+    {
+      "ad": {
+        "ad_id": "ad-039911",
+        "bid_usd": 1.9910848887411186,
+        "billing": "cpc",
+        "quality": 0.852131084757462,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.1605128049850464,
+      "p_cvr_given_click": 0.09654885530471802,
+      "expected_cpm_usd": 319.59462045517597,
+      "advertiser_value_per_impression_usd": 0.7748663891106844
+    },
+    {
+      "ad": {
+        "ad_id": "ad-040783",
+        "bid_usd": 2.3700926958572586,
+        "billing": "cpc",
+        "quality": 0.8697366476439533,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.13429541885852814,
+      "p_cvr_given_click": 0.12698183953762054,
+      "expected_cpm_usd": 318.29259132368867,
+      "advertiser_value_per_impression_usd": 0.852653943002224
+    },
+    {
+      "ad": {
+        "ad_id": "ad-061589",
+        "bid_usd": 2.092305291012232,
+        "billing": "cpc",
+        "quality": 0.9153207343352687,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.1515342742204666,
+      "p_cvr_given_click": 0.1067899763584137,
+      "expected_cpm_usd": 317.0559637211808,
+      "advertiser_value_per_impression_usd": 0.8091170340776443
+    },
+    {
+      "ad": {
+        "ad_id": "ad-012315",
+        "bid_usd": 1.7745922785111654,
+        "billing": "cpc",
+        "quality": 0.7274590125663117,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.17753958702087402,
+      "p_cvr_given_click": 0.12858213484287262,
+      "expected_cpm_usd": 315.0603802573042,
+      "advertiser_value_per_impression_usd": 1.1414209380745888
+    },
+    {
+      "ad": {
+        "ad_id": "ad-050221",
+        "bid_usd": 1.1217723001474575,
+        "billing": "cpc",
+        "quality": 0.8220680911435647,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.28083336353302,
+      "p_cvr_given_click": 0.09183114022016525,
+      "expected_cpm_usd": 315.031088168583,
+      "advertiser_value_per_impression_usd": 1.2894623912870884
+    },
+    {
+      "ad": {
+        "ad_id": "ad-088386",
+        "bid_usd": 1.2362217557112816,
+        "billing": "cpc",
+        "quality": 0.8963189558226778,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.2538231909275055,
+      "p_cvr_given_click": 0.15101419389247894,
+      "expected_cpm_usd": 313.7817507286407,
+      "advertiser_value_per_impression_usd": 1.916545256972313
+    },
+    {
+      "ad": {
+        "ad_id": "ad-067280",
+        "bid_usd": 2.8864790825805047,
+        "billing": "cpc",
+        "quality": 0.5636387263619363,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.1087021455168724,
+      "p_cvr_given_click": 0.13505643606185913,
+      "expected_cpm_usd": 313.7664692660744,
+      "advertiser_value_per_impression_usd": 0.7340462412685156
+    },
+    {
+      "ad": {
+        "ad_id": "ad-060786",
+        "bid_usd": 1.912232684166486,
+        "billing": "cpc",
+        "quality": 0.6411174898925014,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.16206936538219452,
+      "p_cvr_given_click": 0.1477486938238144,
+      "expected_cpm_usd": 309.9143375859528,
+      "advertiser_value_per_impression_usd": 1.1972768232226372
+    },
+    {
+      "ad": {
+        "ad_id": "ad-015457",
+        "bid_usd": 2.376575314100113,
+        "billing": "cpc",
+        "quality": 0.6785130137803517,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.12818433344364166,
+      "p_cvr_given_click": 0.14155037701129913,
+      "expected_cpm_usd": 304.63972251653627,
+      "advertiser_value_per_impression_usd": 0.907227024435997
+    },
+    {
+      "ad": {
+        "ad_id": "ad-092035",
+        "bid_usd": 1.828588994730246,
+        "billing": "cpc",
+        "quality": 0.9065191165524202,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.16642621159553528,
+      "p_cvr_given_click": 0.08816016465425491,
+      "expected_cpm_usd": 304.3251389582431,
+      "advertiser_value_per_impression_usd": 0.7336081005632877
+    },
+    {
+      "ad": {
+        "ad_id": "ad-062336",
+        "bid_usd": 1.430720995005865,
+        "billing": "cpc",
+        "quality": 0.6061150127902697,
+        "countries": [
+          "GB"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.21239036321640015,
+      "p_cvr_given_click": 0.1383528709411621,
+      "expected_cpm_usd": 303.8713517906251,
+      "advertiser_value_per_impression_usd": 1.469240803271532
+    },
+    {
+      "ad": {
+        "ad_id": "ad-098245",
+        "bid_usd": 2.831145741405469,
+        "billing": "cpc",
+        "quality": 0.7880668068743104,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.10307127982378006,
+      "p_cvr_given_click": 0.11350615322589874,
+      "expected_cpm_usd": 291.80981493430636,
+      "advertiser_value_per_impression_usd": 0.5849612411111593
+    },
+    {
+      "ad": {
+        "ad_id": "ad-058692",
+        "bid_usd": 2.9405953659859367,
+        "billing": "cpc",
+        "quality": 0.9455337549963392,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.09509821981191635,
+      "p_cvr_given_click": 0.07881928980350494,
+      "expected_cpm_usd": 279.6453844924332,
+      "advertiser_value_per_impression_usd": 0.3747787093743682
+    },
+    {
+      "ad": {
+        "ad_id": "ad-065871",
+        "bid_usd": 2.73428879442015,
+        "billing": "cpc",
+        "quality": 0.858907894308657,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.09790411591529846,
+      "p_cvr_given_click": 0.14285767078399658,
+      "expected_cpm_usd": 267.698127074812,
+      "advertiser_value_per_impression_usd": 0.6993176881223917
+    },
+    {
+      "ad": {
+        "ad_id": "ad-081677",
+        "bid_usd": 1.7112574235876263,
+        "billing": "cpc",
+        "quality": 0.5562651308644797,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.15351362526416779,
+      "p_cvr_given_click": 0.16868890821933746,
+      "expected_cpm_usd": 262.70133085515613,
+      "advertiser_value_per_impression_usd": 1.2948023155331612
+    },
+    {
+      "ad": {
+        "ad_id": "ad-013884",
+        "bid_usd": 0.7380591364611823,
+        "billing": "cpc",
+        "quality": 0.9400822450247963,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.34311938285827637,
+      "p_cvr_given_click": 0.1629396378993988,
+      "expected_cpm_usd": 253.24239541547323,
+      "advertiser_value_per_impression_usd": 2.7953874319791794
+    },
+    {
+      "ad": {
+        "ad_id": "ad-006454",
+        "bid_usd": 2.125371739029534,
+        "billing": "cpc",
+        "quality": 0.9340696819812907,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.11872099339962006,
+      "p_cvr_given_click": 0.12186180800199509,
+      "expected_cpm_usd": 252.3262442010643,
+      "advertiser_value_per_impression_usd": 0.7233777549117804
+    },
+    {
+      "ad": {
+        "ad_id": "ad-093802",
+        "bid_usd": 1.654449160158939,
+        "billing": "cpc",
+        "quality": 0.8051226838225609,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.15128470957279205,
+      "p_cvr_given_click": 0.09847944229841232,
+      "expected_cpm_usd": 250.29286069759482,
+      "advertiser_value_per_impression_usd": 0.7449217140674591
+    },
+    {
+      "ad": {
+        "ad_id": "ad-016151",
+        "bid_usd": 1.903397308662062,
+        "billing": "cpc",
+        "quality": 0.7613320565704683,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.12909694015979767,
+      "p_cvr_given_click": 0.08386816829442978,
+      "expected_cpm_usd": 245.72276845666613,
+      "advertiser_value_per_impression_usd": 0.5413562059402466
+    },
+    {
+      "ad": {
+        "ad_id": "ad-059092",
+        "bid_usd": 2.6170832932338355,
+        "billing": "cpc",
+        "quality": 0.8767466131005748,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.09387451410293579,
+      "p_cvr_given_click": 0.10636778920888901,
+      "expected_cpm_usd": 245.67742251923733,
+      "advertiser_value_per_impression_usd": 0.4992612171918154
+    },
+    {
+      "ad": {
+        "ad_id": "ad-085554",
+        "bid_usd": 1.6163516209818534,
+        "billing": "cpc",
+        "quality": 0.7538757851611187,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.14608187973499298,
+      "p_cvr_given_click": 0.07910487055778503,
+      "expected_cpm_usd": 236.11968310573207,
+      "advertiser_value_per_impression_usd": 0.5777894053608179
+    },
+    {
+      "ad": {
+        "ad_id": "ad-031099",
+        "bid_usd": 1.0933128329953976,
+        "billing": "cpc",
+        "quality": 0.7958924391441078,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.21462546288967133,
+      "p_cvr_given_click": 0.09112857282161713,
+      "expected_cpm_usd": 234.65277286485514,
+      "advertiser_value_per_impression_usd": 0.9779255837202072
+    },
+    {
+      "ad": {
+        "ad_id": "ad-005886",
+        "bid_usd": 1.59040696528684,
+        "billing": "cpc",
+        "quality": 0.7670896294065759,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.147311270236969,
+      "p_cvr_given_click": 0.07383104413747787,
+      "expected_cpm_usd": 234.28487025012745,
+      "advertiser_value_per_impression_usd": 0.5438072606921196
+    },
+    {
+      "ad": {
+        "ad_id": "ad-037490",
+        "bid_usd": 2.2984256882627365,
+        "billing": "cpc",
+        "quality": 0.6380006311582593,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.09989193826913834,
+      "p_cvr_given_click": 0.06744234263896942,
+      "expected_cpm_usd": 229.59419696814308,
+      "advertiser_value_per_impression_usd": 0.3368473146110773
+    },
+    {
+      "ad": {
+        "ad_id": "ad-027489",
+        "bid_usd": 1.8160266168961452,
+        "billing": "cpc",
+        "quality": 0.8935224597463027,
+        "countries": [
+          "GB"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.12040736526250839,
+      "p_cvr_given_click": 0.1304445117712021,
+      "expected_cpm_usd": 218.66298018705155,
+      "advertiser_value_per_impression_usd": 0.785323977470398
+    },
+    {
+      "ad": {
+        "ad_id": "ad-092872",
+        "bid_usd": 1.556272976497755,
+        "billing": "cpc",
+        "quality": 0.663258769220541,
+        "countries": [
+          "GB"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.1390952318906784,
+      "p_cvr_given_click": 0.09772790968418121,
+      "expected_cpm_usd": 216.47015055115153,
+      "advertiser_value_per_impression_usd": 0.6796743255108595
+    },
+    {
+      "ad": {
+        "ad_id": "ad-045158",
+        "bid_usd": 1.3173487265822859,
+        "billing": "cpc",
+        "quality": 0.7210051291707544,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.1634792685508728,
+      "p_cvr_given_click": 0.07654634118080139,
+      "expected_cpm_usd": 215.35920624809583,
+      "advertiser_value_per_impression_usd": 0.6256869994103909
+    },
+    {
+      "ad": {
+        "ad_id": "ad-019947",
+        "bid_usd": 1.1254040462199593,
+        "billing": "cpc",
+        "quality": 0.9839574008658049,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.19016395509243011,
+      "p_cvr_given_click": 0.13153600692749023,
+      "expected_cpm_usd": 214.01128450621147,
+      "advertiser_value_per_impression_usd": 1.2506703846156597
+    },
+    {
+      "ad": {
+        "ad_id": "ad-070773",
+        "bid_usd": 2.489144463257473,
+        "billing": "cpc",
+        "quality": 0.6239008230626164,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.08557591587305069,
+      "p_cvr_given_click": 0.10227331519126892,
+      "expected_cpm_usd": 213.0108171835914,
+      "advertiser_value_per_impression_usd": 0.4376066382974386
+    },
+    {
+      "ad": {
+        "ad_id": "ad-003805",
+        "bid_usd": 1.4723464978271874,
+        "billing": "cpc",
+        "quality": 0.6984070235160234,
+        "countries": [
+          "GB"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.14333529770374298,
+      "p_cvr_given_click": 0.09646397083997726,
+      "expected_cpm_usd": 211.03922358912328,
+      "advertiser_value_per_impression_usd": 0.6913345772773027
+    },
+    {
+      "ad": {
+        "ad_id": "ad-051005",
+        "bid_usd": 1.037827622802849,
+        "billing": "cpc",
+        "quality": 0.8817002148516424,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.2017076164484024,
+      "p_cvr_given_click": 0.13500386476516724,
+      "expected_cpm_usd": 209.3377360798743,
+      "advertiser_value_per_impression_usd": 1.3615653850138187
+    },
+    {
+      "ad": {
+        "ad_id": "ad-043432",
+        "bid_usd": 1.7790392884781052,
+        "billing": "cpc",
+        "quality": 0.5883324475531708,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.11462058871984482,
+      "p_cvr_given_click": 0.1416245549917221,
+      "expected_cpm_usd": 203.91453060109427,
+      "advertiser_value_per_impression_usd": 0.8116545155644417
+    },
+    {
+      "ad": {
+        "ad_id": "ad-005925",
+        "bid_usd": 1.0461697890810358,
+        "billing": "cpc",
+        "quality": 0.8128832343232151,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.19342157244682312,
+      "p_cvr_given_click": 0.107538141310215,
+      "expected_cpm_usd": 202.35180565041523,
+      "advertiser_value_per_impression_usd": 1.040009781718254
+    },
+    {
+      "ad": {
+        "ad_id": "ad-031414",
+        "bid_usd": 1.990227793340433,
+        "billing": "cpc",
+        "quality": 0.7945497092233711,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.10134145617485046,
+      "p_cvr_given_click": 0.08179258555173874,
+      "expected_cpm_usd": 201.69258269677886,
+      "advertiser_value_per_impression_usd": 0.41444897651672363
+    },
+    {
+      "ad": {
+        "ad_id": "ad-073517",
+        "bid_usd": 1.473903836844999,
+        "billing": "cpc",
+        "quality": 0.8791446841567121,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.12991099059581757,
+      "p_cvr_given_click": 0.1146329864859581,
+      "expected_cpm_usd": 191.4763074875101,
+      "advertiser_value_per_impression_usd": 0.7446042262017727
+    },
+    {
+      "ad": {
+        "ad_id": "ad-071977",
+        "bid_usd": 0.7829050825460608,
+        "billing": "cpc",
+        "quality": 0.5792057635814005,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.24060077965259552,
+      "p_cvr_given_click": 0.1364268958568573,
+      "expected_cpm_usd": 188.3675732545619,
+      "advertiser_value_per_impression_usd": 1.641220785677433
+    },
+    {
+      "ad": {
+        "ad_id": "ad-045911",
+        "bid_usd": 1.0868364272406477,
+        "billing": "cpc",
+        "quality": 0.8137418523273465,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.1693548858165741,
+      "p_cvr_given_click": 0.09624678641557693,
+      "expected_cpm_usd": 184.06105903663322,
+      "advertiser_value_per_impression_usd": 0.8149932138621807
+    },
+    {
+      "ad": {
+        "ad_id": "ad-072438",
+        "bid_usd": 1.3179163059040446,
+        "billing": "cpc",
+        "quality": 0.656118919335853,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.13837048411369324,
+      "p_cvr_given_click": 0.1796373873949051,
+      "expected_cpm_usd": 182.3607172692729,
+      "advertiser_value_per_impression_usd": 1.2428255751729012
+    },
+    {
+      "ad": {
+        "ad_id": "ad-061387",
+        "bid_usd": 1.858175049177306,
+        "billing": "cpc",
+        "quality": 0.7528440806622778,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.09745053946971893,
+      "p_cvr_given_click": 0.11423280090093613,
+      "expected_cpm_usd": 181.08016097149996,
+      "advertiser_value_per_impression_usd": 0.5566024221479893
+    },
+    {
+      "ad": {
+        "ad_id": "ad-066796",
+        "bid_usd": 1.0977183270564856,
+        "billing": "cpc",
+        "quality": 0.5361567238623959,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.16409897804260254,
+      "p_cvr_given_click": 0.08201596885919571,
+      "expected_cpm_usd": 180.13445564860464,
+      "advertiser_value_per_impression_usd": 0.67293681204319
+    },
+    {
+      "ad": {
+        "ad_id": "ad-027532",
+        "bid_usd": 0.9123700512365841,
+        "billing": "cpc",
+        "quality": 0.6578500819049363,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.1971895396709442,
+      "p_cvr_given_click": 0.0648486465215683,
+      "expected_cpm_usd": 179.9098304128978,
+      "advertiser_value_per_impression_usd": 0.6393737159669399
+    },
+    {
+      "ad": {
+        "ad_id": "ad-062796",
+        "bid_usd": 1.807097694451175,
+        "billing": "cpc",
+        "quality": 0.8791562436716491,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.09943141788244247,
+      "p_cvr_given_click": 0.09612234681844711,
+      "expected_cpm_usd": 179.68228601137312,
+      "advertiser_value_per_impression_usd": 0.47787907533347607
+    },
+    {
+      "ad": {
+        "ad_id": "ad-076155",
+        "bid_usd": 0.9346873325348752,
+        "billing": "cpc",
+        "quality": 0.8718010726986536,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.18980681896209717,
+      "p_cvr_given_click": 0.1122082769870758,
+      "expected_cpm_usd": 177.41002931261258,
+      "advertiser_value_per_impression_usd": 1.0648948140442371
+    },
+    {
+      "ad": {
+        "ad_id": "ad-039368",
+        "bid_usd": 1.2989439337434425,
+        "billing": "cpc",
+        "quality": 0.7613771651541887,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.1324690282344818,
+      "p_cvr_given_click": 0.10838330537080765,
+      "expected_cpm_usd": 172.06984063406895,
+      "advertiser_value_per_impression_usd": 0.71787154302001
+    },
+    {
+      "ad": {
+        "ad_id": "ad-088167",
+        "bid_usd": 1.5734702668581542,
+        "billing": "cpc",
+        "quality": 0.8044478157448902,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.10734955966472626,
+      "p_cvr_given_click": 0.10281374305486679,
+      "expected_cpm_usd": 168.91134029276216,
+      "advertiser_value_per_impression_usd": 0.5518504884094
+    },
+    {
+      "ad": {
+        "ad_id": "ad-022703",
+        "bid_usd": 0.7847789641443819,
+        "billing": "cpc",
+        "quality": 0.8407538015651306,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.21453547477722168,
+      "p_cvr_given_click": 0.0999460443854332,
+      "expected_cpm_usd": 168.3629276678912,
+      "advertiser_value_per_impression_usd": 1.0720985941588879
+    },
+    {
+      "ad": {
+        "ad_id": "ad-042646",
+        "bid_usd": 0.6174121973190914,
+        "billing": "cpc",
+        "quality": 0.7064187234336587,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.2719877064228058,
+      "p_cvr_given_click": 0.11230246722698212,
+      "expected_cpm_usd": 167.92852746628446,
+      "advertiser_value_per_impression_usd": 1.5272445045411587
+    },
+    {
+      "ad": {
+        "ad_id": "ad-062149",
+        "bid_usd": 1.767819935450036,
+        "billing": "cpc",
+        "quality": 0.9663410813995653,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.09272592514753342,
+      "p_cvr_given_click": 0.11244647949934006,
+      "expected_cpm_usd": 163.92273900885738,
+      "advertiser_value_per_impression_usd": 0.5213351920247078
+    },
+    {
+      "ad": {
+        "ad_id": "ad-065571",
+        "bid_usd": 1.7067791982086358,
+        "billing": "cpc",
+        "quality": 0.9722640458284025,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.0958818793296814,
+      "p_cvr_given_click": 0.110134556889534,
+      "expected_cpm_usd": 163.6491971250508,
+      "advertiser_value_per_impression_usd": 0.5279954057186842
+    },
+    {
+      "ad": {
+        "ad_id": "ad-026381",
+        "bid_usd": 0.6645124986818878,
+        "billing": "cpc",
+        "quality": 0.7370070616084654,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.236169695854187,
+      "p_cvr_given_click": 0.15243704617023468,
+      "expected_cpm_usd": 156.9377147050073,
+      "advertiser_value_per_impression_usd": 1.8000505864620209
+    },
+    {
+      "ad": {
+        "ad_id": "ad-056186",
+        "bid_usd": 0.603885675876586,
+        "billing": "cpc",
+        "quality": 0.9333413046664141,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.25595298409461975,
+      "p_cvr_given_click": 0.08230725675821304,
+      "expected_cpm_usd": 154.56634079260851,
+      "advertiser_value_per_impression_usd": 1.0533394291996956
+    },
+    {
+      "ad": {
+        "ad_id": "ad-010451",
+        "bid_usd": 0.9053884522264519,
+        "billing": "cpc",
+        "quality": 0.8159654593549199,
+        "countries": [
+          "GB"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.16766878962516785,
+      "p_cvr_given_click": 0.11744880676269531,
+      "expected_cpm_usd": 151.8053859254133,
+      "advertiser_value_per_impression_usd": 0.9846249595284462
+    },
+    {
+      "ad": {
+        "ad_id": "ad-062087",
+        "bid_usd": 0.713481084273674,
+        "billing": "cpc",
+        "quality": 0.6671215947500797,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.2087695151567459,
+      "p_cvr_given_click": 0.09217973053455353,
+      "expected_cpm_usd": 148.95310003732428,
+      "advertiser_value_per_impression_usd": 0.9622158482670784
+    },
+    {
+      "ad": {
+        "ad_id": "ad-098026",
+        "bid_usd": 1.174227496182945,
+        "billing": "cpc",
+        "quality": 0.8877189749361036,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.12436395138502121,
+      "p_cvr_given_click": 0.11361637711524963,
+      "expected_cpm_usd": 146.03157125025095,
+      "advertiser_value_per_impression_usd": 0.7064890582114458
+    },
+    {
+      "ad": {
+        "ad_id": "ad-078350",
+        "bid_usd": 1.2282650903398589,
+        "billing": "cpc",
+        "quality": 0.8330114896417995,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.11677003651857376,
+      "p_cvr_given_click": 0.07844223827123642,
+      "expected_cpm_usd": 143.42455945347461,
+      "advertiser_value_per_impression_usd": 0.45798514038324356
+    },
+    {
+      "ad": {
+        "ad_id": "ad-070674",
+        "bid_usd": 1.8360906097680483,
+        "billing": "cpc",
+        "quality": 0.6000670579361218,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.07574575394392014,
+      "p_cvr_given_click": 0.1286865472793579,
+      "expected_cpm_usd": 139.07606754623288,
+      "advertiser_value_per_impression_usd": 0.48737297765910625
+    },
+    {
+      "ad": {
+        "ad_id": "ad-013401",
+        "bid_usd": 0.6792187331869649,
+        "billing": "cpc",
+        "quality": 0.8186160992015555,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.19866979122161865,
+      "p_cvr_given_click": 0.07572861760854721,
+      "expected_cpm_usd": 134.94024391606663,
+      "advertiser_value_per_impression_usd": 0.7522494532167912
+    },
+    {
+      "ad": {
+        "ad_id": "ad-023950",
+        "bid_usd": 0.9436062573628341,
+        "billing": "cpc",
+        "quality": 0.896563949020188,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.13920389115810394,
+      "p_cvr_given_click": 0.11517559736967087,
+      "expected_cpm_usd": 131.35366274604178,
+      "advertiser_value_per_impression_usd": 0.8016445674002171
+    },
+    {
+      "ad": {
+        "ad_id": "ad-065288",
+        "bid_usd": 0.8656410659237208,
+        "billing": "cpc",
+        "quality": 0.6334480751525274,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.15140163898468018,
+      "p_cvr_given_click": 0.10620018094778061,
+      "expected_cpm_usd": 131.0594761532969,
+      "advertiser_value_per_impression_usd": 0.8039440959692001
+    },
+    {
+      "ad": {
+        "ad_id": "ad-070569",
+        "bid_usd": 0.6504341319059757,
+        "billing": "cpc",
+        "quality": 0.7606168606230886,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4
+      },
+      "p_ctr": 0.17940090596675873,
+      "p_cvr_given_click": 0.12538863718509674,
+      "expected_cpm_usd": 116.68847253563428,
+      "advertiser_value_per_impression_usd": 1.1247417889535427
+    },
+    {
+      "ad": {
+        "ad_id": "ad-087417",
+        "bid_usd": 0.5011563492498151,
+        "billing": "cpc",
+        "quality": 0.6984217379550525,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 2
+      },
+      "p_ctr": 0.23204313218593597,
+      "p_cvr_given_click": 0.09925514459609985,
+      "expected_cpm_usd": 116.28988899479594,
+      "advertiser_value_per_impression_usd": 1.1515737511217594
+    },
+    {
+      "ad": {
+        "ad_id": "ad-016278",
+        "bid_usd": 1.3943797303079486,
+        "billing": "cpc",
+        "quality": 0.8681415914800932,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0
+      },
+      "p_ctr": 0.08253989368677139,
+      "p_cvr_given_click": 0.09641874581575394,
+      "expected_cpm_usd": 115.09195469860704,
+      "advertiser_value_per_impression_usd": 0.39791963063180447
+    },
+    {
+      "ad": {
+        "ad_id": "ad-030257",
+        "bid_usd": 1.506745037376203,
+        "billing": "cpc",
+        "quality": 0.578523359765345,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.07431094348430634,
+      "p_cvr_given_click": 0.14527826011180878,
+      "expected_cpm_usd": 111.96764531772206,
+      "advertiser_value_per_impression_usd": 0.539788231253624
+    },
+    {
+      "ad": {
+        "ad_id": "ad-051299",
+        "bid_usd": 0.6722925019682733,
+        "billing": "cpc",
+        "quality": 0.7535506341939511,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 6
+      },
+      "p_ctr": 0.1597985029220581,
+      "p_cvr_given_click": 0.08249072730541229,
+      "expected_cpm_usd": 107.43133534025488,
+      "advertiser_value_per_impression_usd": 0.6590947508811951
+    },
+    {
+      "ad": {
+        "ad_id": "ad-014812",
+        "bid_usd": 0.9426677255832523,
+        "billing": "cpc",
+        "quality": 0.535380805966932,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.10754095017910004,
+      "p_cvr_given_click": 0.11896346509456635,
+      "expected_cpm_usd": 101.37538291239407,
+      "advertiser_value_per_impression_usd": 0.6396722048521042
+    },
+    {
+      "ad": {
+        "ad_id": "ad-094559",
+        "bid_usd": 0.7552434435339714,
+        "billing": "cpc",
+        "quality": 0.7819760197962282,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.1334623545408249,
+      "p_cvr_given_click": 0.10903314501047134,
+      "expected_cpm_usd": 100.79656822556436,
+      "advertiser_value_per_impression_usd": 0.727591011673212
+    },
+    {
+      "ad": {
+        "ad_id": "ad-055601",
+        "bid_usd": 0.5534635194818295,
+        "billing": "cpc",
+        "quality": 0.5942643095468998,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 1
+      },
+      "p_ctr": 0.17253148555755615,
+      "p_cvr_given_click": 0.09680672734975815,
+      "expected_cpm_usd": 95.48988321811346,
+      "advertiser_value_per_impression_usd": 0.8351104333996773
+    },
+    {
+      "ad": {
+        "ad_id": "ad-068749",
+        "bid_usd": 0.720502583996963,
+        "billing": "cpc",
+        "quality": 0.9944770392311997,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 5
+      },
+      "p_ctr": 0.11589137464761734,
+      "p_cvr_given_click": 0.09142164140939713,
+      "expected_cpm_usd": 83.50003489656842,
+      "advertiser_value_per_impression_usd": 0.5297489929944277
+    },
+    {
+      "ad": {
+        "ad_id": "ad-086265",
+        "bid_usd": 0.5069167820160374,
+        "billing": "cpc",
+        "quality": 0.7317835512868532,
+        "countries": [
+          "US"
+        ],
+        "active": true,
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3
+      },
+      "p_ctr": 0.12238059192895889,
+      "p_cvr_given_click": 0.1253870129585266,
+      "expected_cpm_usd": 62.03677584184568,
+      "advertiser_value_per_impression_usd": 0.7672468200325966
+    }
+  ]
+}

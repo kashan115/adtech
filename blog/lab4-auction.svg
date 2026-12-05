@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="384" viewBox="0 0 1200 384" role="img" aria-labelledby="title desc">
+  <title id="title">Lab 4: check eligibility, apply quality and compute a toy auction price</title>
+  <desc id="desc">Take unchanged ranked candidates from Lab 3. Reject candidates failing activity, country, budget, frequency or floor checks. Order eligible candidates by expected CPM times quality to the configured exponent, then calculate first-price or bounded second-price clearing CPM. Return an eligible winner or explicit no-fill. These are CPU snapshot rules, not atomic budget reservations or payment settlement.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#7d8996"/></marker>
+    <style>text{font-family:'Segoe UI',Arial,sans-serif;fill:#172131}.heading{font-size:23px;font-weight:700}.node{font-size:21px;font-weight:700}.body{font-size:18px}.note{font-size:17px;fill:#4b5969}.arrow{fill:none;stroke:#7d8996;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="382" rx="12" fill="#f6f8fb" stroke="#dce2e9"/>
+  <text class="heading" x="24" y="38">LAB 4 - CHECK WHO MAY WIN, THEN WORK OUT THE PRICE</text>
+  <g class="step" text-anchor="middle">
+    <rect x="20" y="84" width="260" height="143" rx="9" fill="#e8ebf0" stroke="#cdd4dd"/>
+    <text class="node" x="150" y="123">Ranked candidates</text>
+    <text class="body" x="150" y="159">Lab 3 scores + identities</text>
+    <text class="body" x="150" y="188">Simulated business fields</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="320" y="84" width="260" height="143" rx="9" fill="#d5e6fc" stroke="#afcff9"/>
+    <text class="node" x="450" y="123">Eligibility rules</text>
+    <text class="body" x="450" y="159">Active + country + budget</text>
+    <text class="body" x="450" y="188">Frequency cap + floor</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="620" y="84" width="260" height="143" rx="9" fill="#e3dbfa" stroke="#cbbef1"/>
+    <text class="node" x="750" y="123">Quality + auction</text>
+    <text class="body" x="750" y="159">Order eligible candidates</text>
+    <text class="body" x="750" y="188">First / second clearing price</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="920" y="84" width="260" height="143" rx="9" fill="#fbe9d2" stroke="#ecd5b4"/>
+    <text class="node" x="1050" y="123">Winner or no fill</text>
+    <text class="body" x="1050" y="159">Winner + clearing eCPM</text>
+    <text class="body" x="1050" y="188">Explicit rejection reasons</text>
+  </g>
+  <path class="arrow" d="M281 155 H314"/>
+  <path class="arrow" d="M581 155 H614"/>
+  <path class="arrow" d="M881 155 H914"/>
+  <text class="note" x="600" y="265" text-anchor="middle">CPU business rules on both device paths - no GPU speedup is implied</text>
+  <rect x="20" y="294" width="1160" height="69" rx="9" fill="#fff" stroke="#dce2e9"/>
+  <text class="body" x="42" y="322" font-weight="700">The ranking leader can lose eligibility. Nobody eligible means no fill.</text>
+  <text class="note" x="42" y="348">Second price is floor-bounded and capped by the winner's expected CPM. This is not real CPC settlement or pacing.</text>
+</svg>

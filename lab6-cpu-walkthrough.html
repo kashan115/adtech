@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lab 6 CPU streaming feedback workshop: actual impression, click and conversion events, SQLite online features, replay, out-of-order delivery, crash recovery, freshness, and the separate training loop.">
+  <title>Lab 6: Your CPU Streaming Feedback Workshop</title>
+  <style>
+    :root { color-scheme: light; --ink: #153940; --muted: #466773; --paper: #fff; --canvas: #edf5f4; --line: #d2e3e0; --accent: #087b70; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font: 16px/1.65 system-ui, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+    a { color: #086657; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible, pre:focus-visible, .table-wrap:focus-visible { outline: 3px solid #b27103; outline-offset: 4px; }
+    header { background: #173d42; color: white; padding: 48px max(24px, calc((100vw - 1080px) / 2)); }
+    header p { max-width: 910px; color: #e0f0ed; }
+    header a { color: #b1ece0; }
+    h1 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.13; max-width: 940px; margin: 12px 0 22px; }
+    h2 { font-size: 1.8rem; line-height: 1.25; margin: 8px 0 18px; }
+    h3 { font-size: 1.2rem; margin: 26px 0 10px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 750; }
+    .tags, .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tag { border: 1px solid #599493; border-radius: 99px; padding: 4px 12px; font-size: .85rem; }
+    nav { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid var(--line); }
+    nav .links { display: flex; gap: 18px; max-width: 1130px; margin: auto; padding: 15px 24px; overflow-x: auto; }
+    nav a { flex: 0 0 auto; font-size: .9rem; font-weight: 700; text-decoration: none; }
+    main { max-width: 1128px; margin: auto; padding: 26px 24px 60px; min-width: 0; }
+    section { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 4vw, 38px); margin-bottom: 24px; min-width: 0; }
+    section > :last-child { margin-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 20px; background: #f3f8f7; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+    .card h3 { margin-top: 0; }
+    .callout { border-left: 4px solid var(--accent); background: #e7f5f1; padding: 16px 20px; margin: 20px 0; }
+    .warning { border-color: #ac6500; background: #fff5e6; }
+    .muted { color: var(--muted); font-size: .92rem; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; min-width: 650px; font-size: .93rem; }
+    caption { padding: 12px 14px; text-align: left; font-weight: 700; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: #e9f3f0; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tr.highlight { background: #eaf6f0; }
+    code { font: .89em/1.5 Consolas, "Courier New", monospace; background: #edf3f2; border-radius: 4px; padding: 2px 5px; }
+    pre { background: #162f35; color: #e6f4f0; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: .9rem; }
+    pre code { background: none; padding: 0; color: inherit; }
+    li { margin: 7px 0; }
+    .flow { margin: 20px 0; }
+    .flow span { padding: 10px 14px; border-radius: 8px; background: #e8f2ee; font-weight: 650; }
+    .flow b { color: var(--accent); }
+    details { border: 1px solid var(--line); border-radius: 10px; padding: 15px 18px; margin: 12px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { text-align: center; padding: 5px 24px 35px; color: var(--muted); }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } main { padding: 18px 12px; } header { padding: 35px 22px; } h2 { font-size: 1.5rem; } }
+    @media print {
+      body { background: white; font-size: 10pt; }
+      nav { display: none; }
+      header { padding: 18px; background: white; color: black; }
+      header p, header a { color: black; }
+      main { max-width: none; padding: 0; }
+      section { border: 0; padding: 15px 0; }
+      h2, h3 { break-after: avoid; }
+      tr, .callout { break-inside: avoid; }
+      pre { white-space: pre-wrap; background: #f4f4f4; color: black; }
+      table { min-width: 0; }
+      .table-wrap { overflow: visible; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Lab 06 / CPU office desktop / saved run 20261009</div>
+    <h1>Your clicks become<br>durable online features.</h1>
+    <p>Follow real saved synthetic events from publication to counters. Pause consumption, replay deliveries, reverse their arrival order, and recover an interrupted consumer. Learn why fresh features and newly trained model weights are two different things.</p>
+    <div class="tags"><span class="tag">119 synthetic events</span><span class="tag">100 impressions / 18 clicks / 1 conversion</span><span class="tag">SQLite durable stream</span><span class="tag">No GPU or broker needed</span></div>
+    <p><a href="lab5-cpu-walkthrough.html">Previous: CPU Lab 5</a> &middot; <a href="README.md">Project overview</a> &middot; <a href="labs/06-feedback/README.md">Lab 6 reference notes</a></p>
+  </header>
+  <nav aria-label="Feedback workshop sections"><div class="links">
+    <a href="#start">Start here</a><a href="#input">Events</a><a href="#flow">Inside SQLite</a><a href="#output">Results</a><a href="#run">Run it</a><a href="#replay">Replay</a><a href="#ordering">Arrival order</a><a href="#recovery">Failures</a><a href="#freshness">Freshness</a><a href="#learning">Learning loop</a><a href="#kafka">Kafka later</a><a href="#artifacts">Your files</a><a href="#practice">Practice</a>
+  </div></nav>
+  <main>
+    <div class="callout"><strong>New real-data track:</strong> <a href="real-data-labs-walkthrough.html#lab6">Replay 20,000 observed impressions and 4,705 click labels</a>. Identity/timing fields are simulated; this is not feedback caused by a live auction. This page preserves the original synthetic recording.</div>
+    <section id="start">
+      <div class="eyebrow">The question this lab answers</div>
+      <h2>Can the next decision learn what happened without counting it twice?</h2>
+      <div class="flow" aria-label="Implemented local feedback path"><span>Synthetic events</span><b aria-hidden="true">&rarr;</b><span>Durable event log</span><b aria-hidden="true">&rarr;</b><span>Consumer + deduplication</span><b aria-hidden="true">&rarr;</b><span>Online feature row</span></div>
+      <div class="grid">
+        <div class="card"><h3>What actually ran</h3><p>Published <strong>119 events</strong>, consumed 25, restarted the CLI, and consumed the remaining 94. Final counters were <strong>100 impressions, 18 clicks, 1 conversion</strong>. Replays and all six event-arrival orders preserved the intended counts.</p></div>
+        <div class="card"><h3>What did not run</h3><p><strong>Kafka NOT RUN. No model retraining. No automatic inference integration.</strong> This lab used the included single-machine SQLite equivalent. No real ad was delivered, no budget was charged, and no cloud resource was provisioned.</p></div>
+      </div>
+      <div class="callout"><strong>The key distinction:</strong> an event says what happened; a feature summarizes history; a model predicts what might happen. Updating one does not automatically update the others.</div>
+      <h3 id="environment">Your CPU environment is already ready</h3>
+      <p>The run used <strong>Python 3.12.10, SQLite 3.49.1, and NumPy 2.5.3</strong> on Windows 11 with 16 logical CPUs. SQLite ships with Python. The existing <code>.venv</code> and installed <code>adlab</code> command were reused; <strong>no new dependency installation</strong> was needed.</p>
+      <p>SQLite used <code>journal_mode=WAL</code> and <code>synchronous=FULL</code>. These support local transactional durability; they are not replication or protection against losing the whole disk. This was a correctness/recovery exercise, <strong>not a throughput, p99, or production capacity benchmark</strong>.</p>
+      <p class="muted">Recorded 2026-10-10 02:20 UTC, or 2026-10-09 19:20 at UTC-07:00. The artifact folder retains the 20261009 label. Every CLI consumer is bounded and exits; no background consumer or server is left running.</p>
+    </section>
+
+    <section id="input">
+      <div class="eyebrow">01 / understand the input before the machinery</div>
+      <h2>An impression, a click, and a conversion are separate events</h2>
+      <p>An <strong>impression</strong> means an ad was shown, a <strong>click</strong> means it was clicked, and a <strong>conversion</strong> represents a desired downstream action. Here these are <em>generated teaching labels</em>, not observed users, purchases, or financial records.</p>
+      <p>The producer generated 100 impressions with a 20% click probability and a 10% conversion probability <em>conditional on a generated click</em>, using seed 42. The actual draws yielded 18 clicks and 1 conversion. That is <strong>119 event messages, not 119 impressions</strong>.</p>
+      <h3>Actual input preview: three complete events from one lifecycle</h3>
+      <p>This is the converted impression ending in <code>:72</code> from <a href="artifacts/lab6-cpu-office-20261009/events.json">events.json</a>. It is a <strong>3-of-119 preview</strong>; none of the fields within these three events are omitted. Notice the same impression/user/ad identity and three different event IDs.</p>
+      <pre tabindex="0"><code id="event-example">{
+  "events": [
+    {
+      "event_id": "46d06a30-368c-5b2a-950d-8efc910d1c59",
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:72",
+      "event_type": "impression",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "event_time": "2026-10-10T02:20:16.532450+00:00",
+      "schema_version": 1
+    },
+    {
+      "event_id": "1852e9e0-69fd-55e4-98c0-164eb090d63f",
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:72",
+      "event_type": "click",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "event_time": "2026-10-10T02:20:16.532450+00:00",
+      "schema_version": 1
+    },
+    {
+      "event_id": "a4047a46-2742-5236-978d-1fc76c4b673e",
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:72",
+      "event_type": "conversion",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "event_time": "2026-10-10T02:20:16.532450+00:00",
+      "schema_version": 1
+    }
+  ]
+}</code></pre>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Event field meanings"><table>
+        <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th><th scope="col">Important rule</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">event_id</th><td>Immutable identity of one event.</td><td>Retry the original payload with its original ID. Changing a payload while retaining its ID is a conflict.</td></tr>
+          <tr><th scope="row">impression_id</th><td>Connects the impression, click, and conversion lifecycle.</td><td>One counted instance of each stage per impression, even if a duplicate stage gets a new event ID.</td></tr>
+          <tr><th scope="row">event_type</th><td><code>impression</code>, <code>click</code>, or <code>conversion</code>.</td><td>No arbitrary event types in schema version 1.</td></tr>
+          <tr><th scope="row">user_id + ad_id</th><td>The composite key of the online aggregate.</td><td>An impression cannot change user/ad identity later. These sample IDs are synthetic, not personal data.</td></tr>
+          <tr><th scope="row">event_time</th><td>Producer-supplied timestamp, normalized to UTC.</td><td>An explicit timezone is required. It is not a consumer offset or an ingestion timestamp.</td></tr>
+          <tr><th scope="row">schema_version</th><td>Event contract version; currently 1.</td><td>Version changes require an explicit compatible processing path.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warning"><strong>Connection to earlier labs:</strong> <code>ad-035871</code> is the saved Lab 4 auction winner, reused only as an illustrative ID. These new events were not produced by a real delivery or Lab 5's prediction. The generator gives all 119 events the same generation timestamp; it does not simulate realistic impression-to-click or conversion delays.</div>
+    </section>
+
+    <section id="flow">
+      <div class="eyebrow">02 / a log is not a feature</div>
+      <h2>Five tables do five different jobs</h2>
+      <p>Think of the log as a receipt book and the online feature row as a running summary. Publishing adds receipts. Consumption updates the summary. Reading the summary does <strong>not</strong> process unhandled receipts.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="SQLite table roles and final row counts"><table id="table-counts">
+        <caption>Main feedback.sqlite after the baseline and audit replay</caption>
+        <thead><tr><th scope="col">Table</th><th scope="col">Rows</th><th scope="col">Purpose</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">event_log</th><td>119</td><td>Sequence number, unique event ID, immutable normalized JSON payload.</td></tr>
+          <tr><th scope="row">consumer_offsets</th><td>2</td><td>Last sequence read by <code>online-features-v1</code> and the separate <code>replay-audit</code> cursor. Both ended at 119.</td></tr>
+          <tr><th scope="row">processed_events</th><td>119</td><td>Durable event-ID/payload deduplication shared by this database's materializer.</td></tr>
+          <tr><th scope="row">impression_state</th><td>100</td><td>One lifecycle row per impression, with seen flags for impression/click/conversion.</td></tr>
+          <tr><th scope="row">online_features</th><td>1</td><td>One aggregate for the pair <code>(user-0, ad-035871)</code>, not one row per event.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>The transaction boundary is the safety boundary</h3>
+      <pre tabindex="0"><code>append(events):
+  BEGIN IMMEDIATE
+  validate immutable event-ID/payload reuse
+  insert new events into event_log
+  COMMIT
+
+consume(limit, consumer):
+  BEGIN IMMEDIATE
+  read the cursor and the next events in sequence order
+  deduplicate + update lifecycle + update aggregate
+  remember processed IDs + advance this cursor
+  COMMIT all of those materialization effects together
+
+features(user_id, ad_id):
+  look up the already-materialized row; do not consume</code></pre>
+      <p>The source uses a single SQLite writer transaction for each <code>consume</code> batch. A failure in the middle rolls back <em>that batch's</em> lifecycle, deduplication, aggregate, and offset changes. Previously committed batches remain. The earlier append transaction is separate, so its durable input can be replayed.</p>
+      <p><strong>Backlog</strong> means the number of log rows beyond a consumer's saved offset. <strong>Applied</strong> counts previously unseen event IDs processed successfully. It does <em>not</em> mean the number of impressions, clicks, or counters that increased.</p>
+    </section>
+
+    <section id="output">
+      <div class="eyebrow">03 / read the actual output</div>
+      <h2>Published first, materialized later</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Recorded feedback stage results"><table id="baseline-results">
+        <caption>One baseline cohort; totals are lifetime counts for user-0 / ad-035871</caption>
+        <thead><tr><th scope="col">Stage</th><th scope="col">Read / applied</th><th scope="col">Offset / backlog</th><th scope="col">Impressions</th><th scope="col">Clicks</th><th scope="col">Conversions</th><th scope="col">Smoothed CTR</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Published; before consume</th><td>Not consumed</td><td>0* / 119</td><td>0</td><td>0</td><td>0</td><td>10.00%</td></tr>
+          <tr><th scope="row">Partial consume</th><td>25 / 25</td><td>25 / 94</td><td>22</td><td>3</td><td>0</td><td>12.50%</td></tr>
+          <tr class="highlight"><th scope="row">Restart and drain</th><td>94 / 94</td><td>119 / 0</td><td>100</td><td>18</td><td>1</td><td>17.27%</td></tr>
+          <tr><th scope="row">Consume while idle</th><td>0 / 0</td><td>119 / 0</td><td>100</td><td>18</td><td>1</td><td>17.27%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">*Before the first consume, no cursor row exists; the effective start offset is 0. Each CLI command ran in a new process. The partial limit is 25 <em>events</em>, which happened to include 22 impressions and 3 clicks.</p>
+      <details><summary>Actual cold-start output after publishing, before consuming</summary>
+        <p>Complete saved contents of <code>02-before-consume.json</code>. The log already contains events, but this feature key has not been materialized.</p>
+        <pre tabindex="0"><code id="cold-output">{
+  "transport": "sqlite",
+  "features": {
+    "found": false,
+    "user_id": "user-0",
+    "ad_id": "ad-035871",
+    "impressions": 0,
+    "clicks": 0,
+    "conversions": 0,
+    "smoothed_ctr": 0.1,
+    "prior": "Beta(1,9), explicit cold-start prior",
+    "event_age_seconds": null
+  }
+}</code></pre>
+      </details>
+      <h3>Actual final feature-read output, complete and unrounded</h3>
+      <p>These are the saved contents of <code>06-after-consume.json</code>. The CLI's console output additionally identifies its report path. Re-reading later changes <code>event_age_seconds</code>; the snapshot below does not update itself.</p>
+      <pre tabindex="0"><code id="final-output">{
+  "transport": "sqlite",
+  "features": {
+    "user_id": "user-0",
+    "ad_id": "ad-035871",
+    "impressions": 100,
+    "clicks": 18,
+    "conversions": 1,
+    "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+    "materialized_at": "2026-10-10T02:20:18.525643+00:00",
+    "found": true,
+    "smoothed_ctr": 0.17272727272727273,
+    "event_age_seconds": 2.500926
+  }
+}</code></pre>
+      <h3>Why 17.27% instead of 18%?</h3>
+      <pre tabindex="0"><code>Raw observed CTR = clicks / impressions
+                 = 18 / 100 = 18%
+
+Smoothed CTR     = (clicks + 1) / (impressions + 10)
+                 = 19 / 110 = 17.272727...%
+
+Cold start       = 1 / 10 = 10%
+Partial consume  = (3 + 1) / (22 + 10) = 12.5%</code></pre>
+      <p>The <strong>Beta(1,9) prior</strong> contributes one pseudo-click and nine pseudo-non-clicks. It pulls small-sample estimates toward 10%. This is an explicit teaching prior, not a universal ad baseline or Lab 5's neural prediction. Eighteen synthetic clicks do not measure model accuracy or business lift.</p>
+      <p>The counts are <strong>lifetime totals</strong>, not rolling 5-minute or 24-hour features. <code>found=false</code> means no aggregate row; <code>found=true</code> can still have zero counts when only a pending click/conversion has arrived.</p>
+    </section>
+
+    <section id="run">
+      <div class="eyebrow">04 / repeat it without overwriting evidence</div>
+      <h2>Run the CPU path in one PowerShell terminal</h2>
+      <p>The recorded experiment is already finished. These commands create a <strong>new practice directory</strong> and leave the recorded databases alone. Keep the same terminal open so its path variables remain available.</p>
+      <h3>1. Create an isolated practice database</h3>
+      <pre tabindex="0"><code id="practice-setup">Set-Location C:\Users\kkashanjat\ADTECH
+$run = Join-Path .\artifacts ("lab6-practice-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $run -ErrorAction Stop | Out-Null
+$db = Join-Path $run "feedback.sqlite"</code></pre>
+      <h3>2. Publish and read before consumption</h3>
+      <pre tabindex="0"><code id="practice-publish">$published = Join-Path $run "01-published.json"
+$before = Join-Path $run "02-before-consume.json"
+.\.venv\Scripts\adlab.exe feedback publish --database $db --transport sqlite --impressions 100 --seed 42 --user-id user-0 --ad-id ad-035871 --output $published
+.\.venv\Scripts\adlab.exe feedback show --database $db --transport sqlite --user-id user-0 --ad-id ad-035871 --output $before</code></pre>
+      <p>Expect <code>published: 119</code>, but <code>found: false</code> and zero counters. Publishing and reading are not consuming. Do not run publish a second time unless you intend to create another cohort.</p>
+      <h3>3. Consume only the first 25 messages</h3>
+      <pre tabindex="0"><code id="practice-partial">$partial = Join-Path $run "03-partial.json"
+$peek = Join-Path $run "04-after-partial.json"
+.\.venv\Scripts\adlab.exe feedback consume --database $db --transport sqlite --max-events 25 --user-id user-0 --ad-id ad-035871 --output $partial
+.\.venv\Scripts\adlab.exe feedback show --database $db --transport sqlite --user-id user-0 --ad-id ad-035871 --output $peek</code></pre>
+      <p>Expect 22 impressions, 3 clicks, 0 conversions, offset 25, backlog 94. The consume process has now exited, but these results persist in SQLite.</p>
+      <h3>4. Start another consumer invocation and drain</h3>
+      <pre tabindex="0"><code id="practice-drain">$drained = Join-Path $run "05-drained.json"
+$after = Join-Path $run "06-after-consume.json"
+$idle = Join-Path $run "07-idle.json"
+.\.venv\Scripts\adlab.exe feedback consume --database $db --transport sqlite --max-events 10000 --user-id user-0 --ad-id ad-035871 --output $drained
+.\.venv\Scripts\adlab.exe feedback show --database $db --transport sqlite --user-id user-0 --ad-id ad-035871 --output $after
+.\.venv\Scripts\adlab.exe feedback consume --database $db --transport sqlite --max-events 10000 --user-id user-0 --ad-id ad-035871 --output $idle</code></pre>
+      <p>The first command processes 94 events and ends at offset 119. The last command reads 0. The seven saved JSON files preserve each stage. With this environment and seed, counts repeat; IDs, timestamps, and event ages do not.</p>
+      <details><summary>Repeat the entire recorded experiment, including deliberate failure cases</summary>
+        <p>This runner reuses the existing implementation and the earlier lab artifacts for provenance. It refuses a populated output directory. It deliberately exits <em>one child consumer of its own new database</em> with code 73, verifies rollback, then recovers. It does not stop existing services or touch a production system.</p>
+        <pre tabindex="0"><code id="full-run">$repeat = Join-Path .\artifacts ("lab6-repeat-" + [guid]::NewGuid().ToString("N"))
+.\.venv\Scripts\python.exe .\artifacts\lab6-cpu-office-20261009\run_cpu_feedback.py --output $repeat</code></pre>
+        <p>The intentionally blocked poison-event scenario has its own database. A successful overall run records that expected failure rather than hiding it. The baseline and crash-recovery databases finish with their input drained.</p>
+      </details>
+    </section>
+
+    <section id="replay">
+      <div class="eyebrow">05 / retry delivery, not the business action</div>
+      <h2>Three different meanings of &ldquo;do it again&rdquo;</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Replay and rebuild results"><table id="replay-results">
+        <thead><tr><th scope="col">Experiment</th><th scope="col">Inserted</th><th scope="col">Read / applied</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Append the exact saved 119 events again</th><td>0</td><td>0 / 0 on the existing cursor</td><td>Main counters stay 100 / 18 / 1. Identical IDs and normalized payloads are duplicates.</td></tr>
+          <tr><th scope="row">Start the replay-audit cursor in the same database</th><td>No append</td><td>119 / 0</td><td>The new cursor reads the log, but shared processed-event state prevents reapplying effects.</td></tr>
+          <tr><th scope="row">Rebuild into an empty database</th><td>119</td><td>119 / 119</td><td>The new database independently reconstructs 100 / 18 / 1. Its materialization timestamps are new.</td></tr>
+          <tr><th scope="row">New IDs for already-seen lifecycle stages</th><td>3</td><td>3 / 3</td><td>In the separate ordering scenario, 1 / 1 / 1 stays 1 / 1 / 1. New events do not imply new counter effects.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warning"><strong>A new group name is not a new feature namespace.</strong> This implementation scopes offsets by consumer name, but <code>processed_events</code>, lifecycles, and aggregates are shared inside the database. Use a separate database for an independent rebuild; merely changing <code>--group</code> does not rebuild features from scratch.</div>
+      <h3>Executable example: replay the saved input, not a newly generated cohort</h3>
+      <p>Run from the project root. This creates its own new replay directory and prints the three different outcomes. It reads the saved 119 events without changing them.</p>
+      <pre tabindex="0"><code id="replay-example">@'
+import json
+import uuid
+from pathlib import Path
+from adtech_lab.feedback import Event, FeedbackStore
+
+source = Path(r"artifacts\lab6-cpu-office-20261009\events.json")
+events = [Event(**row) for row in json.loads(source.read_text())["events"]]
+folder = Path("artifacts") / ("lab6-replay-" + uuid.uuid4().hex)
+folder.mkdir(exist_ok=False)
+with FeedbackStore(folder / "feedback.sqlite") as store:
+    print("First append:", store.append(events))
+    print("First consume:", store.consume())
+    print("Duplicate append:", store.append(events))
+    print("Same cursor:", store.consume())
+    print("New cursor:", store.consume(consumer="audit"))
+    f = store.features("user-0", "ad-035871")
+    print("Totals:", f["impressions"], f["clicks"], f["conversions"])
+print("Saved in:", folder)
+'@ | .\.venv\Scripts\python.exe -</code></pre>
+      <pre tabindex="0"><code>First append: 119
+First consume: {'read': 119, 'applied': 119, 'offset': 119, 'backlog': 0}
+Duplicate append: 0
+Same cursor: {'read': 0, 'applied': 0, 'offset': 119, 'backlog': 0}
+New cursor: {'read': 119, 'applied': 0, 'offset': 119, 'backlog': 0}
+Totals: 100 18 1</code></pre>
+      <p class="muted">The final line also prints your new directory. The existing producer gives each invocation a new run ID, even with the same seed. Re-running <code>publish</code> creates new impressions, not duplicates. Even with a manually fixed run ID, regenerating a different event timestamp would conflict with immutable payload identity; replay the saved payload instead.</p>
+    </section>
+
+    <section id="ordering">
+      <div class="eyebrow">06 / delivery order is not business order</div>
+      <h2>A click arriving first must wait for its impression</h2>
+      <p>For one impression, the materializer remembers three seen flags: <code>I</code> for impression, <code>C</code> for click, and <code>V</code> for conversion. These are flags, not raw delivery counters.</p>
+      <pre tabindex="0"><code>Counted impressions = I
+Counted clicks      = I * C
+Counted conversions = I * C * V
+
+Aggregate update = new counted tuple - old counted tuple</code></pre>
+      <p>A conversion received first is retained as pending. A click alone does not count until its impression exists. When the missing prerequisite arrives, the aggregate receives only the newly enabled effects. In this toy contract, one impression can contribute at most one of each stage.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="All six recorded event arrival orders"><table id="ordering-results">
+        <caption>Actual separate-key experiments; each tuple is (impressions, clicks, conversions)</caption>
+        <thead><tr><th scope="col">Arrival order</th><th scope="col">After first event</th><th scope="col">After second event</th><th scope="col">After third event</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">I &rarr; C &rarr; V</th><td>(1, 0, 0)</td><td>(1, 1, 0)</td><td>(1, 1, 1)</td></tr>
+          <tr><th scope="row">I &rarr; V &rarr; C</th><td>(1, 0, 0)</td><td>(1, 0, 0)</td><td>(1, 1, 1)</td></tr>
+          <tr><th scope="row">C &rarr; I &rarr; V</th><td>(0, 0, 0)</td><td>(1, 1, 0)</td><td>(1, 1, 1)</td></tr>
+          <tr><th scope="row">C &rarr; V &rarr; I</th><td>(0, 0, 0)</td><td>(0, 0, 0)</td><td>(1, 1, 1)</td></tr>
+          <tr><th scope="row">V &rarr; I &rarr; C</th><td>(0, 0, 0)</td><td>(1, 0, 0)</td><td>(1, 1, 1)</td></tr>
+          <tr><th scope="row">V &rarr; C &rarr; I</th><td>(0, 0, 0)</td><td>(0, 0, 0)</td><td>(1, 1, 1)</td></tr>
+        </tbody>
+      </table></div>
+      <p>These cases use six isolated synthetic user keys in <code>ordering.sqlite</code>, so they do not add to the main 100-impression cohort. Their event timestamps are deliberately ordered I, then C one second later, then V another second later; only <em>arrival</em> order is permuted.</p>
+      <p><strong>Important limitation:</strong> this is prerequisite gating, not full attribution. The code does not enforce an attribution window, a valid event-time sequence, multiple conversions per impression, or time-based expiration of pending events. Those need explicit business rules and additional state.</p>
+    </section>
+
+    <section id="recovery">
+      <div class="eyebrow">07 / failure is part of the experiment</div>
+      <h2>Prove what survives a failed consumer</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Recorded failure and recovery outcomes"><table id="failure-results">
+        <thead><tr><th scope="col">Case</th><th scope="col">What happened</th><th scope="col">Observed durable result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Conflicting append</th><td>A valid new event was followed by an existing ID with a different ad ID in the same append call.</td><td>The whole append rolled back. Log rows stayed 1; the valid prefix was not accidentally committed.</td></tr>
+          <tr><th scope="row">Conflicting processed replay</th><td>Reused a processed ID with changed payload via <code>apply</code>.</td><td>Explicit error; the existing aggregate stayed 1 / 0 / 0.</td></tr>
+          <tr><th scope="row">Poison identity</th><td>After committing the impression, tried to process a valid click followed by a conversion for the same impression but a different user.</td><td>Both attempts failed. Offset stayed 1, processed count stayed 1, and two events remained pending. The click was rolled back with its batch.</td></tr>
+          <tr><th scope="row">Abrupt child exit before commit</th><td>A child wrote an impression inside a transaction, then called <code>os._exit(73)</code> before the click and offset commit.</td><td>On reopen: two durable log events, zero processed rows, no feature row, no cursor row. The uncommitted work did not survive.</td></tr>
+          <tr class="highlight"><th scope="row">Restart after that exit</th><td>A normal consumer reopened the same database and consumed the saved input.</td><td>Read 2, applied 2, offset 2, backlog 0. Final counters: 1 / 1 / 0.</td></tr>
+          <tr><th scope="row">Invalid input contract</th><td>Empty ID, unsupported event type, schema version 2, timestamp without timezone.</td><td>All four inputs were rejected explicitly before publication.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>The actual child-process log</h3>
+      <pre tabindex="0"><code>IMPRESSION_WRITTEN_BUT_NOT_COMMITTED
+INTENTIONAL_EXIT_73_BEFORE_CLICK_AND_COMMIT</code></pre>
+      <p>This was an actual abrupt exit of a task-owned child process, not just an exception caught inside the consumer. It bypassed Python's normal context-manager cleanup. The parent checked exit code 73, reopened SQLite, inspected durable state, and then recovered.</p>
+      <div class="callout warning"><strong>Scope matters:</strong> this does not test machine power loss, disk corruption, remote replication, or a Kafka offset-commit failure. The isolated <code>poison.sqlite</code> deliberately remains blocked as evidence; the main <code>feedback.sqlite</code> is healthy and drained. No poison event was silently skipped or deleted to manufacture success.</div>
+      <details><summary>Why not skip the poison event or keep retrying forever?</summary><p>Skipping can lose a real business effect; endless retries block later work. A production policy should validate at ingestion, quarantine the original immutable payload with a reason, alert on the blocked offset, define who can approve correction, and preserve an auditable replay path. This lab has no built-in dead-letter queue or automatic correction. Its current behavior is fail without acknowledgment.</p></details>
+      <details><summary>What does &ldquo;exactly once&rdquo; really mean here?</summary><p>The local database atomically commits its feature effects and local cursor, and durable deduplication makes retries idempotent. That is a property of this materializer's state. It does not promise that a browser emits one event, a transport delivers one message, or an external billing system executes one charge. For Kafka, separate broker/database commits require at-least-once delivery with idempotent effects, not a distributed exactly-once claim.</p></details>
+    </section>
+
+    <section id="freshness">
+      <div class="eyebrow">08 / three clocks are not the same metric</div>
+      <h2>A recent event timestamp does not prove the stream is caught up</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Feature freshness field interpretation"><table>
+        <thead><tr><th scope="col">Field or signal</th><th scope="col">Implemented meaning</th><th scope="col">What not to conclude</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">latest_event_time</th><td>Maximum normalized event timestamp among successfully processed new events for this key.</td><td>Not an event-time watermark, the latest arrival, or proof that every older event was processed.</td></tr>
+          <tr><th scope="row">materialized_at</th><td>Wall-clock time when a new event most recently updated this aggregate row, even if its counter delta was zero.</td><td>Not the producer's event time, nor the time the database was merely read.</td></tr>
+          <tr><th scope="row">event_age_seconds</th><td>Current read time minus this key's latest event timestamp.</td><td>Not per-event processing latency or p99. An inactive key ages naturally; clock skew/future timestamps can make it negative.</td></tr>
+          <tr><th scope="row">backlog</th><td>Rows beyond this consumer's offset in the local log.</td><td>Not seconds of lag; event sizes, cost, and arrival rate can differ. Another consumer name has another cursor.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The saved final read reports age <strong>2.500926 seconds</strong>. The row's materialization timestamp is <strong>1.993193 seconds</strong> after its latest event timestamp. That interval includes the scripted pauses and separate CLI startups in this demonstration; it is <strong>not a measured steady-state freshness SLO</strong>.</p>
+      <p>Even after the first 25 events, <code>latest_event_time</code> already matched the final timestamp because the synthetic cohort shares one time. Yet <strong>94 events were still pending</strong>. Always examine backlog and processing progress alongside per-key age.</p>
+      <div class="callout"><strong>What a real service should observe:</strong> input rate, processing rate, oldest pending event age, per-partition lag, event-to-materialization latency distribution, invalid-event/replay counts, pending lifecycle age, writer contention, feature-read latency, and cold/stale fallback rate. These are design recommendations; this lab does not export all of them.</div>
+      <p>The log records sequence and payload, but no separate ingestion timestamp. The feature row keeps only its latest materialization time. Event-time windows, watermarks, lateness rules, historical feature versions, retention, and clock-skew policy are <strong>not implemented</strong>. WAL permits concurrent readers, but SQLite still serializes writers; one local database is not a horizontally distributed feature service.</p>
+    </section>
+
+    <section id="learning">
+      <div class="eyebrow">09 / close the loop without creating leakage</div>
+      <h2>Today's click can affect two different future paths</h2>
+      <div class="grid">
+        <div class="card"><h3>Fast path: online feature values</h3><p>Event &rarr; log &rarr; materialize &rarr; fetch a small keyed row during the next decision. With a model already trained to consume those features, changing values can change a prediction <em>without</em> changing weights.</p><p>In this lab, only the log, materializer, and Python feature-read method are implemented. A continuously running worker and integration into the request path are not installed.</p></div>
+        <div class="card"><h3>Slower path: new model weights</h3><p>Events &rarr; durable training data &rarr; mature labels &rarr; point-in-time feature joins &rarr; train &rarr; evaluate &rarr; register &rarr; canary &rarr; deploy. None of these training actions ran in Lab 6.</p><p>A click is a possible training signal, not a newly trained checkpoint. Delayed conversions need an attribution and label-maturity policy.</p></div>
+      </div>
+      <div class="callout warning"><strong>Lab 5 does not automatically read these counters.</strong> Its trained model still accepts exactly 13 dense and 26 categorical values. The existing MLP checkpoint and Lab 4 result were fingerprinted and stayed unchanged. Do not append arbitrary counters to the old tensor contract or treat the 17.27% smoothed rate as its neural prediction.</div>
+      <h3>What would be needed to connect the paths correctly?</h3>
+      <ol>
+        <li><strong>Define a versioned feature contract.</strong> Choose key, event rules, windows, retention, prior, missing/stale behavior, and data types. Lifetime counts are not a drop-in replacement for a time-windowed frequency cap.</li>
+        <li><strong>Record historical availability.</strong> Persist event/ingestion timing and feature versions so each training row uses only information actually available at that earlier decision. Today's final counters leak future clicks into yesterday's examples.</li>
+        <li><strong>Build consistent training and serving transforms.</strong> Same keys, defaults, normalization, hashing, and definitions. If a model's shape changes, train and version it explicitly.</li>
+        <li><strong>Join mature outcomes.</strong> Deduplicate events and define valid click/conversion attribution. &ldquo;No conversion yet&rdquo; is not always a final negative label.</li>
+        <li><strong>Evaluate and roll out safely.</strong> Check offline metrics and calibration, then on-time business outcomes with latency and cost guardrails. Register the model/feature versions together and support rollback.</li>
+      </ol>
+      <h3>Why not read the data lake during an auction?</h3>
+      <p>The critical path needs a small, bounded-latency keyed lookup, not a scan and aggregation over historical files. The lake supports durable history, backfills, and training; the online store supports fresh request-time access. A production caller needs an explicit timeout and cold/stale fallback policy so a slow feature store does not consume the whole auction deadline.</p>
+      <details><summary>What is training-serving skew in this example?</summary><p>If training uses a 24-hour click count but serving uses this lifetime count, the same field name means different things. Other examples include different priors, hashing, missing-value handling, delayed events, or using final lifetime aggregates in historical training rows. Sharing a schema name is insufficient; definitions, transformations, and point-in-time availability must match.</p></details>
+    </section>
+
+    <section id="kafka">
+      <div class="eyebrow">10 / change transport, keep the invariants</div>
+      <h2>What changes when Kafka replaces the local log?</h2>
+      <p><strong>Kafka NOT RUN</strong> in this office experiment. The optional adapter exists in <a href="src/adtech_lab/kafka.py">kafka.py</a>; the setup and shutdown commands are in the <a href="labs/06-feedback/README.md">Lab 6 notes</a>. A GPU is unnecessary for either transport.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="SQLite and optional Kafka boundary comparison"><table>
+        <thead><tr><th scope="col">Concern</th><th scope="col">Executed SQLite path</th><th scope="col">Optional Kafka adapter</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Durable input</th><td><code>event_log</code> in the local SQLite file.</td><td>Broker topic; producer keys messages by user ID. Kafka messages are not also appended to the SQLite event_log by this adapter.</td></tr>
+          <tr><th scope="row">Materialization</th><td>Reads a bounded batch in sequence order and commits its local cursor with the feature changes.</td><td>Calls <code>FeedbackStore.apply(event)</code> for each message, then commits that broker message's offset synchronously.</td></tr>
+          <tr><th scope="row">Replay window</th><td>Feature state, dedup, and local cursor share one transaction.</td><td>Database commit and broker offset commit are separate; replay after a gap must be harmless.</td></tr>
+          <tr><th scope="row">Ordering / scaling</th><td>One local sequence; one SQLite writer at a time.</td><td>Partition-local ordering, not global ordering. Keyed lifecycle state must be owned durably across assignment changes.</td></tr>
+          <tr><th scope="row">Operational scope</th><td>No broker, ports, or managed daemon.</td><td>Requires dependencies, a broker, partition/group management, and appropriate authentication/TLS outside a local-only demo.</td></tr>
+        </tbody>
+      </table></div>
+      <pre tabindex="0"><code>Kafka receive
+  -> database apply + durable dedup COMMIT
+  -> broker offset COMMIT
+
+Crash between commits:
+  -> same message may arrive again
+  -> same durable database recognizes the event
+  -> no second feature effect
+  -> broker offset can advance</code></pre>
+      <p>This is <strong>at-least-once transport with idempotent feature effects</strong>. Automatic commits and automatic offset storage are disabled in the adapter. It exits after its event limit or idle interval and fails on poison events without acknowledging them.</p>
+      <div class="callout warning"><strong>Not a distributed deployment recipe:</strong> do not start multiple consumers with unrelated local feature databases and assume you now have one complete online view. A reassigned partition needs access to the correct durable state. Broker replication, consumer ownership, state recovery, serving consistency, retention, and failover need a separate design. The local single-node broker example does not demonstrate high availability.</div>
+    </section>
+
+    <section id="artifacts">
+      <div class="eyebrow">11 / inspect the evidence</div>
+      <h2>Everything is saved in your ADTECH folder</h2>
+      <pre tabindex="0"><code>C:\Users\kkashanjat\ADTECH\
+  lab6-cpu-walkthrough.html
+  artifacts\lab6-cpu-office-20261009\
+    run_cpu_feedback.py
+    analysis.json
+    events.json
+    database-tables.json
+    01-published.json
+    02-before-consume.json
+    03-partial.json
+    04-after-partial.json
+    05-drained.json
+    06-after-consume.json
+    07-idle.json
+    ordering.json
+    failure-cases.json
+    crash-worker.log
+    feedback.sqlite
+    rebuild.sqlite
+    ordering.sqlite
+    conflicts.sqlite
+    crash.sqlite
+    poison.sqlite          (isolated intentionally blocked example)</code></pre>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Saved feedback evidence files"><table>
+        <thead><tr><th scope="col">File</th><th scope="col">What it contains</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="artifacts/lab6-cpu-office-20261009/analysis.json">analysis.json</a></th><td>Environment, commands, before/after states, replay/rebuild results, all arrival orders, failures, source/database fingerprints, and explicit Kafka/model status.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab6-cpu-office-20261009/events.json">events.json</a></th><td>All 119 baseline events in log sequence order. Replay these payloads, rather than generating a new cohort.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab6-cpu-office-20261009/database-tables.json">database-tables.json</a></th><td>Readable final export of the five main database tables, including both cursors and per-impression flags.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab6-cpu-office-20261009/02-before-consume.json">Before</a> / <a href="artifacts/lab6-cpu-office-20261009/03-partial.json">partial</a> / <a href="artifacts/lab6-cpu-office-20261009/06-after-consume.json">after</a></th><td>Complete CLI report files for the principal feature snapshots, without rounded numbers.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab6-cpu-office-20261009/ordering.json">ordering.json</a></th><td>All six arrival orders, the input event and seen flags at each step, and distinct-ID duplicate-stage results.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab6-cpu-office-20261009/failure-cases.json">failure-cases.json</a> / <a href="artifacts/lab6-cpu-office-20261009/crash-worker.log">crash-worker.log</a></th><td>Rejected input details, batch-rollback evidence, the blocked poison case, intentional exit, and successful restart.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab6-cpu-office-20261009/run_cpu_feedback.py">run_cpu_feedback.py</a></th><td>Fresh-output experiment runner. It reuses the CLI and FeedbackStore rather than implementing another materializer.</td></tr>
+        </tbody>
+      </table></div>
+      <details><summary>Read the saved main database without writing to it</summary>
+        <pre tabindex="0"><code id="inspect-example">@'
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+db = Path(r"artifacts\lab6-cpu-office-20261009\feedback.sqlite").resolve()
+with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)) as connection:
+    print("Events:", connection.execute("SELECT COUNT(*) FROM event_log").fetchone()[0])
+    print("Offsets:", connection.execute(
+        "SELECT name, last_seq FROM consumer_offsets ORDER BY name"
+    ).fetchall())
+    print("Totals:", connection.execute(
+        "SELECT impressions, clicks, conversions FROM online_features "
+        "WHERE user_id=? AND ad_id=?", ("user-0", "ad-035871")
+    ).fetchone())
+'@ | .\.venv\Scripts\python.exe -</code></pre>
+        <pre tabindex="0"><code>Events: 119
+Offsets: [('online-features-v1', 119), ('replay-audit', 119)]
+Totals: (100, 18, 1)</code></pre>
+      </details>
+      <p>This HTML is an offline snapshot, not a dashboard connected to SQLite. Its native disclosures, navigation, and print/PDF layout work without JavaScript or internet. Source/artifact links and executable examples need the project folder. Do not write new practice events into the recorded databases.</p>
+    </section>
+
+    <section id="practice">
+      <div class="eyebrow">12 / explain it back</div>
+      <h2>Check your understanding</h2>
+      <details><summary>Why did publishing 119 events still return zero feature counts?</summary><p>Append and materialization are separate. The feature-read method reads only the aggregate. It neither drains the log nor infers a count from unprocessed input.</p></details>
+      <details><summary>Why did applied=3 not increase any counter in the duplicate-stage experiment?</summary><p>The events had new IDs, so they were new to processed-event deduplication. But their impression/click/conversion flags were already set for that lifecycle. The difference between old and new counted tuples was zero.</p></details>
+      <details><summary>Does a new --group name give me a brand-new aggregate?</summary><p>No. It gives a new cursor in the same database, whose deduplication, lifecycle, and feature tables are shared. An independent replay/rebuild needs separate state.</p></details>
+      <details><summary>Can found=true with impressions=0 be correct?</summary><p>Yes. A click or conversion may have created a pending lifecycle and aggregate row before the impression arrives. &ldquo;The key exists&rdquo; and &ldquo;an eligible business effect has been counted&rdquo; are different facts.</p></details>
+      <details><summary>Why did the valid click roll back when the next event was poison?</summary><p>The whole consume batch was one transaction. Atomicity prevents feature state, processed IDs, and offsets from disagreeing. The earlier committed impression remained; the click and poison event remained pending.</p></details>
+      <details><summary>Do these counters improve Lab 5's predictions immediately?</summary><p>No. The model does not look them up. A trained model designed to consume current features could respond to updated values, but wiring that lookup and its schema, timeout, and stale-data policy is separate work.</p></details>
+      <details><summary>Does smoothedCTR=17.27% prove the new model is better?</summary><p>No new model was trained. This is a prior-smoothed statistic from a tiny synthetic cohort, not model quality, calibration, auction revenue, or business lift.</p></details>
+      <details><summary>What is the next production-level exercise?</summary><p>Define event-time windows and attribution, retain immutable data with availability timestamps, design dedup/state retention and poison-event quarantine, and specify feature freshness/read SLOs. Then exercise broker failures, partition reassignment, backfills, and point-in-time training joins in an authorized isolated setup.</p></details>
+      <div id="next" class="callout"><strong>Next: Lab 7, distributed serving.</strong> After learning how state survives retries, study how multiple inference workers behave when one is slow or fails. Useful capacity depends on tail latency and recovery, not just adding processes.</div>
+      <p><a href="labs/06-feedback/README.md">Review the Lab 6 notes and exercises</a> &middot; <a href="lab7-cpu-walkthrough.html">Open the CPU Lab 7 walkthrough</a></p>
+      <p class="muted">Implementation references: <a href="src/adtech_lab/feedback.py">events, transactions, and features</a>, <a href="src/adtech_lab/cli.py">CLI operations</a>, <a href="src/adtech_lab/kafka.py">optional Kafka adapter</a>, and <a href="tests/test_feedback.py">feedback regression cases</a>. Core processing implementations were reused unchanged.</p>
+    </section>
+  </main>
+  <footer>Keep the event immutable. Make replay harmless. Know how fresh the feature is. Train new weights through a separate, versioned path. No external scripts, fonts, or telemetry.</footer>
+</body>
+</html>

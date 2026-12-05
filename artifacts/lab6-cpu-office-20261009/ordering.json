@@ -1,0 +1,738 @@
+{
+  "orders": [
+    {
+      "order": [
+        "impression",
+        "click",
+        "conversion"
+      ],
+      "name": "icv",
+      "steps": [
+        {
+          "input": {
+            "event_id": "icv-impression",
+            "impression_id": "icv-impression-1",
+            "event_type": "impression",
+            "user_id": "order-icv",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:16.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 1,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 0,
+            "conversion": 0
+          },
+          "features": {
+            "user_id": "order-icv",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 0,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.660525+00:00",
+            "found": true,
+            "smoothed_ctr": 0.09090909090909091,
+            "event_age_seconds": 303.589331
+          }
+        },
+        {
+          "input": {
+            "event_id": "icv-click",
+            "impression_id": "icv-impression-1",
+            "event_type": "click",
+            "user_id": "order-icv",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:17.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 2,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 1,
+            "conversion": 0
+          },
+          "features": {
+            "user_id": "order-icv",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 1,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:17.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.661528+00:00",
+            "found": true,
+            "smoothed_ctr": 0.18181818181818182,
+            "event_age_seconds": 302.590327
+          }
+        },
+        {
+          "input": {
+            "event_id": "icv-conversion",
+            "impression_id": "icv-impression-1",
+            "event_type": "conversion",
+            "user_id": "order-icv",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:18.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 3,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 1,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-icv",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 1,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.662524+00:00",
+            "found": true,
+            "smoothed_ctr": 0.18181818181818182,
+            "event_age_seconds": 301.591324
+          }
+        }
+      ]
+    },
+    {
+      "order": [
+        "impression",
+        "conversion",
+        "click"
+      ],
+      "name": "ivc",
+      "steps": [
+        {
+          "input": {
+            "event_id": "ivc-impression",
+            "impression_id": "ivc-impression-1",
+            "event_type": "impression",
+            "user_id": "order-ivc",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:16.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 4,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 0,
+            "conversion": 0
+          },
+          "features": {
+            "user_id": "order-ivc",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 0,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.663521+00:00",
+            "found": true,
+            "smoothed_ctr": 0.09090909090909091,
+            "event_age_seconds": 303.592332
+          }
+        },
+        {
+          "input": {
+            "event_id": "ivc-conversion",
+            "impression_id": "ivc-impression-1",
+            "event_type": "conversion",
+            "user_id": "order-ivc",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:18.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 5,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 0,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-ivc",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 0,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.665526+00:00",
+            "found": true,
+            "smoothed_ctr": 0.09090909090909091,
+            "event_age_seconds": 301.596503
+          }
+        },
+        {
+          "input": {
+            "event_id": "ivc-click",
+            "impression_id": "ivc-impression-1",
+            "event_type": "click",
+            "user_id": "order-ivc",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:17.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 6,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 1,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-ivc",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 1,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.669707+00:00",
+            "found": true,
+            "smoothed_ctr": 0.18181818181818182,
+            "event_age_seconds": 301.598515
+          }
+        }
+      ]
+    },
+    {
+      "order": [
+        "click",
+        "impression",
+        "conversion"
+      ],
+      "name": "civ",
+      "steps": [
+        {
+          "input": {
+            "event_id": "civ-click",
+            "impression_id": "civ-impression-1",
+            "event_type": "click",
+            "user_id": "order-civ",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:17.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 7,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 0,
+            "click": 1,
+            "conversion": 0
+          },
+          "features": {
+            "user_id": "order-civ",
+            "ad_id": "ad-035871",
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:17.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.670712+00:00",
+            "found": true,
+            "smoothed_ctr": 0.1,
+            "event_age_seconds": 302.599813
+          }
+        },
+        {
+          "input": {
+            "event_id": "civ-impression",
+            "impression_id": "civ-impression-1",
+            "event_type": "impression",
+            "user_id": "order-civ",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:16.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 8,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 1,
+            "conversion": 0
+          },
+          "features": {
+            "user_id": "order-civ",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 1,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:17.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.672010+00:00",
+            "found": true,
+            "smoothed_ctr": 0.18181818181818182,
+            "event_age_seconds": 302.600842
+          }
+        },
+        {
+          "input": {
+            "event_id": "civ-conversion",
+            "impression_id": "civ-impression-1",
+            "event_type": "conversion",
+            "user_id": "order-civ",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:18.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 9,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 1,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-civ",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 1,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.674039+00:00",
+            "found": true,
+            "smoothed_ctr": 0.18181818181818182,
+            "event_age_seconds": 301.602841
+          }
+        }
+      ]
+    },
+    {
+      "order": [
+        "click",
+        "conversion",
+        "impression"
+      ],
+      "name": "cvi",
+      "steps": [
+        {
+          "input": {
+            "event_id": "cvi-click",
+            "impression_id": "cvi-impression-1",
+            "event_type": "click",
+            "user_id": "order-cvi",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:17.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 10,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 0,
+            "click": 1,
+            "conversion": 0
+          },
+          "features": {
+            "user_id": "order-cvi",
+            "ad_id": "ad-035871",
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:17.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.676035+00:00",
+            "found": true,
+            "smoothed_ctr": 0.1,
+            "event_age_seconds": 302.603838
+          }
+        },
+        {
+          "input": {
+            "event_id": "cvi-conversion",
+            "impression_id": "cvi-impression-1",
+            "event_type": "conversion",
+            "user_id": "order-cvi",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:18.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 11,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 0,
+            "click": 1,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-cvi",
+            "ad_id": "ad-035871",
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.677039+00:00",
+            "found": true,
+            "smoothed_ctr": 0.1,
+            "event_age_seconds": 301.604842
+          }
+        },
+        {
+          "input": {
+            "event_id": "cvi-impression",
+            "impression_id": "cvi-impression-1",
+            "event_type": "impression",
+            "user_id": "order-cvi",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:16.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 12,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 1,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-cvi",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 1,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.678041+00:00",
+            "found": true,
+            "smoothed_ctr": 0.18181818181818182,
+            "event_age_seconds": 301.610834
+          }
+        }
+      ]
+    },
+    {
+      "order": [
+        "conversion",
+        "impression",
+        "click"
+      ],
+      "name": "vic",
+      "steps": [
+        {
+          "input": {
+            "event_id": "vic-conversion",
+            "impression_id": "vic-impression-1",
+            "event_type": "conversion",
+            "user_id": "order-vic",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:18.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 13,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 0,
+            "click": 0,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-vic",
+            "ad_id": "ad-035871",
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.688033+00:00",
+            "found": true,
+            "smoothed_ctr": 0.1,
+            "event_age_seconds": 301.617837
+          }
+        },
+        {
+          "input": {
+            "event_id": "vic-impression",
+            "impression_id": "vic-impression-1",
+            "event_type": "impression",
+            "user_id": "order-vic",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:16.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 14,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 0,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-vic",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 0,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.695033+00:00",
+            "found": true,
+            "smoothed_ctr": 0.09090909090909091,
+            "event_age_seconds": 301.622836
+          }
+        },
+        {
+          "input": {
+            "event_id": "vic-click",
+            "impression_id": "vic-impression-1",
+            "event_type": "click",
+            "user_id": "order-vic",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:17.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 15,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 1,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-vic",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 1,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.696034+00:00",
+            "found": true,
+            "smoothed_ctr": 0.18181818181818182,
+            "event_age_seconds": 301.625836
+          }
+        }
+      ]
+    },
+    {
+      "order": [
+        "conversion",
+        "click",
+        "impression"
+      ],
+      "name": "vci",
+      "steps": [
+        {
+          "input": {
+            "event_id": "vci-conversion",
+            "impression_id": "vci-impression-1",
+            "event_type": "conversion",
+            "user_id": "order-vci",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:18.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 16,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 0,
+            "click": 0,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-vci",
+            "ad_id": "ad-035871",
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.699031+00:00",
+            "found": true,
+            "smoothed_ctr": 0.1,
+            "event_age_seconds": 301.631645
+          }
+        },
+        {
+          "input": {
+            "event_id": "vci-click",
+            "impression_id": "vci-impression-1",
+            "event_type": "click",
+            "user_id": "order-vci",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:17.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 17,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 0,
+            "click": 1,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-vci",
+            "ad_id": "ad-035871",
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.704830+00:00",
+            "found": true,
+            "smoothed_ctr": 0.1,
+            "event_age_seconds": 301.633637
+          }
+        },
+        {
+          "input": {
+            "event_id": "vci-impression",
+            "impression_id": "vci-impression-1",
+            "event_type": "impression",
+            "user_id": "order-vci",
+            "ad_id": "ad-035871",
+            "event_time": "2026-10-10T02:15:16.072197+00:00",
+            "schema_version": 1
+          },
+          "consumer": {
+            "read": 1,
+            "applied": 1,
+            "offset": 18,
+            "backlog": 0
+          },
+          "seen_flags": {
+            "impression": 1,
+            "click": 1,
+            "conversion": 1
+          },
+          "features": {
+            "user_id": "order-vci",
+            "ad_id": "ad-035871",
+            "impressions": 1,
+            "clicks": 1,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+            "materialized_at": "2026-10-10T02:20:19.709833+00:00",
+            "found": true,
+            "smoothed_ctr": 0.18181818181818182,
+            "event_age_seconds": 301.643636
+          }
+        }
+      ]
+    }
+  ],
+  "new_ids_same_stages": {
+    "events": [
+      {
+        "event_id": "new-id-icv-impression",
+        "impression_id": "icv-impression-1",
+        "event_type": "impression",
+        "user_id": "order-icv",
+        "ad_id": "ad-035871",
+        "event_time": "2026-10-10T02:15:16.072197+00:00",
+        "schema_version": 1
+      },
+      {
+        "event_id": "new-id-icv-click",
+        "impression_id": "icv-impression-1",
+        "event_type": "click",
+        "user_id": "order-icv",
+        "ad_id": "ad-035871",
+        "event_time": "2026-10-10T02:15:17.072197+00:00",
+        "schema_version": 1
+      },
+      {
+        "event_id": "new-id-icv-conversion",
+        "impression_id": "icv-impression-1",
+        "event_type": "conversion",
+        "user_id": "order-icv",
+        "ad_id": "ad-035871",
+        "event_time": "2026-10-10T02:15:18.072197+00:00",
+        "schema_version": 1
+      }
+    ],
+    "inserted": 3,
+    "consumer": {
+      "read": 3,
+      "applied": 3,
+      "offset": 21,
+      "backlog": 0
+    },
+    "before": {
+      "user_id": "order-icv",
+      "ad_id": "ad-035871",
+      "impressions": 1,
+      "clicks": 1,
+      "conversions": 1,
+      "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+      "materialized_at": "2026-10-10T02:20:19.662524+00:00",
+      "found": true,
+      "smoothed_ctr": 0.18181818181818182,
+      "event_age_seconds": 301.643636
+    },
+    "after": {
+      "user_id": "order-icv",
+      "ad_id": "ad-035871",
+      "impressions": 1,
+      "clicks": 1,
+      "conversions": 1,
+      "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+      "materialized_at": "2026-10-10T02:20:19.717837+00:00",
+      "found": true,
+      "smoothed_ctr": 0.18181818181818182,
+      "event_age_seconds": 301.650652
+    }
+  }
+}

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CPU-first candidate retrieval workshop: actual FAISS measurements over 100,000 synthetic ads and 10,000 users, with clear input/output samples, recall, latency, QPS, and memory.">
+  <title>Lab 2: Your CPU Candidate Retrieval Workshop</title>
+  <style>
+    :root { color-scheme: light; --ink: #17304a; --muted: #4f657b; --paper: #fff; --canvas: #edf3f8; --line: #d6e2ed; --accent: #006f78; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font: 16px/1.65 system-ui, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+    a { color: #006579; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible, pre:focus-visible, .table-wrap:focus-visible { outline: 3px solid #c16a00; outline-offset: 4px; }
+    header { background: #133348; color: white; padding: 48px max(24px, calc((100vw - 1080px) / 2)); }
+    header p { max-width: 870px; color: #dfebf4; }
+    header a { color: #b1e9e1; }
+    h1 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.13; max-width: 920px; margin: 12px 0 22px; }
+    h2 { font-size: 1.8rem; line-height: 1.25; margin: 8px 0 18px; }
+    h3 { font-size: 1.2rem; margin: 26px 0 10px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 750; }
+    .tags, .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tag { border: 1px solid #567084; border-radius: 99px; padding: 4px 12px; font-size: .85rem; }
+    nav { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid var(--line); }
+    nav .links { display: flex; gap: 18px; max-width: 1130px; margin: auto; padding: 15px 24px; overflow-x: auto; }
+    nav a { flex: 0 0 auto; font-size: .9rem; font-weight: 700; text-decoration: none; }
+    main { max-width: 1128px; margin: auto; padding: 26px 24px 60px; min-width: 0; }
+    section { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 4vw, 38px); margin-bottom: 24px; min-width: 0; }
+    section > :last-child { margin-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 20px; background: #f5f8fb; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+    .card h3 { margin-top: 0; }
+    .callout { border-left: 4px solid var(--accent); background: #e5f5f3; padding: 16px 20px; margin: 20px 0; }
+    .warning { border-color: #ac6500; background: #fff5e6; }
+    .muted { color: var(--muted); font-size: .92rem; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .93rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: #edf4f8; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tr.best { background: #ebf8f3; }
+    code { font: .89em/1.5 Consolas, "Courier New", monospace; background: #edf3f7; border-radius: 4px; padding: 2px 5px; }
+    pre { background: #132b40; color: #e6f1f8; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: .9rem; }
+    pre code { background: none; padding: 0; color: inherit; }
+    li { margin: 7px 0; }
+    .flow { margin: 20px 0; }
+    .flow span { padding: 10px 14px; border-radius: 8px; background: #e9f2f7; font-weight: 650; }
+    .flow b { color: var(--accent); }
+    details { border: 1px solid var(--line); border-radius: 10px; padding: 15px 18px; margin: 12px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { text-align: center; padding: 5px 24px 35px; color: var(--muted); }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } main { padding: 18px 12px; } header { padding: 35px 22px; } h2 { font-size: 1.5rem; } }
+    @media print { body { background: white; font-size: 10pt; } nav { display: none; } header { padding: 18px; background: white; color: black; } header p, header a { color: black; } main { max-width: none; padding: 0; } section { border: 0; padding: 15px 0; } h2, h3 { break-after: avoid; } tr, .callout { break-inside: avoid; } pre { white-space: pre-wrap; background: #f4f4f4; color: black; } table { min-width: 0; } .table-wrap { overflow: visible; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Lab 02 / CPU office desktop / measured 9 October 2026</div>
+    <h1>Find 100 candidates<br>among 100,000 ads.</h1>
+    <p>Lab 1 predicted a click probability. Lab 2 answers a different question: which small set of ads should receive the expensive ranking work? Follow a sample input into an actual FAISS result, then read the measured speed, recall, and memory tradeoffs.</p>
+    <div class="tags"><span class="tag">100K synthetic ad vectors</span><span class="tag">10K users evaluated</span><span class="tag">CPU FAISS 1.15.1</span><span class="tag">No GPU needed</span></div>
+    <p><a href="lab1-cpu-walkthrough.html">Previous: CPU Lab 1</a> &middot; <a href="README.md">Project overview</a> &middot; <a href="labs/02-retrieval/README.md">Lab 2 reference notes</a></p>
+  </header>
+  <nav aria-label="Retrieval workshop sections"><div class="links">
+    <a href="#start">Start here</a><a href="#input">Input</a><a href="#similarity">Similarity</a><a href="#indexes">Indexes</a><a href="#run">Run it</a><a href="#output">Output</a><a href="#results">Results</a><a href="#memory">Memory</a><a href="#artifacts">Your files</a><a href="#practice">Practice</a><a href="#next">Next lab</a>
+  </div></nav>
+  <main>
+    <div class="callout"><strong>New real-data track:</strong> <a href="real-data-labs-walkthrough.html#lab2">Criteo-trained row embeddings, simulated queries and new FAISS measurements</a>. This page preserves the original synthetic recording and its separate same-graph experiment.</div>
+    <section id="start">
+      <div class="eyebrow">The question this lab answers</div>
+      <h2>Retrieve first. Rank second.</h2>
+      <div class="flow" aria-label="Candidate retrieval flow"><span>One user vector</span><b aria-hidden="true">+</b><span>100,000 indexed ads</span><b aria-hidden="true">&rarr;</b><span>100 candidate IDs + scores</span><b aria-hidden="true">&rarr;</b><span>Lab 3 ranking</span></div>
+      <p>Passing 100 candidates instead of 100,000 ads reduces the number of candidates sent to the expensive ranker by <strong>1,000 times</strong>. It does not prove a 1,000-fold end-to-end speedup: retrieval itself takes work, and an omitted ad cannot be recovered by the later ranker.</p>
+      <div class="grid">
+        <div class="card"><h3>Completed here</h3><p>Installed CPU FAISS, generated the full population, evaluated <strong>all 10,000 users</strong>, saved exact and HNSW indexes, and compared three search budgets on the same HNSW graph. Inputs, outputs, raw timing samples, and reports are saved.</p></div>
+        <div class="card"><h3>Not claimed</h3><p>No real ads or personal user data, no learned embedding model, no click-relevance labels, no GPU, no HTTP serving, and no production capacity result. FAISS is the vector-search library, not a model that automatically learns advertising relevance.</p></div>
+      </div>
+      <div class="callout"><strong>Read in this order:</strong> Input &rarr; the two-number example &rarr; Output &rarr; Results. Then run the short command yourself. The detailed settings and evidence remain available when you want to go deeper.</div>
+    </section>
+
+    <section id="input">
+      <div class="eyebrow">01 / what goes into the search?</div>
+      <h2>The input is a vector, not a click label</h2>
+      <p>An <strong>embedding</strong> is a list of numbers used to represent an item. In a real two-tower retriever, compatible user and ad encoders learn these representations from data. Here we generate synthetic vectors to isolate indexing and search. We did <strong>not</strong> convert the Lab 1 model into a trained retriever.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Retrieval input shapes"><table>
+        <thead><tr><th scope="col">Input</th><th scope="col">Actual shape or value</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ad matrix</th><td><code>(100000, 64)</code>, float32</td><td>100,000 rows; each row represents one synthetic ad with 64 numbers.</td></tr>
+          <tr><th scope="row">User matrix</th><td><code>(10000, 64)</code>, float32</td><td>10,000 synthetic users. Every user was queried in this experiment.</td></tr>
+          <tr><th scope="row">One search</th><td><code>(1, 64)</code> query + <code>k = 100</code></td><td>Look for 100 nearby ad vectors for one user.</td></tr>
+          <tr><th scope="row">Normalization</th><td>Each vector has length approximately 1</td><td>Divide by its Euclidean norm. This makes inner product equal cosine similarity, up to floating-point rounding.</td></tr>
+          <tr><th scope="row">Click labels</th><td>None</td><td>This experiment does not train CTR or measure which returned ads would be clicked.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Actual input preview: user row 0</h3>
+      <p>The first eight coordinates below are rounded for reading. The actual query uses <strong>all 64 coordinates</strong> at their saved precision; the full record is in <code>sample-input.json</code>.</p>
+      <pre tabindex="0"><code>{
+  "user_id": "user-000000",
+  "total_dimensions": 64,
+  "embedding_first_8": [
+    0.019896, -0.092411, 0.185739, -0.005985,
+    0.032432, 0.092834, -0.183966, 0.077492
+  ],
+  "k": 100
+}</code></pre>
+      <p>Negative coordinates are valid. Individual coordinates have no assigned business meaning in this synthetic dataset. Coordinate 1 is not a click rate, a price, or an invented &ldquo;sports interest&rdquo; feature.</p>
+      <details open><summary>How were the synthetic embeddings made?</summary><p>A NumPy generator with seed 42 draws 64-dimensional ad vectors and normalizes them. Each user starts from a randomly chosen ad vector, adds Gaussian noise scaled by 0.2, and is normalized again. This creates a controllable search exercise, not a learned user preference model. The original anchor is not guaranteed to remain the nearest ad after noise is added.</p></details>
+    </section>
+
+    <section id="similarity">
+      <div class="eyebrow">02 / a tiny example before 64 dimensions</div>
+      <h2>Multiply, add, then sort</h2>
+      <p>This <strong>separate two-dimensional toy example</strong> explains the math. Let the user vector be <code>[1, 0]</code>. All four ad vectors below have length 1.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Two dimensional cosine similarity example"><table>
+        <thead><tr><th scope="col">Toy ad</th><th scope="col">Vector</th><th scope="col">Dot product with user</th><th scope="col">Score</th></tr></thead>
+        <tbody>
+          <tr class="best"><th scope="row">A</th><td><code>[1, 0]</code></td><td><code>1*1 + 0*0</code></td><td>1.0</td></tr>
+          <tr class="best"><th scope="row">B</th><td><code>[0.8, 0.6]</code></td><td><code>1*0.8 + 0*0.6</code></td><td>0.8</td></tr>
+          <tr><th scope="row">C</th><td><code>[0, 1]</code></td><td><code>1*0 + 0*1</code></td><td>0.0</td></tr>
+          <tr><th scope="row">D</th><td><code>[-1, 0]</code></td><td><code>1*(-1) + 0*0</code></td><td>-1.0</td></tr>
+        </tbody>
+      </table></div>
+      <p>With <code>k = 2</code>, exact retrieval returns <strong>A, then B</strong>, with scores <strong>1.0 and 0.8</strong>. The real experiment applies the same idea across 64 coordinates and 100,000 ads.</p>
+      <div class="callout warning"><strong>Similarity is not a click probability.</strong> A score of 0.8 does not mean an 80% chance of a click. This score describes vector alignment. CTR prediction and value-based ranking are separate tasks.</div>
+    </section>
+
+    <section id="indexes">
+      <div class="eyebrow">03 / how does FAISS find the candidates?</div>
+      <h2>Exact scanning versus graph exploration</h2>
+      <div class="grid">
+        <div class="card"><h3>FlatIP: check every ad</h3><p><code>IndexFlatIP</code> stores the ad vectors and compares the query with all of them. It is exhaustive inner-product search and our reference. Adding vectors mostly copies them; there is no graph to construct.</p></div>
+        <div class="card"><h3>HNSW: explore a graph</h3><p><code>IndexHNSWFlat</code> stores full vectors plus a hierarchical neighbor graph. Search follows promising connections instead of exhaustively evaluating the entire catalog. It can be faster, but may miss exact neighbors and uses additional memory.</p></div>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Index parameters"><table>
+        <thead><tr><th scope="col">Parameter</th><th scope="col">Recorded setting</th><th scope="col">What it controls</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">K</th><td>100</td><td>How many candidate IDs the search returns.</td></tr>
+          <tr><th scope="row">M / neighbors</th><td>32</td><td>Graph connectivity parameter, not a promise that every node has exactly 32 edges. Changing it requires rebuilding.</td></tr>
+          <tr><th scope="row">efConstruction</th><td>200</td><td>Graph exploration during construction. More build work can improve the graph.</td></tr>
+          <tr><th scope="row">efSearch</th><td>128, 512, 1024</td><td>Search-time exploration budget. This is not the requested output count or an exact count of visited ads.</td></tr>
+          <tr><th scope="row">FAISS thread limit</th><td>4</td><td>Allowed parallelism; a single query does not necessarily use four cores. Batched searches can exploit parallelism differently.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The controlled comparison below reloads <strong>one saved HNSW graph</strong> and changes only its search budget. Rebuilding with parallel insertion can change graph structure, even with the same embedding seed; separate CLI builds are not a perfectly controlled search-budget sweep.</p>
+    </section>
+
+    <section id="run">
+      <div class="eyebrow">04 / use the configured environment</div>
+      <h2>Run a small search, then reproduce the full scale</h2>
+      <h3 id="environment">Already installed in this workspace</h3>
+      <p>Python <strong>3.12.10</strong>, CPU FAISS <strong>1.15.1</strong>, NumPy <strong>1.26.3</strong>, and psutil <strong>7.2.2</strong>. The existing CPU PyTorch installation and NumPy version from Lab 1 were preserved. No GPU driver, CUDA installation, Docker, or Azure resource was needed.</p>
+      <pre tabindex="0"><code>.\.venv\Scripts\python.exe -c "import faiss, numpy; print('FAISS:', faiss.__version__); print('NumPy:', numpy.__version__)"
+.\.venv\Scripts\python.exe -m pip check</code></pre>
+      <details><summary>Only if recreating the environment later</summary><p>Use the project virtual environment, not global Python. This installs the retrieval extra while retaining the NumPy version used by the recorded experiments:</p>
+        <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m pip install -e ".[retrieval]" "numpy==1.26.3"</code></pre>
+        <p>Packages are already installed here. FAISS wheel availability varies by operating system and Python version. The installed package snapshot is in <code>artifacts\lab2-cpu-environment\requirements-cpu.txt</code>; later releases can behave or perform differently.</p>
+      </details>
+      <h3>Your first practice command</h3>
+      <p>Start in <code>C:\Users\kkashanjat\ADTECH</code>. This small run creates new timestamped output and will not match the full-population performance table.</p>
+      <pre tabindex="0"><code>$env:OMP_NUM_THREADS = "4"
+$env:MKL_NUM_THREADS = "4"
+$env:OPENBLAS_NUM_THREADS = "4"
+$run = ".\artifacts\lab2-practice-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+.\.venv\Scripts\adlab.exe retrieve --backend faiss --index hnsw --ads 2000 --users 100 --dimensions 64 --queries 100 --k 10 --ef-search 128 --threads 4 --seed 42 --output $run</code></pre>
+      <h3>The full 100K-ad / 10K-user experiment</h3>
+      <p>Keep the thread settings above. Run these commands <strong>sequentially</strong>, not in competing terminals. Both explicitly evaluate all 10,000 users; the CLI default is only 200.</p>
+      <pre tabindex="0"><code>$run = ".\artifacts\lab2-full-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+.\.venv\Scripts\adlab.exe retrieve --ads 100000 --users 10000 --dimensions 64 --k 100 --queries 10000 --backend faiss --index flat --query-batch 32 --threads 4 --seed 42 --output "$run\flat"
+.\.venv\Scripts\adlab.exe retrieve --ads 100000 --users 10000 --dimensions 64 --k 100 --queries 10000 --backend faiss --index hnsw --ef-search 128 --neighbors 32 --query-batch 32 --threads 4 --seed 42 --output "$run\hnsw"</code></pre>
+      <h3>Replay the recorded indexes without rebuilding their graph</h3>
+      <p>The captured analysis script beside the recorded artifacts evaluates FlatIP and HNSW with search budgets 128, 512, and 1024. It checks the vectors and indexes, then saves the detailed comparison and sample input/output.</p>
+      <pre tabindex="0"><code>.\.venv\Scripts\python.exe .\artifacts\lab2-cpu-office-20261009\analyze_saved_indexes.py</code></pre>
+      <p class="muted">This replay uses the recorded folder, not the timestamped practice folder. It replaces that folder's analysis and sample files; it does not rebuild or modify the saved indexes. Keep the script with its <code>flat</code> and <code>hnsw</code> subfolders if copying the experiment. Timings will change; this HTML remains a static snapshot.</p>
+    </section>
+
+    <section id="output">
+      <div class="eyebrow">05 / what comes out?</div>
+      <h2>100 ad IDs and 100 similarity scores</h2>
+      <p>For one user, <code>index.search(query, 100)</code> returns a score array and an ID array, both shaped <code>(1, 100)</code>. IDs are zero-based rows in the saved ad matrix. We format row 78834 as <code>ad-078834</code> for readability; that label is not a real campaign identifier.</p>
+      <h3>Actual output preview for user-000000</h3>
+      <p>This example uses <strong>HNSW efSearch = 512</strong>. It returns 100 IDs, of which <strong>98</strong> are also in this user's exact top 100. The JSON below shows only the first two candidates; the table shows the first ten. The complete output is saved in <code>sample-output.json</code>.</p>
+      <pre tabindex="0"><code>{
+  "user_id": "user-000000",
+  "candidate_count": 100,
+  "ef_search": 512,
+  "exact_top100_overlap": 98,
+  "score_type": "cosine_similarity",
+  "candidates_preview": [
+    {"ad_row": 78834, "ad_id": "ad-078834", "score": 0.615230},
+    {"ad_row": 12315, "ad_id": "ad-012315", "score": 0.506641}
+  ]
+}</code></pre>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Actual top ten retrieved ads"><table>
+        <thead><tr><th scope="col">Position</th><th scope="col">Ad row / ID</th><th scope="col">Cosine similarity</th><th scope="col">In exact top 100?</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>78834 / ad-078834</td><td>0.615230</td><td>Yes</td></tr>
+          <tr><th scope="row">2</th><td>12315 / ad-012315</td><td>0.506641</td><td>Yes</td></tr>
+          <tr><th scope="row">3</th><td>39911 / ad-039911</td><td>0.506404</td><td>Yes</td></tr>
+          <tr><th scope="row">4</th><td>94559 / ad-094559</td><td>0.495681</td><td>Yes</td></tr>
+          <tr><th scope="row">5</th><td>62087 / ad-062087</td><td>0.491486</td><td>Yes</td></tr>
+          <tr><th scope="row">6</th><td>50221 / ad-050221</td><td>0.474905</td><td>Yes</td></tr>
+          <tr><th scope="row">7</th><td>61589 / ad-061589</td><td>0.467316</td><td>Yes</td></tr>
+          <tr><th scope="row">8</th><td>31099 / ad-031099</td><td>0.465880</td><td>Yes</td></tr>
+          <tr><th scope="row">9</th><td>13884 / ad-013884</td><td>0.463818</td><td>Yes</td></tr>
+          <tr><th scope="row">10</th><td>35871 / ad-035871</td><td>0.462304</td><td>Yes</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warning"><strong>The top score 0.615230 is not a 61.5% click probability.</strong> It is the dot product of the full normalized user vector and that ad vector. It is also not a bid, a price, or a final auction result.</div>
+      <h3>Run this input yourself: no index rebuild required</h3>
+      <p>Paste the complete PowerShell block. It reads all 64 coordinates from the saved input, sets the recorded search budget, and prints the first five results.</p>
+      <pre tabindex="0"><code>@'
+import json
+from pathlib import Path
+import faiss
+import numpy as np
+
+root = Path(r"artifacts\lab2-cpu-office-20261009")
+payload = json.loads((root / "sample-input.json").read_text())
+index = faiss.read_index(str(root / "hnsw" / "ads.faiss"))
+faiss.omp_set_num_threads(4)
+index.hnsw.efSearch = payload["ef_search"]
+query = np.asarray([payload["embedding"]], dtype=np.float32)
+scores, ids = index.search(query, payload["k"])
+print("Shapes:", scores.shape, ids.shape)
+for position, (ad_id, score) in enumerate(zip(ids[0, :5], scores[0, :5]), start=1):
+    print(f"{position}: ad-{int(ad_id):06d}, similarity={float(score):.6f}")
+'@ | .\.venv\Scripts\python.exe -</code></pre>
+      <pre tabindex="0"><code>Shapes: (1, 100) (1, 100)
+1: ad-078834, similarity=0.615230
+2: ad-012315, similarity=0.506641
+3: ad-039911, similarity=0.506404
+4: ad-094559, similarity=0.495681
+5: ad-062087, similarity=0.491486</code></pre>
+      <p class="muted">Load only trusted local index and array files. Displayed numbers are rounded; copy the executable command rather than trying to submit the eight-coordinate preview as a 64-coordinate query.</p>
+    </section>
+
+    <section id="results">
+      <div class="eyebrow">06 / the actual measured tradeoff</div>
+      <h2>Approximate search is not automatically the winner</h2>
+      <p>The table below comes from the <strong>controlled saved-index replay</strong>: 100,000 ads, 10,000 user queries, 64-dimensional float32 vectors, K = 100, four permitted FAISS threads, and ten untimed warmup queries per setting. Original CLI measurements remain separately saved and have slightly different timings.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Measured single query retrieval comparison"><table>
+        <thead><tr><th scope="col">Index / search budget</th><th scope="col">Mean Recall@100</th><th scope="col">Mean search (ms)</th><th scope="col">Observed p99 (ms)</th><th scope="col">Serial queries/s</th></tr></thead>
+        <tbody>
+          <tr class="best"><th scope="row">FlatIP exact</th><td>99.9999%*</td><td>1.293</td><td>2.115</td><td>771</td></tr>
+          <tr><th scope="row">HNSW / 128</th><td>80.4101%</td><td>0.569</td><td>0.882</td><td>1,748</td></tr>
+          <tr><th scope="row">HNSW / 512</th><td>99.0628%</td><td>2.139</td><td>2.884</td><td>466</td></tr>
+          <tr><th scope="row">HNSW / 1024</th><td>99.9511%</td><td>4.642</td><td>5.687</td><td>215</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>What we learned:</strong> HNSW at 128 was faster but missed about one fifth of the exact neighbor set on average. Increasing its search budget recovered more neighbors, but at 512 and 1024 it was slower than the exact baseline on this desktop and dataset. For high-fidelity retrieval at this measured scale, <strong>FlatIP is the stronger baseline among the tested settings</strong>.</p>
+      <p>We used 95% mean Recall@100 as an <em>illustrative learning threshold</em>. Budget 512 is the smallest <strong>tested</strong> HNSW value that passed, which is why the sample output uses it. This is not a claim that 512 is optimal, that every user reaches 95%, or that this is a production SLO. Intermediate budgets were not tested.</p>
+      <h3>What exactly is Recall@100?</h3>
+      <pre tabindex="0"><code>For one user:
+recall = number of returned IDs also in exact top 100 / 100
+
+For user-000000 with efSearch 512:
+recall = 98 / 100 = 0.98
+
+Reported mean:
+average this fraction over all 10,000 users</code></pre>
+      <p>It measures <strong>approximation fidelity</strong>, not ad relevance, CTR, precision of click predictions, or business value. Sorting the returned shortlist perfectly cannot recover an exact neighbor that HNSW never returned.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Recall variation across users"><table>
+        <thead><tr><th scope="col">HNSW budget</th><th scope="col">First user's exact hits / 100</th><th scope="col">Minimum hits among users</th><th scope="col">Users with at least 95 hits</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">128</th><td>80</td><td>60</td><td>1 / 10,000</td></tr>
+          <tr><th scope="row">512</th><td>98</td><td>91</td><td>9,989 / 10,000</td></tr>
+          <tr><th scope="row">1024</th><td>100</td><td>98</td><td>10,000 / 10,000</td></tr>
+        </tbody>
+      </table></div>
+      <details open><summary>* Why is the exact baseline 99.9999%, not precisely 100%?</summary><p>The exact reference is computed in batches of 32, while the comparison pass searches one user at a time. Different floating-point accumulation paths changed one boundary ID for user row 7513, the 7,514th user. The two candidates' dot products differ by only <strong>6.68 &times; 10<sup>-9</sup></strong> when recomputed in float64. One of 1,000,000 neighbor slots differs, giving 0.999999 set recall. FlatIP still scans exhaustively; this is a numerical cutoff effect, not graph approximation. The report preserves both IDs and their scores.</p></details>
+      <h3>Batch 32: more queries per call, different latency units</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Measured batched retrieval"><table>
+        <thead><tr><th scope="col">Index / budget</th><th scope="col">Mean whole-batch time (ms)</th><th scope="col">Observed batch p99 (ms)</th><th scope="col">User queries / second</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">FlatIP</th><td>12.082</td><td>14.215</td><td>2,644</td></tr>
+          <tr><th scope="row">HNSW / 128</th><td>4.249</td><td>5.397</td><td>7,517</td></tr>
+          <tr><th scope="row">HNSW / 512</th><td>16.706</td><td>19.644</td><td>1,912</td></tr>
+          <tr><th scope="row">HNSW / 1024</th><td>41.388</td><td>105.545</td><td>772</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warning"><strong>Measurement boundary:</strong> normalized vectors and indexes already reside in memory. Search timing excludes embedding generation, normalization, loading files, network calls, queues, and waiting to form a batch. QPS counts <strong>user queries</strong>, not returned ads. One query returns 100 candidates. These serial local calls are not measured HTTP capacity.</div>
+      <p>There are 10,000 single-query samples per setting, but only 313 batch samples; the final batch has 16 users. Batch p99, especially the observed 1024-budget spike, is a short-run observation on a shared desktop, not a stable service SLO. Dividing a batch's time by 32 gives amortized work per query, not an individual user's end-to-end response time.</p>
+    </section>
+
+    <section id="memory">
+      <div class="eyebrow">07 / why faster search can require more RAM</div>
+      <h2>The graph is not free</h2>
+      <p>The raw ad matrix occupies <code>100000 * 64 * 4 = 25,600,000 bytes</code>, or 24.414 MiB. The user matrix adds 2,560,000 bytes, or 2.441 MiB. Those numbers count float32 arrays only.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Original index build and memory measurements"><table>
+        <thead><tr><th scope="col">Original CLI run</th><th scope="col">Index build time</th><th scope="col">Serialized index bytes</th><th scope="col">After-run process RSS</th><th scope="col">RSS increase</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">FlatIP</th><td>0.005374 seconds</td><td>25,600,045</td><td>121.613 MiB</td><td>84.156 MiB</td></tr>
+          <tr><th scope="row">HNSW, M = 32</th><td>17.554 seconds</td><td>52,820,834</td><td>148.199 MiB</td><td>110.859 MiB</td></tr>
+        </tbody>
+      </table></div>
+      <p>HNSW's serialized file is about twice as large because it stores the full vectors and graph structures. Increasing <code>efSearch</code> reuses that graph; changing <code>M</code> or <code>efConstruction</code> involves a different build. Build time covers index creation and adding already-generated vectors, not the whole command or file saving.</p>
+      <div class="callout warning"><strong>Do not confuse four measurements:</strong> raw embedding bytes, serialized index bytes, total process RSS, and peak memory are different. RSS includes libraries, vector copies, exact-reference work, scratch space, and retained allocations. The RSS delta is not index-only RAM. <strong>Peak memory was not measured.</strong></div>
+      <p>A naive 10,000-by-100,000 float32 similarity matrix alone would occupy 4,000,000,000 bytes, about 3.73 GiB, before selection scratch space. This run uses bounded query batches instead of constructing that entire matrix. No claim about peak memory follows from that arithmetic.</p>
+    </section>
+
+    <section id="artifacts">
+      <div class="eyebrow">08 / inspect your files</div>
+      <h2>The input, index, results, and replay are saved</h2>
+      <p>Everything below is under the project folder <code>C:\Users\kkashanjat\ADTECH</code>. Both index folders contain the same generated ad and user arrays.</p>
+      <pre tabindex="0"><code>artifacts\lab2-cpu-office-20261009\
+  flat\
+    ads.npy
+    users.npy
+    ads.faiss
+    retrieval.json
+  hnsw\
+    ads.npy
+    users.npy
+    ads.faiss
+    retrieval.json
+  analyze_saved_indexes.py
+  analysis.json
+  sample-input.json
+  sample-output.json
+  search-evidence.npz
+
+artifacts\lab2-cpu-environment\
+  install.json
+  requirements-cpu.txt</code></pre>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Saved retrieval artifacts explained"><table>
+        <thead><tr><th scope="col">File</th><th scope="col">What to look for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ads.npy / users.npy</th><td>The actual full float32 input matrices. Ad IDs are row offsets into <code>ads.npy</code>.</td></tr>
+          <tr><th scope="row">ads.faiss</th><td>A persistent index. The HNSW file retains its original efSearch 128; the sample command explicitly changes the loaded copy to 512.</td></tr>
+          <tr><th scope="row">retrieval.json</th><td>Original CLI settings, quality, timing, memory, build cost, and first-user candidates.</td></tr>
+          <tr><th scope="row">analysis.json</th><td>The controlled comparison, vector/source fingerprints, numerical boundary example, sample records, and checks. Its top-level <code>first_user_candidates</code> contains the 512-budget shortlist for later Lab 3 use.</td></tr>
+          <tr><th scope="row">sample-input.json / sample-output.json</th><td>One complete 64-coordinate user input and all 100 returned candidates with similarity scores.</td></tr>
+          <tr><th scope="row">search-evidence.npz</th><td>Exact and returned ID matrices, raw single-query and batch durations, and per-user exact-hit counts for each controlled setting.</td></tr>
+        </tbody>
+      </table></div>
+      <pre tabindex="0"><code>$report = Get-Content .\artifacts\lab2-cpu-office-20261009\analysis.json -Raw | ConvertFrom-Json
+$report.controlled_comparison | Select-Object name, recall_at_100, first_user_hits
+$sample = Get-Content .\artifacts\lab2-cpu-office-20261009\sample-output.json -Raw | ConvertFrom-Json
+$sample.candidates | Select-Object -First 10 position, ad_id, cosine_similarity</code></pre>
+      <p class="muted">This HTML reads offline and does not fetch artifacts or refresh its numbers. If copying only the guide or source tree, copy the generated artifacts separately when you want to replay the measured example. Do not copy <code>.venv</code> between machines.</p>
+    </section>
+
+    <section id="practice">
+      <div class="eyebrow">09 / prove you understand the result</div>
+      <h2>Explain the tradeoff before changing the settings</h2>
+      <ol>
+        <li><strong>Trace one search:</strong> load user row 0, request 100 neighbors, and identify where ad row 78834's vector lives. Explain why its score is not a CTR.</li>
+        <li><strong>Separate mean from worst case:</strong> explain why the 512-budget average recall is 99.0628% although its lowest per-user exact-hit count is only 91.</li>
+        <li><strong>Choose a baseline:</strong> use both recall and latency to justify FlatIP rather than assuming approximate search must win. State the dataset and hardware scope of that decision.</li>
+        <li><strong>Try one controlled change later:</strong> test an intermediate efSearch on the same saved graph, or vary the thread limit with everything else fixed. Keep new timings separate from the recorded table.</li>
+      </ol>
+      <details open><summary>If I return 100 IDs, does Recall@100 equal 100%?</summary><p>No. K is the requested count. Recall measures how many of those IDs agree with the exact top 100. Our default HNSW returned 100 IDs for the first user but only 80 were exact neighbors.</p></details>
+      <details open><summary>Does 99% exact-neighbor recall mean 99% relevant ads?</summary><p>No. Agreement with the vector-search objective is not proof that the embeddings capture user preferences. Learned representations, held-out relevance or outcome labels, and online business evaluation are separate requirements.</p></details>
+      <details open><summary>Can these numbers size a real advertising service?</summary><p>No. Add query-embedding generation, feature freshness, request concurrency, network and serialization, traffic bursts, eligibility, retries, and failure headroom. Then measure successful on-time requests under the intended workload.</p></details>
+    </section>
+
+    <section id="next">
+      <div class="eyebrow">10 / connect retrieval to ranking</div>
+      <h2>Lab 2 returns candidates, not a winning ad</h2>
+      <p>The next lab can consume the <code>first_user_candidates</code> list from this experiment's <code>analysis.json</code>. It will score the 100 candidates using CTR/CVR and value assumptions. Reusing an ID does not magically provide real advertiser metadata or turn these synthetic embeddings into production features.</p>
+      <div class="callout warning"><strong>Eligibility still matters:</strong> country, consent, budget, creative policy, and other constraints can remove candidates. This starter demonstrates post-retrieval checks in Lab 4. Filtering can leave fewer than 100 ads; production systems may need prefiltering, oversampling, partitioned indexes, and refill logic.</div>
+      <p><strong>You have finished this lesson when you can explain:</strong> the input shape, the output shape, cosine similarity versus click probability, recall versus relevance, the high-recall HNSW slowdown, and why process RSS is not index-only memory.</p>
+      <p><a href="labs/02-retrieval/README.md">Review the Lab 2 notes and exercises</a> &middot; <a href="lab3-cpu-walkthrough.html">Continue with the CPU Lab 3 walkthrough</a> &middot; <a href="labs/03-ranking/README.md">Lab 3 concepts and reference notes</a></p>
+      <p class="muted">Source for index concepts and parameter meanings: <a href="https://github.com/facebookresearch/faiss/wiki/Faiss-indexes">official FAISS index reference</a>. Experiment mechanics are in <a href="src/adtech_lab/retrieval.py">the local retrieval implementation</a>. All performance numbers on this page are measured local results, not values from that reference.</p>
+    </section>
+  </main>
+  <footer>CPU-first learning with actual saved input/output samples. No external scripts, fonts, telemetry, or runtime network dependency.</footer>
+</body>
+</html>

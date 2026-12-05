@@ -1,0 +1,15 @@
+{
+  "pid": 17500,
+  "ready": true,
+  "device": "cpu",
+  "model_version": "ctr_mlp_cpu.pt",
+  "received_requests": 4080,
+  "completed_inferences": 4080,
+  "inference_errors": 0,
+  "queue_rejections": 0,
+  "deadline_timeouts": 0,
+  "queue_depth": 0,
+  "queue_capacity": 32,
+  "lifetime_max_queue_depth": 6,
+  "inflight": 0
+}

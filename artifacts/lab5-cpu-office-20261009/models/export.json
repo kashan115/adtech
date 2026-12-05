@@ -1,0 +1,63 @@
+{
+  "checkpoint": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab5-cpu-office-20261009\\checkpoint\\ctr_mlp_cpu.pt",
+  "preprocessor": {
+    "buckets": 1024,
+    "mean": [
+      1.4053397178649902,
+      1.4023692607879639,
+      1.4032554626464844,
+      1.3901058435440063,
+      1.4040495157241821,
+      1.407249093055725,
+      1.402900218963623,
+      1.4152477979660034,
+      1.4057552814483643,
+      1.4151045083999634,
+      1.4101160764694214,
+      1.4121421575546265,
+      1.4134790897369385
+    ],
+    "scale": [
+      0.7072863578796387,
+      0.7121235728263855,
+      0.7102012038230896,
+      0.7076572179794312,
+      0.712009072303772,
+      0.7104836702346802,
+      0.7025967836380005,
+      0.7096291780471802,
+      0.7099093794822693,
+      0.7115985155105591,
+      0.7165066003799438,
+      0.7175638675689697,
+      0.7098208665847778
+    ],
+    "schema_version": 1,
+    "hash_algorithm": "blake2b-64-field-prefixed-v1"
+  },
+  "onnx_path": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab5-cpu-office-20261009\\models\\ctr_onnx\\1\\model.onnx",
+  "onnxruntime_cpu_parity": [
+    {
+      "batch_size": 1,
+      "max_absolute_error": 7.450580596923828e-08
+    },
+    {
+      "batch_size": 8,
+      "max_absolute_error": 1.043081283569336e-07
+    },
+    {
+      "batch_size": 32,
+      "max_absolute_error": 1.564621925354004e-07
+    },
+    {
+      "batch_size": 64,
+      "max_absolute_error": 1.7881393432617188e-07
+    }
+  ],
+  "max_batch_size": 64,
+  "triton_queue_delay_us": 200,
+  "tensorrt_engine_path": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab5-cpu-office-20261009\\models\\ctr_trt\\1\\model.plan",
+  "tensorrt_status": "NOT BUILT; build on the target GPU with a matching TensorRT version",
+  "triton_status": "NOT STARTED",
+  "benchmark_input_directory": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab5-cpu-office-20261009\\benchmark-inputs"
+}

@@ -1,0 +1,34 @@
+{
+  "parameters": {
+    "target_qps": 10000,
+    "qps_per_gpu": 2000,
+    "headroom": 0.5,
+    "failures": 1,
+    "gpu_hourly_cost": 3,
+    "other_hourly_cost": 5,
+    "successful_qps": 10000
+  },
+  "hypothetical_on_time_qps_for_cost": 10000,
+  "argv": [
+    "C:\\Users\\kkashanjat\\ADTECH\\.venv\\Scripts\\python.exe",
+    "-m",
+    "adtech_lab",
+    "capacity",
+    "--target-qps",
+    "10000",
+    "--qps-per-gpu",
+    "2000",
+    "--headroom",
+    "0.5",
+    "--failures",
+    "1",
+    "--gpu-hourly-cost",
+    "3",
+    "--other-hourly-cost",
+    "5",
+    "--successful-qps",
+    "10000",
+    "--output",
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab8-local-office-20261009\\04-more-headroom\\capacity.json"
+  ]
+}

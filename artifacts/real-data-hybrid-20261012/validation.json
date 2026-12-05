@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-10-12T06:24:39.878493+00:00",
+  "status": "passed",
+  "scope": "Local CPU real-data cohort, documentation and editable presentation. No Azure or GPU execution.",
+  "source_commit": "e3661c788b4b987193f769adfed2023d72822bb1",
+  "test_reports": [
+    {
+      "file": "validation-tests.xml",
+      "passed": 185,
+      "sha256": "3445c9f22aade069b2b94a3c948043cf5993e46dbfe2c2494c00f7d0ced8113f"
+    },
+    {
+      "file": "presentation-validation-tests.xml",
+      "passed": 31,
+      "sha256": "0caf950eae3f49371b77f2feb2e7bc6777d5eeebe12a192cbe765f02808e5216"
+    }
+  ],
+  "unique_passed_test_cases": 208,
+  "publication_document_paths_checked": 22,
+  "publication_local_links_checked": 515,
+  "lint": {
+    "tool": "ruff",
+    "status": "passed",
+    "scopes": [
+      "src",
+      "tests",
+      "presentations/build_deck.py",
+      "presentations/build_real_data_deck.py",
+      "presentations/test_real_data_deck.py"
+    ]
+  },
+  "browser_review": {
+    "documents": [
+      "real-data-labs-walkthrough.html",
+      "lab1-real-criteo-walkthrough.html"
+    ],
+    "viewport_widths": [
+      1440,
+      390
+    ],
+    "page_widths": [
+      1425,
+      375
+    ],
+    "horizontal_page_overflow": false,
+    "broken_internal_anchors": 0,
+    "external_script_image_stylesheet_dependencies": 0,
+    "console_errors": 0,
+    "console_warnings": 0
+  },
+  "presentation": {
+    "slide_count": 44,
+    "source_value_claims": 203,
+    "native_text_boxes_checked": 905,
+    "native_text_overflows": 0,
+    "native_charts": 2,
+    "visual_review": "All 44 PowerPoint slide previews inspected in contact sheets; corrected slide 33 checked at full resolution."
+  },
+  "delivered_sha256": {
+    "presentations/adtech-labs-real-data.pptx": "dc184b88788a94e2462202c19f38574c28ccf93c140abf621e87ceaacbdc5d61",
+    "presentations/adtech-labs-real-data.pdf": "4f4561e3815b37f288e24188a3aa890b60d205ecdf1b907d0a4765266a4a17b3",
+    "presentations/adtech-labs-real-data.evidence.json": "ccdfba262388d12663edc815935687e79cdcccfdae0252c5d4a75406b3ed58bb",
+    "presentations/adtech-labs-real-data.render.json": "283819d85b5e85255a6a8740742bea5ce641f62bd48ca43918a78d6f464318bc",
+    "real-data-labs-walkthrough.html": "4e6fc949c0485eb6d24241d72ea584ce990667a9c125a259e2f15957ed4632b6",
+    "lab1-real-criteo-walkthrough.html": "41e233533a63e5f419384761b26613f7241c074e18354e4c4e3e17c0b818f432",
+    "labs/REAL-DATA-LOCAL.md": "74a007fcf4e9ca1c2811782b4f252f48286f71782a82df051c1183f952b0c11a",
+    "presentations/build_deck.py": "63727e6a3e9c1bfa58d2aeaf42cc0f4527c3574588b8fddb88b2150e498948a3",
+    "presentations/build_real_data_deck.py": "9a921d0ab6fcb4f2bb0e8530088d74715f62a1ee6f91154f8a983428247d2acd",
+    "presentations/test_real_data_deck.py": "d8e9cd24f53f81872780ce640a8c273eb3dd12234ff5056cefe7759787e6760e"
+  },
+  "published_readme_sha256": "088ce2862368c87ae439d5f0c003b9aff1202a5c9443e66523900daba88bc717",
+  "excluded_from_publication": [
+    "raw Criteo dataset",
+    "real-trained weights",
+    "full request fixture",
+    "full holdout prediction CSVs",
+    "real-row vectors and indexes",
+    "feedback database",
+    "worker logs",
+    "preview images",
+    "unrelated local README introduction"
+  ]
+}

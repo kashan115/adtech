@@ -1,0 +1,30 @@
+{
+  "report": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab7-cpu-office-20261009\\02-two-healthy\\distributed.json",
+  "outcomes": {
+    "ok": 2000
+  },
+  "success_latency": {
+    "samples": 2000,
+    "mean_ms": 11.764438688522205,
+    "p50_ms": 9.589799912646413,
+    "p95_ms": 24.240055168047547,
+    "p99_ms": 28.011007895693183
+  },
+  "slo_goodput_requests_per_second": 99.96080336922678,
+  "workers": [
+    {
+      "url": "http://127.0.0.1:8622",
+      "sent": 999,
+      "succeeded": 999,
+      "failed": 0,
+      "circuit_opens": 0
+    },
+    {
+      "url": "http://127.0.0.1:8623",
+      "sent": 1001,
+      "succeeded": 1001,
+      "failed": 0,
+      "circuit_opens": 0
+    }
+  ]
+}

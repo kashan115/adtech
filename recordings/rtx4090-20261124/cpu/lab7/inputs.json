@@ -1,0 +1,282 @@
+{
+  "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+  "device": "cpu",
+  "batch_size": 1,
+  "request": {
+    "records": [
+      {
+        "dense": [
+          0.0,
+          3.0,
+          14.0,
+          16.0,
+          7744.0,
+          27.0,
+          17.0,
+          17.0,
+          150.0,
+          0.0,
+          6.0,
+          0.0,
+          16.0
+        ],
+        "categorical": [
+          "05db9164",
+          "09e68b86",
+          "55662c2a",
+          "fdfa42c7",
+          "25c83c98",
+          "7e0ccccf",
+          "0dbf2675",
+          "0b153874",
+          "a73ee510",
+          "753998f6",
+          "88196a93",
+          "73ec8601",
+          "1211c647",
+          "07d13a8f",
+          "36721ddc",
+          "30d956c5",
+          "e5ba7672",
+          "5aed7436",
+          "cd11c728",
+          "a458ea53",
+          "d2c76b5b",
+          "c9d4222a",
+          "32c7478e",
+          "d6b4eb86",
+          "9d93af03",
+          "7169cb16"
+        ]
+      }
+    ]
+  },
+  "scenarios": {
+    "one-healthy": {
+      "offered_rate": 80,
+      "duration": 15,
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          12900
+        ],
+        "server_pids": [
+          37444
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      }
+    },
+    "two-healthy": {
+      "offered_rate": 80,
+      "duration": 15,
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          28596,
+          27880
+        ],
+        "server_pids": [
+          37916,
+          10628
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      }
+    },
+    "one-overloaded": {
+      "offered_rate": 600,
+      "duration": 15,
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          38528
+        ],
+        "server_pids": [
+          31128
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      }
+    },
+    "two-overloaded": {
+      "offered_rate": 600,
+      "duration": 15,
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          36120,
+          9704
+        ],
+        "server_pids": [
+          3268,
+          38180
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      }
+    },
+    "slow-round-robin": {
+      "offered_rate": 80,
+      "duration": 15,
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": 0,
+        "slow_worker_delay_ms": 200,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          36216,
+          34536
+        ],
+        "server_pids": [
+          37172,
+          34972
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 0,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      }
+    },
+    "slow-least-loaded": {
+      "offered_rate": 80,
+      "duration": 15,
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": 0,
+        "slow_worker_delay_ms": 200,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          27880,
+          628
+        ],
+        "server_pids": [
+          16360,
+          8852
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 0,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      }
+    },
+    "killed-no-breaker": {
+      "offered_rate": 80,
+      "duration": 15,
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": 6,
+        "owned_pids": [
+          23832,
+          37388
+        ],
+        "server_pids": [
+          36436,
+          11968
+        ],
+        "signalled_worker_0_pids": [
+          36436,
+          23832
+        ],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 0,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      }
+    },
+    "killed-breaker": {
+      "offered_rate": 80,
+      "duration": 15,
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": 6,
+        "owned_pids": [
+          33700,
+          38612
+        ],
+        "server_pids": [
+          37012,
+          35116
+        ],
+        "signalled_worker_0_pids": [
+          37012,
+          33700
+        ],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      }
+    }
+  }
+}

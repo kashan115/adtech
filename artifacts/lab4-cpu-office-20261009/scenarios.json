@@ -1,0 +1,4989 @@
+{
+  "cases": {
+    "first-price": {
+      "name": "first-price",
+      "input": {
+        "snapshot": "auction-input.json"
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "first-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "first-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 64,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-071736": [
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "frequency_cap"
+          ],
+          "ad-016356": [
+            "country"
+          ],
+          "ad-008005": [
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "frequency_cap"
+          ],
+          "ad-099388": [
+            "frequency_cap"
+          ],
+          "ad-022165": [
+            "frequency_cap"
+          ],
+          "ad-008125": [
+            "frequency_cap"
+          ],
+          "ad-047846": [
+            "country"
+          ],
+          "ad-015457": [
+            "frequency_cap"
+          ],
+          "ad-062336": [
+            "country"
+          ],
+          "ad-081677": [
+            "frequency_cap"
+          ],
+          "ad-006454": [
+            "frequency_cap"
+          ],
+          "ad-059092": [
+            "frequency_cap"
+          ],
+          "ad-085554": [
+            "frequency_cap"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-092872": [
+            "country"
+          ],
+          "ad-019947": [
+            "frequency_cap"
+          ],
+          "ad-070773": [
+            "frequency_cap"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-043432": [
+            "frequency_cap"
+          ],
+          "ad-073517": [
+            "frequency_cap"
+          ],
+          "ad-071977": [
+            "frequency_cap"
+          ],
+          "ad-027532": [
+            "frequency_cap"
+          ],
+          "ad-062796": [
+            "frequency_cap"
+          ],
+          "ad-042646": [
+            "frequency_cap"
+          ],
+          "ad-065571": [
+            "frequency_cap"
+          ],
+          "ad-056186": [
+            "frequency_cap"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-065288": [
+            "frequency_cap"
+          ],
+          "ad-030257": [
+            "frequency_cap"
+          ],
+          "ad-051299": [
+            "frequency_cap"
+          ],
+          "ad-014812": [
+            "frequency_cap"
+          ],
+          "ad-068749": [
+            "frequency_cap"
+          ]
+        },
+        "winner": "ad-035871",
+        "clearing_cpm_usd": 937.0696690691157,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 658.4164053593329,
+        "winner_unadjusted_cpm_usd": 937.0696690691157,
+        "price_per_impression_usd": 0.9370696690691157
+      },
+      "allocation_order": [
+        "ad-035871",
+        "ad-007032",
+        "ad-016720",
+        "ad-080581",
+        "ad-099692",
+        "ad-006731",
+        "ad-062991",
+        "ad-000899",
+        "ad-005064",
+        "ad-021953",
+        "ad-040491",
+        "ad-013520",
+        "ad-066143",
+        "ad-077441",
+        "ad-095065",
+        "ad-061589",
+        "ad-088386",
+        "ad-040783",
+        "ad-092035",
+        "ad-039911",
+        "ad-080496",
+        "ad-058692",
+        "ad-078834",
+        "ad-079444",
+        "ad-050221",
+        "ad-026347",
+        "ad-013884",
+        "ad-098245",
+        "ad-065871",
+        "ad-012315",
+        "ad-007183",
+        "ad-093802",
+        "ad-060786",
+        "ad-016151",
+        "ad-031099",
+        "ad-051005",
+        "ad-005886",
+        "ad-067280",
+        "ad-005925",
+        "ad-031414",
+        "ad-062149",
+        "ad-045158",
+        "ad-076155",
+        "ad-045911",
+        "ad-037490",
+        "ad-022703",
+        "ad-061387",
+        "ad-088167",
+        "ad-039368",
+        "ad-098026",
+        "ad-072438",
+        "ad-078350",
+        "ad-023950",
+        "ad-026381",
+        "ad-013401",
+        "ad-016278",
+        "ad-062087",
+        "ad-066796",
+        "ad-070569",
+        "ad-070674",
+        "ad-087417",
+        "ad-094559",
+        "ad-055601",
+        "ad-086265"
+      ],
+      "runner_up": {
+        "ad_id": "ad-007032",
+        "input_position": 6,
+        "billing": "cpc",
+        "bid_usd": 1.7182621624431353,
+        "p_ctr": 0.3706226646900177,
+        "p_cvr_given_click": 0.10669034719467163,
+        "expected_cpm_usd": 636.8269012807069,
+        "quality": 0.8016510999621194,
+        "quality_factor": 0.8016510999621194,
+        "quality_adjusted_score": 510.5129858971467,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "second-price": {
+      "name": "second-price",
+      "input": {
+        "snapshot": "auction-input.json"
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 64,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-071736": [
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "frequency_cap"
+          ],
+          "ad-016356": [
+            "country"
+          ],
+          "ad-008005": [
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "frequency_cap"
+          ],
+          "ad-099388": [
+            "frequency_cap"
+          ],
+          "ad-022165": [
+            "frequency_cap"
+          ],
+          "ad-008125": [
+            "frequency_cap"
+          ],
+          "ad-047846": [
+            "country"
+          ],
+          "ad-015457": [
+            "frequency_cap"
+          ],
+          "ad-062336": [
+            "country"
+          ],
+          "ad-081677": [
+            "frequency_cap"
+          ],
+          "ad-006454": [
+            "frequency_cap"
+          ],
+          "ad-059092": [
+            "frequency_cap"
+          ],
+          "ad-085554": [
+            "frequency_cap"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-092872": [
+            "country"
+          ],
+          "ad-019947": [
+            "frequency_cap"
+          ],
+          "ad-070773": [
+            "frequency_cap"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-043432": [
+            "frequency_cap"
+          ],
+          "ad-073517": [
+            "frequency_cap"
+          ],
+          "ad-071977": [
+            "frequency_cap"
+          ],
+          "ad-027532": [
+            "frequency_cap"
+          ],
+          "ad-062796": [
+            "frequency_cap"
+          ],
+          "ad-042646": [
+            "frequency_cap"
+          ],
+          "ad-065571": [
+            "frequency_cap"
+          ],
+          "ad-056186": [
+            "frequency_cap"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-065288": [
+            "frequency_cap"
+          ],
+          "ad-030257": [
+            "frequency_cap"
+          ],
+          "ad-051299": [
+            "frequency_cap"
+          ],
+          "ad-014812": [
+            "frequency_cap"
+          ],
+          "ad-068749": [
+            "frequency_cap"
+          ]
+        },
+        "winner": "ad-035871",
+        "clearing_cpm_usd": 726.5709524492247,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 658.4164053593329,
+        "winner_unadjusted_cpm_usd": 937.0696690691157,
+        "price_per_impression_usd": 0.7265709524492248
+      },
+      "allocation_order": [
+        "ad-035871",
+        "ad-007032",
+        "ad-016720",
+        "ad-080581",
+        "ad-099692",
+        "ad-006731",
+        "ad-062991",
+        "ad-000899",
+        "ad-005064",
+        "ad-021953",
+        "ad-040491",
+        "ad-013520",
+        "ad-066143",
+        "ad-077441",
+        "ad-095065",
+        "ad-061589",
+        "ad-088386",
+        "ad-040783",
+        "ad-092035",
+        "ad-039911",
+        "ad-080496",
+        "ad-058692",
+        "ad-078834",
+        "ad-079444",
+        "ad-050221",
+        "ad-026347",
+        "ad-013884",
+        "ad-098245",
+        "ad-065871",
+        "ad-012315",
+        "ad-007183",
+        "ad-093802",
+        "ad-060786",
+        "ad-016151",
+        "ad-031099",
+        "ad-051005",
+        "ad-005886",
+        "ad-067280",
+        "ad-005925",
+        "ad-031414",
+        "ad-062149",
+        "ad-045158",
+        "ad-076155",
+        "ad-045911",
+        "ad-037490",
+        "ad-022703",
+        "ad-061387",
+        "ad-088167",
+        "ad-039368",
+        "ad-098026",
+        "ad-072438",
+        "ad-078350",
+        "ad-023950",
+        "ad-026381",
+        "ad-013401",
+        "ad-016278",
+        "ad-062087",
+        "ad-066796",
+        "ad-070569",
+        "ad-070674",
+        "ad-087417",
+        "ad-094559",
+        "ad-055601",
+        "ad-086265"
+      ],
+      "runner_up": {
+        "ad_id": "ad-007032",
+        "input_position": 6,
+        "billing": "cpc",
+        "bid_usd": 1.7182621624431353,
+        "p_ctr": 0.3706226646900177,
+        "p_cvr_given_click": 0.10669034719467163,
+        "expected_cpm_usd": 636.8269012807069,
+        "quality": 0.8016510999621194,
+        "quality_factor": 0.8016510999621194,
+        "quality_adjusted_score": 510.5129858971467,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "quality-0": {
+      "name": "quality-0",
+      "input": {
+        "snapshot": "auction-input.json"
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 0,
+        "eligible_count": 64,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-071736": [
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "frequency_cap"
+          ],
+          "ad-016356": [
+            "country"
+          ],
+          "ad-008005": [
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "frequency_cap"
+          ],
+          "ad-099388": [
+            "frequency_cap"
+          ],
+          "ad-022165": [
+            "frequency_cap"
+          ],
+          "ad-008125": [
+            "frequency_cap"
+          ],
+          "ad-047846": [
+            "country"
+          ],
+          "ad-015457": [
+            "frequency_cap"
+          ],
+          "ad-062336": [
+            "country"
+          ],
+          "ad-081677": [
+            "frequency_cap"
+          ],
+          "ad-006454": [
+            "frequency_cap"
+          ],
+          "ad-059092": [
+            "frequency_cap"
+          ],
+          "ad-085554": [
+            "frequency_cap"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-092872": [
+            "country"
+          ],
+          "ad-019947": [
+            "frequency_cap"
+          ],
+          "ad-070773": [
+            "frequency_cap"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-043432": [
+            "frequency_cap"
+          ],
+          "ad-073517": [
+            "frequency_cap"
+          ],
+          "ad-071977": [
+            "frequency_cap"
+          ],
+          "ad-027532": [
+            "frequency_cap"
+          ],
+          "ad-062796": [
+            "frequency_cap"
+          ],
+          "ad-042646": [
+            "frequency_cap"
+          ],
+          "ad-065571": [
+            "frequency_cap"
+          ],
+          "ad-056186": [
+            "frequency_cap"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-065288": [
+            "frequency_cap"
+          ],
+          "ad-030257": [
+            "frequency_cap"
+          ],
+          "ad-051299": [
+            "frequency_cap"
+          ],
+          "ad-014812": [
+            "frequency_cap"
+          ],
+          "ad-068749": [
+            "frequency_cap"
+          ]
+        },
+        "winner": "ad-035871",
+        "clearing_cpm_usd": 763.3672393728574,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 937.0696690691157,
+        "winner_unadjusted_cpm_usd": 937.0696690691157,
+        "price_per_impression_usd": 0.7633672393728574
+      },
+      "allocation_order": [
+        "ad-035871",
+        "ad-080581",
+        "ad-007032",
+        "ad-000899",
+        "ad-013520",
+        "ad-016720",
+        "ad-079444",
+        "ad-080496",
+        "ad-099692",
+        "ad-006731",
+        "ad-062991",
+        "ad-040491",
+        "ad-026347",
+        "ad-005064",
+        "ad-078834",
+        "ad-095065",
+        "ad-077441",
+        "ad-007183",
+        "ad-021953",
+        "ad-066143",
+        "ad-039911",
+        "ad-040783",
+        "ad-061589",
+        "ad-012315",
+        "ad-050221",
+        "ad-088386",
+        "ad-067280",
+        "ad-060786",
+        "ad-092035",
+        "ad-098245",
+        "ad-058692",
+        "ad-065871",
+        "ad-013884",
+        "ad-093802",
+        "ad-016151",
+        "ad-031099",
+        "ad-005886",
+        "ad-037490",
+        "ad-045158",
+        "ad-051005",
+        "ad-005925",
+        "ad-031414",
+        "ad-045911",
+        "ad-072438",
+        "ad-061387",
+        "ad-066796",
+        "ad-076155",
+        "ad-039368",
+        "ad-088167",
+        "ad-022703",
+        "ad-062149",
+        "ad-026381",
+        "ad-062087",
+        "ad-098026",
+        "ad-078350",
+        "ad-070674",
+        "ad-013401",
+        "ad-023950",
+        "ad-070569",
+        "ad-087417",
+        "ad-016278",
+        "ad-094559",
+        "ad-055601",
+        "ad-086265"
+      ],
+      "runner_up": {
+        "ad_id": "ad-080581",
+        "input_position": 3,
+        "billing": "cpc",
+        "bid_usd": 1.9453454736304119,
+        "p_ctr": 0.39240702986717224,
+        "p_cvr_given_click": 0.12741391360759735,
+        "expected_cpm_usd": 763.3672393728574,
+        "quality": 0.6222872030140005,
+        "quality_factor": 1.0,
+        "quality_adjusted_score": 763.3672393728574,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "quality-2": {
+      "name": "quality-2",
+      "input": {
+        "snapshot": "auction-input.json"
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 2,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 2,
+        "eligible_count": 64,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-071736": [
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "frequency_cap"
+          ],
+          "ad-016356": [
+            "country"
+          ],
+          "ad-008005": [
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "frequency_cap"
+          ],
+          "ad-099388": [
+            "frequency_cap"
+          ],
+          "ad-022165": [
+            "frequency_cap"
+          ],
+          "ad-008125": [
+            "frequency_cap"
+          ],
+          "ad-047846": [
+            "country"
+          ],
+          "ad-015457": [
+            "frequency_cap"
+          ],
+          "ad-062336": [
+            "country"
+          ],
+          "ad-081677": [
+            "frequency_cap"
+          ],
+          "ad-006454": [
+            "frequency_cap"
+          ],
+          "ad-059092": [
+            "frequency_cap"
+          ],
+          "ad-085554": [
+            "frequency_cap"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-092872": [
+            "country"
+          ],
+          "ad-019947": [
+            "frequency_cap"
+          ],
+          "ad-070773": [
+            "frequency_cap"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-043432": [
+            "frequency_cap"
+          ],
+          "ad-073517": [
+            "frequency_cap"
+          ],
+          "ad-071977": [
+            "frequency_cap"
+          ],
+          "ad-027532": [
+            "frequency_cap"
+          ],
+          "ad-062796": [
+            "frequency_cap"
+          ],
+          "ad-042646": [
+            "frequency_cap"
+          ],
+          "ad-065571": [
+            "frequency_cap"
+          ],
+          "ad-056186": [
+            "frequency_cap"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-065288": [
+            "frequency_cap"
+          ],
+          "ad-030257": [
+            "frequency_cap"
+          ],
+          "ad-051299": [
+            "frequency_cap"
+          ],
+          "ad-014812": [
+            "frequency_cap"
+          ],
+          "ad-068749": [
+            "frequency_cap"
+          ]
+        },
+        "winner": "ad-035871",
+        "clearing_cpm_usd": 914.7222343574757,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 462.6253278232301,
+        "winner_unadjusted_cpm_usd": 937.0696690691157,
+        "price_per_impression_usd": 0.9147222343574757
+      },
+      "allocation_order": [
+        "ad-035871",
+        "ad-016720",
+        "ad-062991",
+        "ad-099692",
+        "ad-006731",
+        "ad-007032",
+        "ad-005064",
+        "ad-021953",
+        "ad-066143",
+        "ad-080581",
+        "ad-000899",
+        "ad-040491",
+        "ad-061589",
+        "ad-088386",
+        "ad-092035",
+        "ad-058692",
+        "ad-077441",
+        "ad-040783",
+        "ad-039911",
+        "ad-013884",
+        "ad-013520",
+        "ad-095065",
+        "ad-050221",
+        "ad-065871",
+        "ad-098245",
+        "ad-078834",
+        "ad-012315",
+        "ad-051005",
+        "ad-093802",
+        "ad-062149",
+        "ad-031099",
+        "ad-016151",
+        "ad-080496",
+        "ad-026347",
+        "ad-005886",
+        "ad-076155",
+        "ad-005925",
+        "ad-079444",
+        "ad-060786",
+        "ad-031414",
+        "ad-045911",
+        "ad-007183",
+        "ad-022703",
+        "ad-098026",
+        "ad-045158",
+        "ad-088167",
+        "ad-023950",
+        "ad-061387",
+        "ad-039368",
+        "ad-067280",
+        "ad-078350",
+        "ad-037490",
+        "ad-013401",
+        "ad-016278",
+        "ad-026381",
+        "ad-072438",
+        "ad-070569",
+        "ad-062087",
+        "ad-094559",
+        "ad-087417",
+        "ad-066796",
+        "ad-070674",
+        "ad-055601",
+        "ad-086265"
+      ],
+      "runner_up": {
+        "ad_id": "ad-016720",
+        "input_position": 10,
+        "billing": "cpc",
+        "bid_usd": 1.4682483480660724,
+        "p_ctr": 0.35868120193481445,
+        "p_cvr_given_click": 0.10704848915338516,
+        "expected_cpm_usd": 526.6330822231447,
+        "quality": 0.9260177506559186,
+        "quality_factor": 0.857508874529847,
+        "quality_adjusted_score": 451.5925416273532,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "quality-3": {
+      "name": "quality-3",
+      "input": {
+        "snapshot": "auction-input.json"
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 3,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 3,
+        "eligible_count": 64,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-071736": [
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "frequency_cap"
+          ],
+          "ad-016356": [
+            "country"
+          ],
+          "ad-008005": [
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "frequency_cap"
+          ],
+          "ad-099388": [
+            "frequency_cap"
+          ],
+          "ad-022165": [
+            "frequency_cap"
+          ],
+          "ad-008125": [
+            "frequency_cap"
+          ],
+          "ad-047846": [
+            "country"
+          ],
+          "ad-015457": [
+            "frequency_cap"
+          ],
+          "ad-062336": [
+            "country"
+          ],
+          "ad-081677": [
+            "frequency_cap"
+          ],
+          "ad-006454": [
+            "frequency_cap"
+          ],
+          "ad-059092": [
+            "frequency_cap"
+          ],
+          "ad-085554": [
+            "frequency_cap"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-092872": [
+            "country"
+          ],
+          "ad-019947": [
+            "frequency_cap"
+          ],
+          "ad-070773": [
+            "frequency_cap"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-043432": [
+            "frequency_cap"
+          ],
+          "ad-073517": [
+            "frequency_cap"
+          ],
+          "ad-071977": [
+            "frequency_cap"
+          ],
+          "ad-027532": [
+            "frequency_cap"
+          ],
+          "ad-062796": [
+            "frequency_cap"
+          ],
+          "ad-042646": [
+            "frequency_cap"
+          ],
+          "ad-065571": [
+            "frequency_cap"
+          ],
+          "ad-056186": [
+            "frequency_cap"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-065288": [
+            "frequency_cap"
+          ],
+          "ad-030257": [
+            "frequency_cap"
+          ],
+          "ad-051299": [
+            "frequency_cap"
+          ],
+          "ad-014812": [
+            "frequency_cap"
+          ],
+          "ad-068749": [
+            "frequency_cap"
+          ]
+        },
+        "winner": "ad-062991",
+        "clearing_cpm_usd": 451.99636945102054,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 435.0525476003388,
+        "winner_unadjusted_cpm_usd": 470.2302785756186,
+        "price_per_impression_usd": 0.45199636945102056
+      },
+      "allocation_order": [
+        "ad-062991",
+        "ad-016720",
+        "ad-099692",
+        "ad-006731",
+        "ad-005064",
+        "ad-021953",
+        "ad-007032",
+        "ad-035871",
+        "ad-066143",
+        "ad-061589",
+        "ad-058692",
+        "ad-092035",
+        "ad-088386",
+        "ad-000899",
+        "ad-040491",
+        "ad-013884",
+        "ad-040783",
+        "ad-039911",
+        "ad-077441",
+        "ad-080581",
+        "ad-050221",
+        "ad-065871",
+        "ad-095065",
+        "ad-062149",
+        "ad-013520",
+        "ad-051005",
+        "ad-098245",
+        "ad-093802",
+        "ad-012315",
+        "ad-031099",
+        "ad-076155",
+        "ad-078834",
+        "ad-005925",
+        "ad-016151",
+        "ad-005886",
+        "ad-098026",
+        "ad-031414",
+        "ad-022703",
+        "ad-045911",
+        "ad-023950",
+        "ad-088167",
+        "ad-078350",
+        "ad-060786",
+        "ad-045158",
+        "ad-026347",
+        "ad-061387",
+        "ad-080496",
+        "ad-039368",
+        "ad-016278",
+        "ad-013401",
+        "ad-007183",
+        "ad-079444",
+        "ad-026381",
+        "ad-037490",
+        "ad-067280",
+        "ad-072438",
+        "ad-070569",
+        "ad-094559",
+        "ad-062087",
+        "ad-087417",
+        "ad-070674",
+        "ad-066796",
+        "ad-086265",
+        "ad-055601"
+      ],
+      "runner_up": {
+        "ad_id": "ad-016720",
+        "input_position": 10,
+        "billing": "cpc",
+        "bid_usd": 1.4682483480660724,
+        "p_ctr": 0.35868120193481445,
+        "p_cvr_given_click": 0.10704848915338516,
+        "expected_cpm_usd": 526.6330822231447,
+        "quality": 0.9260177506559186,
+        "quality_factor": 0.7940684391596173,
+        "quality_adjusted_score": 418.1827096107509,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "floor-500": {
+      "name": "floor-500",
+      "input": {
+        "snapshot": "auction-input.json"
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 500,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 500,
+        "quality_exponent": 1.0,
+        "eligible_count": 7,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-071736": [
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "frequency_cap"
+          ],
+          "ad-016356": [
+            "country"
+          ],
+          "ad-008005": [
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "frequency_cap"
+          ],
+          "ad-080496": [
+            "below_floor"
+          ],
+          "ad-099692": [
+            "below_floor"
+          ],
+          "ad-006731": [
+            "below_floor"
+          ],
+          "ad-062991": [
+            "below_floor"
+          ],
+          "ad-040491": [
+            "below_floor"
+          ],
+          "ad-026347": [
+            "below_floor"
+          ],
+          "ad-005064": [
+            "below_floor"
+          ],
+          "ad-078834": [
+            "below_floor"
+          ],
+          "ad-095065": [
+            "below_floor"
+          ],
+          "ad-077441": [
+            "below_floor"
+          ],
+          "ad-099388": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-007183": [
+            "below_floor"
+          ],
+          "ad-021953": [
+            "below_floor"
+          ],
+          "ad-066143": [
+            "below_floor"
+          ],
+          "ad-022165": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-008125": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-047846": [
+            "country",
+            "below_floor"
+          ],
+          "ad-039911": [
+            "below_floor"
+          ],
+          "ad-040783": [
+            "below_floor"
+          ],
+          "ad-061589": [
+            "below_floor"
+          ],
+          "ad-012315": [
+            "below_floor"
+          ],
+          "ad-050221": [
+            "below_floor"
+          ],
+          "ad-088386": [
+            "below_floor"
+          ],
+          "ad-067280": [
+            "below_floor"
+          ],
+          "ad-060786": [
+            "below_floor"
+          ],
+          "ad-015457": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-092035": [
+            "below_floor"
+          ],
+          "ad-062336": [
+            "country",
+            "below_floor"
+          ],
+          "ad-098245": [
+            "below_floor"
+          ],
+          "ad-058692": [
+            "below_floor"
+          ],
+          "ad-065871": [
+            "below_floor"
+          ],
+          "ad-081677": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-013884": [
+            "below_floor"
+          ],
+          "ad-006454": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-093802": [
+            "below_floor"
+          ],
+          "ad-016151": [
+            "below_floor"
+          ],
+          "ad-059092": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-085554": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-031099": [
+            "below_floor"
+          ],
+          "ad-005886": [
+            "below_floor"
+          ],
+          "ad-037490": [
+            "below_floor"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-092872": [
+            "country",
+            "below_floor"
+          ],
+          "ad-045158": [
+            "below_floor"
+          ],
+          "ad-019947": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-070773": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-051005": [
+            "below_floor"
+          ],
+          "ad-043432": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-005925": [
+            "below_floor"
+          ],
+          "ad-031414": [
+            "below_floor"
+          ],
+          "ad-073517": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-071977": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-045911": [
+            "below_floor"
+          ],
+          "ad-072438": [
+            "below_floor"
+          ],
+          "ad-061387": [
+            "below_floor"
+          ],
+          "ad-066796": [
+            "below_floor"
+          ],
+          "ad-027532": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062796": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-076155": [
+            "below_floor"
+          ],
+          "ad-039368": [
+            "below_floor"
+          ],
+          "ad-088167": [
+            "below_floor"
+          ],
+          "ad-022703": [
+            "below_floor"
+          ],
+          "ad-042646": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062149": [
+            "below_floor"
+          ],
+          "ad-065571": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-026381": [
+            "below_floor"
+          ],
+          "ad-056186": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062087": [
+            "below_floor"
+          ],
+          "ad-098026": [
+            "below_floor"
+          ],
+          "ad-078350": [
+            "below_floor"
+          ],
+          "ad-070674": [
+            "below_floor"
+          ],
+          "ad-013401": [
+            "below_floor"
+          ],
+          "ad-023950": [
+            "below_floor"
+          ],
+          "ad-065288": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-070569": [
+            "below_floor"
+          ],
+          "ad-087417": [
+            "below_floor"
+          ],
+          "ad-016278": [
+            "below_floor"
+          ],
+          "ad-030257": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-051299": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-014812": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-094559": [
+            "below_floor"
+          ],
+          "ad-055601": [
+            "below_floor"
+          ],
+          "ad-068749": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-086265": [
+            "below_floor"
+          ]
+        },
+        "winner": "ad-035871",
+        "clearing_cpm_usd": 726.5709524492247,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 658.4164053593329,
+        "winner_unadjusted_cpm_usd": 937.0696690691157,
+        "price_per_impression_usd": 0.7265709524492248
+      },
+      "allocation_order": [
+        "ad-035871",
+        "ad-007032",
+        "ad-016720",
+        "ad-080581",
+        "ad-000899",
+        "ad-013520",
+        "ad-079444"
+      ],
+      "runner_up": {
+        "ad_id": "ad-007032",
+        "input_position": 6,
+        "billing": "cpc",
+        "bid_usd": 1.7182621624431353,
+        "p_ctr": 0.3706226646900177,
+        "p_cvr_given_click": 0.10669034719467163,
+        "expected_cpm_usd": 636.8269012807069,
+        "quality": 0.8016510999621194,
+        "quality_factor": 0.8016510999621194,
+        "quality_adjusted_score": 510.5129858971467,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "floor-700": {
+      "name": "floor-700",
+      "input": {
+        "snapshot": "auction-input.json"
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 700,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 700,
+        "quality_exponent": 1.0,
+        "eligible_count": 2,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-071736": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-077383": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-007032": [
+            "below_floor"
+          ],
+          "ad-016356": [
+            "country",
+            "below_floor"
+          ],
+          "ad-000899": [
+            "below_floor"
+          ],
+          "ad-013520": [
+            "below_floor"
+          ],
+          "ad-016720": [
+            "below_floor"
+          ],
+          "ad-079444": [
+            "below_floor"
+          ],
+          "ad-008005": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-012434": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-047739": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-080496": [
+            "below_floor"
+          ],
+          "ad-099692": [
+            "below_floor"
+          ],
+          "ad-006731": [
+            "below_floor"
+          ],
+          "ad-062991": [
+            "below_floor"
+          ],
+          "ad-040491": [
+            "below_floor"
+          ],
+          "ad-026347": [
+            "below_floor"
+          ],
+          "ad-005064": [
+            "below_floor"
+          ],
+          "ad-078834": [
+            "below_floor"
+          ],
+          "ad-095065": [
+            "below_floor"
+          ],
+          "ad-077441": [
+            "below_floor"
+          ],
+          "ad-099388": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-007183": [
+            "below_floor"
+          ],
+          "ad-021953": [
+            "below_floor"
+          ],
+          "ad-066143": [
+            "below_floor"
+          ],
+          "ad-022165": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-008125": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-047846": [
+            "country",
+            "below_floor"
+          ],
+          "ad-039911": [
+            "below_floor"
+          ],
+          "ad-040783": [
+            "below_floor"
+          ],
+          "ad-061589": [
+            "below_floor"
+          ],
+          "ad-012315": [
+            "below_floor"
+          ],
+          "ad-050221": [
+            "below_floor"
+          ],
+          "ad-088386": [
+            "below_floor"
+          ],
+          "ad-067280": [
+            "below_floor"
+          ],
+          "ad-060786": [
+            "below_floor"
+          ],
+          "ad-015457": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-092035": [
+            "below_floor"
+          ],
+          "ad-062336": [
+            "country",
+            "below_floor"
+          ],
+          "ad-098245": [
+            "below_floor"
+          ],
+          "ad-058692": [
+            "below_floor"
+          ],
+          "ad-065871": [
+            "below_floor"
+          ],
+          "ad-081677": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-013884": [
+            "below_floor"
+          ],
+          "ad-006454": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-093802": [
+            "below_floor"
+          ],
+          "ad-016151": [
+            "below_floor"
+          ],
+          "ad-059092": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-085554": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-031099": [
+            "below_floor"
+          ],
+          "ad-005886": [
+            "below_floor"
+          ],
+          "ad-037490": [
+            "below_floor"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-092872": [
+            "country",
+            "below_floor"
+          ],
+          "ad-045158": [
+            "below_floor"
+          ],
+          "ad-019947": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-070773": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-051005": [
+            "below_floor"
+          ],
+          "ad-043432": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-005925": [
+            "below_floor"
+          ],
+          "ad-031414": [
+            "below_floor"
+          ],
+          "ad-073517": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-071977": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-045911": [
+            "below_floor"
+          ],
+          "ad-072438": [
+            "below_floor"
+          ],
+          "ad-061387": [
+            "below_floor"
+          ],
+          "ad-066796": [
+            "below_floor"
+          ],
+          "ad-027532": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062796": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-076155": [
+            "below_floor"
+          ],
+          "ad-039368": [
+            "below_floor"
+          ],
+          "ad-088167": [
+            "below_floor"
+          ],
+          "ad-022703": [
+            "below_floor"
+          ],
+          "ad-042646": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062149": [
+            "below_floor"
+          ],
+          "ad-065571": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-026381": [
+            "below_floor"
+          ],
+          "ad-056186": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062087": [
+            "below_floor"
+          ],
+          "ad-098026": [
+            "below_floor"
+          ],
+          "ad-078350": [
+            "below_floor"
+          ],
+          "ad-070674": [
+            "below_floor"
+          ],
+          "ad-013401": [
+            "below_floor"
+          ],
+          "ad-023950": [
+            "below_floor"
+          ],
+          "ad-065288": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-070569": [
+            "below_floor"
+          ],
+          "ad-087417": [
+            "below_floor"
+          ],
+          "ad-016278": [
+            "below_floor"
+          ],
+          "ad-030257": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-051299": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-014812": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-094559": [
+            "below_floor"
+          ],
+          "ad-055601": [
+            "below_floor"
+          ],
+          "ad-068749": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-086265": [
+            "below_floor"
+          ]
+        },
+        "winner": "ad-035871",
+        "clearing_cpm_usd": 700,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 658.4164053593329,
+        "winner_unadjusted_cpm_usd": 937.0696690691157,
+        "price_per_impression_usd": 0.7
+      },
+      "allocation_order": [
+        "ad-035871",
+        "ad-080581"
+      ],
+      "runner_up": {
+        "ad_id": "ad-080581",
+        "input_position": 3,
+        "billing": "cpc",
+        "bid_usd": 1.9453454736304119,
+        "p_ctr": 0.39240702986717224,
+        "p_cvr_given_click": 0.12741391360759735,
+        "expected_cpm_usd": 763.3672393728574,
+        "quality": 0.6222872030140005,
+        "quality_factor": 0.6222872030140005,
+        "quality_adjusted_score": 475.0336642618544,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "floor-900": {
+      "name": "floor-900",
+      "input": {
+        "snapshot": "auction-input.json"
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 900,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 900,
+        "quality_exponent": 1.0,
+        "eligible_count": 1,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-080581": [
+            "below_floor"
+          ],
+          "ad-071736": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-077383": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-007032": [
+            "below_floor"
+          ],
+          "ad-016356": [
+            "country",
+            "below_floor"
+          ],
+          "ad-000899": [
+            "below_floor"
+          ],
+          "ad-013520": [
+            "below_floor"
+          ],
+          "ad-016720": [
+            "below_floor"
+          ],
+          "ad-079444": [
+            "below_floor"
+          ],
+          "ad-008005": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-012434": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-047739": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-080496": [
+            "below_floor"
+          ],
+          "ad-099692": [
+            "below_floor"
+          ],
+          "ad-006731": [
+            "below_floor"
+          ],
+          "ad-062991": [
+            "below_floor"
+          ],
+          "ad-040491": [
+            "below_floor"
+          ],
+          "ad-026347": [
+            "below_floor"
+          ],
+          "ad-005064": [
+            "below_floor"
+          ],
+          "ad-078834": [
+            "below_floor"
+          ],
+          "ad-095065": [
+            "below_floor"
+          ],
+          "ad-077441": [
+            "below_floor"
+          ],
+          "ad-099388": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-007183": [
+            "below_floor"
+          ],
+          "ad-021953": [
+            "below_floor"
+          ],
+          "ad-066143": [
+            "below_floor"
+          ],
+          "ad-022165": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-008125": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-047846": [
+            "country",
+            "below_floor"
+          ],
+          "ad-039911": [
+            "below_floor"
+          ],
+          "ad-040783": [
+            "below_floor"
+          ],
+          "ad-061589": [
+            "below_floor"
+          ],
+          "ad-012315": [
+            "below_floor"
+          ],
+          "ad-050221": [
+            "below_floor"
+          ],
+          "ad-088386": [
+            "below_floor"
+          ],
+          "ad-067280": [
+            "below_floor"
+          ],
+          "ad-060786": [
+            "below_floor"
+          ],
+          "ad-015457": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-092035": [
+            "below_floor"
+          ],
+          "ad-062336": [
+            "country",
+            "below_floor"
+          ],
+          "ad-098245": [
+            "below_floor"
+          ],
+          "ad-058692": [
+            "below_floor"
+          ],
+          "ad-065871": [
+            "below_floor"
+          ],
+          "ad-081677": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-013884": [
+            "below_floor"
+          ],
+          "ad-006454": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-093802": [
+            "below_floor"
+          ],
+          "ad-016151": [
+            "below_floor"
+          ],
+          "ad-059092": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-085554": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-031099": [
+            "below_floor"
+          ],
+          "ad-005886": [
+            "below_floor"
+          ],
+          "ad-037490": [
+            "below_floor"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-092872": [
+            "country",
+            "below_floor"
+          ],
+          "ad-045158": [
+            "below_floor"
+          ],
+          "ad-019947": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-070773": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-051005": [
+            "below_floor"
+          ],
+          "ad-043432": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-005925": [
+            "below_floor"
+          ],
+          "ad-031414": [
+            "below_floor"
+          ],
+          "ad-073517": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-071977": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-045911": [
+            "below_floor"
+          ],
+          "ad-072438": [
+            "below_floor"
+          ],
+          "ad-061387": [
+            "below_floor"
+          ],
+          "ad-066796": [
+            "below_floor"
+          ],
+          "ad-027532": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062796": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-076155": [
+            "below_floor"
+          ],
+          "ad-039368": [
+            "below_floor"
+          ],
+          "ad-088167": [
+            "below_floor"
+          ],
+          "ad-022703": [
+            "below_floor"
+          ],
+          "ad-042646": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062149": [
+            "below_floor"
+          ],
+          "ad-065571": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-026381": [
+            "below_floor"
+          ],
+          "ad-056186": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062087": [
+            "below_floor"
+          ],
+          "ad-098026": [
+            "below_floor"
+          ],
+          "ad-078350": [
+            "below_floor"
+          ],
+          "ad-070674": [
+            "below_floor"
+          ],
+          "ad-013401": [
+            "below_floor"
+          ],
+          "ad-023950": [
+            "below_floor"
+          ],
+          "ad-065288": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-070569": [
+            "below_floor"
+          ],
+          "ad-087417": [
+            "below_floor"
+          ],
+          "ad-016278": [
+            "below_floor"
+          ],
+          "ad-030257": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-051299": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-014812": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-094559": [
+            "below_floor"
+          ],
+          "ad-055601": [
+            "below_floor"
+          ],
+          "ad-068749": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-086265": [
+            "below_floor"
+          ]
+        },
+        "winner": "ad-035871",
+        "clearing_cpm_usd": 900,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 658.4164053593329,
+        "winner_unadjusted_cpm_usd": 937.0696690691157,
+        "price_per_impression_usd": 0.9
+      },
+      "allocation_order": [
+        "ad-035871"
+      ],
+      "runner_up": null
+    },
+    "floor-1000": {
+      "name": "floor-1000",
+      "input": {
+        "snapshot": "auction-input.json"
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1000,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1000,
+        "quality_exponent": 1.0,
+        "eligible_count": 0,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-035871": [
+            "below_floor"
+          ],
+          "ad-080581": [
+            "below_floor"
+          ],
+          "ad-071736": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-077383": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-007032": [
+            "below_floor"
+          ],
+          "ad-016356": [
+            "country",
+            "below_floor"
+          ],
+          "ad-000899": [
+            "below_floor"
+          ],
+          "ad-013520": [
+            "below_floor"
+          ],
+          "ad-016720": [
+            "below_floor"
+          ],
+          "ad-079444": [
+            "below_floor"
+          ],
+          "ad-008005": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-012434": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-047739": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-080496": [
+            "below_floor"
+          ],
+          "ad-099692": [
+            "below_floor"
+          ],
+          "ad-006731": [
+            "below_floor"
+          ],
+          "ad-062991": [
+            "below_floor"
+          ],
+          "ad-040491": [
+            "below_floor"
+          ],
+          "ad-026347": [
+            "below_floor"
+          ],
+          "ad-005064": [
+            "below_floor"
+          ],
+          "ad-078834": [
+            "below_floor"
+          ],
+          "ad-095065": [
+            "below_floor"
+          ],
+          "ad-077441": [
+            "below_floor"
+          ],
+          "ad-099388": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-007183": [
+            "below_floor"
+          ],
+          "ad-021953": [
+            "below_floor"
+          ],
+          "ad-066143": [
+            "below_floor"
+          ],
+          "ad-022165": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-008125": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-047846": [
+            "country",
+            "below_floor"
+          ],
+          "ad-039911": [
+            "below_floor"
+          ],
+          "ad-040783": [
+            "below_floor"
+          ],
+          "ad-061589": [
+            "below_floor"
+          ],
+          "ad-012315": [
+            "below_floor"
+          ],
+          "ad-050221": [
+            "below_floor"
+          ],
+          "ad-088386": [
+            "below_floor"
+          ],
+          "ad-067280": [
+            "below_floor"
+          ],
+          "ad-060786": [
+            "below_floor"
+          ],
+          "ad-015457": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-092035": [
+            "below_floor"
+          ],
+          "ad-062336": [
+            "country",
+            "below_floor"
+          ],
+          "ad-098245": [
+            "below_floor"
+          ],
+          "ad-058692": [
+            "below_floor"
+          ],
+          "ad-065871": [
+            "below_floor"
+          ],
+          "ad-081677": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-013884": [
+            "below_floor"
+          ],
+          "ad-006454": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-093802": [
+            "below_floor"
+          ],
+          "ad-016151": [
+            "below_floor"
+          ],
+          "ad-059092": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-085554": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-031099": [
+            "below_floor"
+          ],
+          "ad-005886": [
+            "below_floor"
+          ],
+          "ad-037490": [
+            "below_floor"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-092872": [
+            "country",
+            "below_floor"
+          ],
+          "ad-045158": [
+            "below_floor"
+          ],
+          "ad-019947": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-070773": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-051005": [
+            "below_floor"
+          ],
+          "ad-043432": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-005925": [
+            "below_floor"
+          ],
+          "ad-031414": [
+            "below_floor"
+          ],
+          "ad-073517": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-071977": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-045911": [
+            "below_floor"
+          ],
+          "ad-072438": [
+            "below_floor"
+          ],
+          "ad-061387": [
+            "below_floor"
+          ],
+          "ad-066796": [
+            "below_floor"
+          ],
+          "ad-027532": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062796": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-076155": [
+            "below_floor"
+          ],
+          "ad-039368": [
+            "below_floor"
+          ],
+          "ad-088167": [
+            "below_floor"
+          ],
+          "ad-022703": [
+            "below_floor"
+          ],
+          "ad-042646": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062149": [
+            "below_floor"
+          ],
+          "ad-065571": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-026381": [
+            "below_floor"
+          ],
+          "ad-056186": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-062087": [
+            "below_floor"
+          ],
+          "ad-098026": [
+            "below_floor"
+          ],
+          "ad-078350": [
+            "below_floor"
+          ],
+          "ad-070674": [
+            "below_floor"
+          ],
+          "ad-013401": [
+            "below_floor"
+          ],
+          "ad-023950": [
+            "below_floor"
+          ],
+          "ad-065288": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-070569": [
+            "below_floor"
+          ],
+          "ad-087417": [
+            "below_floor"
+          ],
+          "ad-016278": [
+            "below_floor"
+          ],
+          "ad-030257": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-051299": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-014812": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-094559": [
+            "below_floor"
+          ],
+          "ad-055601": [
+            "below_floor"
+          ],
+          "ad-068749": [
+            "frequency_cap",
+            "below_floor"
+          ],
+          "ad-086265": [
+            "below_floor"
+          ]
+        },
+        "winner": null,
+        "clearing_cpm_usd": null,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing"
+      },
+      "allocation_order": [],
+      "runner_up": null
+    },
+    "country-GB": {
+      "name": "country-GB",
+      "input": {
+        "snapshot": "auction-input.json"
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "GB",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "GB",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 4,
+        "rejected": {
+          "ad-069166": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-035871": [
+            "country"
+          ],
+          "ad-080581": [
+            "country"
+          ],
+          "ad-071736": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-007032": [
+            "country"
+          ],
+          "ad-000899": [
+            "country"
+          ],
+          "ad-013520": [
+            "country"
+          ],
+          "ad-016720": [
+            "country"
+          ],
+          "ad-079444": [
+            "country"
+          ],
+          "ad-008005": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-080496": [
+            "country"
+          ],
+          "ad-099692": [
+            "country"
+          ],
+          "ad-006731": [
+            "country"
+          ],
+          "ad-062991": [
+            "country"
+          ],
+          "ad-040491": [
+            "country"
+          ],
+          "ad-026347": [
+            "country"
+          ],
+          "ad-005064": [
+            "country"
+          ],
+          "ad-078834": [
+            "country"
+          ],
+          "ad-095065": [
+            "country"
+          ],
+          "ad-077441": [
+            "country"
+          ],
+          "ad-099388": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-007183": [
+            "country"
+          ],
+          "ad-021953": [
+            "country"
+          ],
+          "ad-066143": [
+            "country"
+          ],
+          "ad-022165": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-008125": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-039911": [
+            "country"
+          ],
+          "ad-040783": [
+            "country"
+          ],
+          "ad-061589": [
+            "country"
+          ],
+          "ad-012315": [
+            "country"
+          ],
+          "ad-050221": [
+            "country"
+          ],
+          "ad-088386": [
+            "country"
+          ],
+          "ad-067280": [
+            "country"
+          ],
+          "ad-060786": [
+            "country"
+          ],
+          "ad-015457": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-092035": [
+            "country"
+          ],
+          "ad-098245": [
+            "country"
+          ],
+          "ad-058692": [
+            "country"
+          ],
+          "ad-065871": [
+            "country"
+          ],
+          "ad-081677": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-013884": [
+            "country"
+          ],
+          "ad-006454": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-093802": [
+            "country"
+          ],
+          "ad-016151": [
+            "country"
+          ],
+          "ad-059092": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-085554": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-031099": [
+            "country"
+          ],
+          "ad-005886": [
+            "country"
+          ],
+          "ad-037490": [
+            "country"
+          ],
+          "ad-027489": [
+            "frequency_cap"
+          ],
+          "ad-045158": [
+            "country"
+          ],
+          "ad-019947": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-070773": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-003805": [
+            "frequency_cap"
+          ],
+          "ad-051005": [
+            "country"
+          ],
+          "ad-043432": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-005925": [
+            "country"
+          ],
+          "ad-031414": [
+            "country"
+          ],
+          "ad-073517": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-071977": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-045911": [
+            "country"
+          ],
+          "ad-072438": [
+            "country"
+          ],
+          "ad-061387": [
+            "country"
+          ],
+          "ad-066796": [
+            "country"
+          ],
+          "ad-027532": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-062796": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-076155": [
+            "country"
+          ],
+          "ad-039368": [
+            "country"
+          ],
+          "ad-088167": [
+            "country"
+          ],
+          "ad-022703": [
+            "country"
+          ],
+          "ad-042646": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-062149": [
+            "country"
+          ],
+          "ad-065571": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-026381": [
+            "country"
+          ],
+          "ad-056186": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-010451": [
+            "frequency_cap"
+          ],
+          "ad-062087": [
+            "country"
+          ],
+          "ad-098026": [
+            "country"
+          ],
+          "ad-078350": [
+            "country"
+          ],
+          "ad-070674": [
+            "country"
+          ],
+          "ad-013401": [
+            "country"
+          ],
+          "ad-023950": [
+            "country"
+          ],
+          "ad-065288": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-070569": [
+            "country"
+          ],
+          "ad-087417": [
+            "country"
+          ],
+          "ad-016278": [
+            "country"
+          ],
+          "ad-030257": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-051299": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-014812": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-094559": [
+            "country"
+          ],
+          "ad-055601": [
+            "country"
+          ],
+          "ad-068749": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-086265": [
+            "country"
+          ]
+        },
+        "winner": "ad-016356",
+        "clearing_cpm_usd": 417.82105526980223,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 403.48777010477454,
+        "winner_unadjusted_cpm_usd": 544.401186435843,
+        "price_per_impression_usd": 0.41782105526980223
+      },
+      "allocation_order": [
+        "ad-016356",
+        "ad-047846",
+        "ad-062336",
+        "ad-092872"
+      ],
+      "runner_up": {
+        "ad_id": "ad-047846",
+        "input_position": 31,
+        "billing": "cpc",
+        "bid_usd": 1.2836700514455393,
+        "p_ctr": 0.2551504075527191,
+        "p_cvr_given_click": 0.08559273183345795,
+        "expected_cpm_usd": 327.5289367895493,
+        "quality": 0.9454791558565682,
+        "quality_factor": 0.9454791558565682,
+        "quality_adjusted_score": 309.6717826743823,
+        "active": true,
+        "countries": [
+          "GB"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 3,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "inactive-winner": {
+      "name": "inactive-winner",
+      "input": {
+        "snapshot": "auction-input.json",
+        "ad_overrides": {
+          "ad-035871": {
+            "active": false
+          }
+        }
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 63,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-035871": [
+            "inactive"
+          ],
+          "ad-071736": [
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "frequency_cap"
+          ],
+          "ad-016356": [
+            "country"
+          ],
+          "ad-008005": [
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "frequency_cap"
+          ],
+          "ad-099388": [
+            "frequency_cap"
+          ],
+          "ad-022165": [
+            "frequency_cap"
+          ],
+          "ad-008125": [
+            "frequency_cap"
+          ],
+          "ad-047846": [
+            "country"
+          ],
+          "ad-015457": [
+            "frequency_cap"
+          ],
+          "ad-062336": [
+            "country"
+          ],
+          "ad-081677": [
+            "frequency_cap"
+          ],
+          "ad-006454": [
+            "frequency_cap"
+          ],
+          "ad-059092": [
+            "frequency_cap"
+          ],
+          "ad-085554": [
+            "frequency_cap"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-092872": [
+            "country"
+          ],
+          "ad-019947": [
+            "frequency_cap"
+          ],
+          "ad-070773": [
+            "frequency_cap"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-043432": [
+            "frequency_cap"
+          ],
+          "ad-073517": [
+            "frequency_cap"
+          ],
+          "ad-071977": [
+            "frequency_cap"
+          ],
+          "ad-027532": [
+            "frequency_cap"
+          ],
+          "ad-062796": [
+            "frequency_cap"
+          ],
+          "ad-042646": [
+            "frequency_cap"
+          ],
+          "ad-065571": [
+            "frequency_cap"
+          ],
+          "ad-056186": [
+            "frequency_cap"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-065288": [
+            "frequency_cap"
+          ],
+          "ad-030257": [
+            "frequency_cap"
+          ],
+          "ad-051299": [
+            "frequency_cap"
+          ],
+          "ad-014812": [
+            "frequency_cap"
+          ],
+          "ad-068749": [
+            "frequency_cap"
+          ]
+        },
+        "winner": "ad-007032",
+        "clearing_cpm_usd": 608.3339525690341,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 510.5129858971467,
+        "winner_unadjusted_cpm_usd": 636.8269012807069,
+        "price_per_impression_usd": 0.6083339525690341
+      },
+      "allocation_order": [
+        "ad-007032",
+        "ad-016720",
+        "ad-080581",
+        "ad-099692",
+        "ad-006731",
+        "ad-062991",
+        "ad-000899",
+        "ad-005064",
+        "ad-021953",
+        "ad-040491",
+        "ad-013520",
+        "ad-066143",
+        "ad-077441",
+        "ad-095065",
+        "ad-061589",
+        "ad-088386",
+        "ad-040783",
+        "ad-092035",
+        "ad-039911",
+        "ad-080496",
+        "ad-058692",
+        "ad-078834",
+        "ad-079444",
+        "ad-050221",
+        "ad-026347",
+        "ad-013884",
+        "ad-098245",
+        "ad-065871",
+        "ad-012315",
+        "ad-007183",
+        "ad-093802",
+        "ad-060786",
+        "ad-016151",
+        "ad-031099",
+        "ad-051005",
+        "ad-005886",
+        "ad-067280",
+        "ad-005925",
+        "ad-031414",
+        "ad-062149",
+        "ad-045158",
+        "ad-076155",
+        "ad-045911",
+        "ad-037490",
+        "ad-022703",
+        "ad-061387",
+        "ad-088167",
+        "ad-039368",
+        "ad-098026",
+        "ad-072438",
+        "ad-078350",
+        "ad-023950",
+        "ad-026381",
+        "ad-013401",
+        "ad-016278",
+        "ad-062087",
+        "ad-066796",
+        "ad-070569",
+        "ad-070674",
+        "ad-087417",
+        "ad-094559",
+        "ad-055601",
+        "ad-086265"
+      ],
+      "runner_up": {
+        "ad_id": "ad-016720",
+        "input_position": 10,
+        "billing": "cpc",
+        "bid_usd": 1.4682483480660724,
+        "p_ctr": 0.35868120193481445,
+        "p_cvr_given_click": 0.10704848915338516,
+        "expected_cpm_usd": 526.6330822231447,
+        "quality": 0.9260177506559186,
+        "quality_factor": 0.9260177506559186,
+        "quality_adjusted_score": 487.6715822212699,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "exhausted-winner": {
+      "name": "exhausted-winner",
+      "input": {
+        "snapshot": "auction-input.json",
+        "ad_overrides": {
+          "ad-035871": {
+            "remaining_budget_usd": 0.0
+          }
+        }
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 63,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-035871": [
+            "budget_exhausted"
+          ],
+          "ad-071736": [
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "frequency_cap"
+          ],
+          "ad-016356": [
+            "country"
+          ],
+          "ad-008005": [
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "frequency_cap"
+          ],
+          "ad-099388": [
+            "frequency_cap"
+          ],
+          "ad-022165": [
+            "frequency_cap"
+          ],
+          "ad-008125": [
+            "frequency_cap"
+          ],
+          "ad-047846": [
+            "country"
+          ],
+          "ad-015457": [
+            "frequency_cap"
+          ],
+          "ad-062336": [
+            "country"
+          ],
+          "ad-081677": [
+            "frequency_cap"
+          ],
+          "ad-006454": [
+            "frequency_cap"
+          ],
+          "ad-059092": [
+            "frequency_cap"
+          ],
+          "ad-085554": [
+            "frequency_cap"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-092872": [
+            "country"
+          ],
+          "ad-019947": [
+            "frequency_cap"
+          ],
+          "ad-070773": [
+            "frequency_cap"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-043432": [
+            "frequency_cap"
+          ],
+          "ad-073517": [
+            "frequency_cap"
+          ],
+          "ad-071977": [
+            "frequency_cap"
+          ],
+          "ad-027532": [
+            "frequency_cap"
+          ],
+          "ad-062796": [
+            "frequency_cap"
+          ],
+          "ad-042646": [
+            "frequency_cap"
+          ],
+          "ad-065571": [
+            "frequency_cap"
+          ],
+          "ad-056186": [
+            "frequency_cap"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-065288": [
+            "frequency_cap"
+          ],
+          "ad-030257": [
+            "frequency_cap"
+          ],
+          "ad-051299": [
+            "frequency_cap"
+          ],
+          "ad-014812": [
+            "frequency_cap"
+          ],
+          "ad-068749": [
+            "frequency_cap"
+          ]
+        },
+        "winner": "ad-007032",
+        "clearing_cpm_usd": 608.3339525690341,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 510.5129858971467,
+        "winner_unadjusted_cpm_usd": 636.8269012807069,
+        "price_per_impression_usd": 0.6083339525690341
+      },
+      "allocation_order": [
+        "ad-007032",
+        "ad-016720",
+        "ad-080581",
+        "ad-099692",
+        "ad-006731",
+        "ad-062991",
+        "ad-000899",
+        "ad-005064",
+        "ad-021953",
+        "ad-040491",
+        "ad-013520",
+        "ad-066143",
+        "ad-077441",
+        "ad-095065",
+        "ad-061589",
+        "ad-088386",
+        "ad-040783",
+        "ad-092035",
+        "ad-039911",
+        "ad-080496",
+        "ad-058692",
+        "ad-078834",
+        "ad-079444",
+        "ad-050221",
+        "ad-026347",
+        "ad-013884",
+        "ad-098245",
+        "ad-065871",
+        "ad-012315",
+        "ad-007183",
+        "ad-093802",
+        "ad-060786",
+        "ad-016151",
+        "ad-031099",
+        "ad-051005",
+        "ad-005886",
+        "ad-067280",
+        "ad-005925",
+        "ad-031414",
+        "ad-062149",
+        "ad-045158",
+        "ad-076155",
+        "ad-045911",
+        "ad-037490",
+        "ad-022703",
+        "ad-061387",
+        "ad-088167",
+        "ad-039368",
+        "ad-098026",
+        "ad-072438",
+        "ad-078350",
+        "ad-023950",
+        "ad-026381",
+        "ad-013401",
+        "ad-016278",
+        "ad-062087",
+        "ad-066796",
+        "ad-070569",
+        "ad-070674",
+        "ad-087417",
+        "ad-094559",
+        "ad-055601",
+        "ad-086265"
+      ],
+      "runner_up": {
+        "ad_id": "ad-016720",
+        "input_position": 10,
+        "billing": "cpc",
+        "bid_usd": 1.4682483480660724,
+        "p_ctr": 0.35868120193481445,
+        "p_cvr_given_click": 0.10704848915338516,
+        "expected_cpm_usd": 526.6330822231447,
+        "quality": 0.9260177506559186,
+        "quality_factor": 0.9260177506559186,
+        "quality_adjusted_score": 487.6715822212699,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "capped-winner": {
+      "name": "capped-winner",
+      "input": {
+        "snapshot": "auction-input.json",
+        "ad_overrides": {
+          "ad-035871": {
+            "user_impressions": 5
+          }
+        }
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 63,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-035871": [
+            "frequency_cap"
+          ],
+          "ad-071736": [
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "frequency_cap"
+          ],
+          "ad-016356": [
+            "country"
+          ],
+          "ad-008005": [
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "frequency_cap"
+          ],
+          "ad-099388": [
+            "frequency_cap"
+          ],
+          "ad-022165": [
+            "frequency_cap"
+          ],
+          "ad-008125": [
+            "frequency_cap"
+          ],
+          "ad-047846": [
+            "country"
+          ],
+          "ad-015457": [
+            "frequency_cap"
+          ],
+          "ad-062336": [
+            "country"
+          ],
+          "ad-081677": [
+            "frequency_cap"
+          ],
+          "ad-006454": [
+            "frequency_cap"
+          ],
+          "ad-059092": [
+            "frequency_cap"
+          ],
+          "ad-085554": [
+            "frequency_cap"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-092872": [
+            "country"
+          ],
+          "ad-019947": [
+            "frequency_cap"
+          ],
+          "ad-070773": [
+            "frequency_cap"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-043432": [
+            "frequency_cap"
+          ],
+          "ad-073517": [
+            "frequency_cap"
+          ],
+          "ad-071977": [
+            "frequency_cap"
+          ],
+          "ad-027532": [
+            "frequency_cap"
+          ],
+          "ad-062796": [
+            "frequency_cap"
+          ],
+          "ad-042646": [
+            "frequency_cap"
+          ],
+          "ad-065571": [
+            "frequency_cap"
+          ],
+          "ad-056186": [
+            "frequency_cap"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-065288": [
+            "frequency_cap"
+          ],
+          "ad-030257": [
+            "frequency_cap"
+          ],
+          "ad-051299": [
+            "frequency_cap"
+          ],
+          "ad-014812": [
+            "frequency_cap"
+          ],
+          "ad-068749": [
+            "frequency_cap"
+          ]
+        },
+        "winner": "ad-007032",
+        "clearing_cpm_usd": 608.3339525690341,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 510.5129858971467,
+        "winner_unadjusted_cpm_usd": 636.8269012807069,
+        "price_per_impression_usd": 0.6083339525690341
+      },
+      "allocation_order": [
+        "ad-007032",
+        "ad-016720",
+        "ad-080581",
+        "ad-099692",
+        "ad-006731",
+        "ad-062991",
+        "ad-000899",
+        "ad-005064",
+        "ad-021953",
+        "ad-040491",
+        "ad-013520",
+        "ad-066143",
+        "ad-077441",
+        "ad-095065",
+        "ad-061589",
+        "ad-088386",
+        "ad-040783",
+        "ad-092035",
+        "ad-039911",
+        "ad-080496",
+        "ad-058692",
+        "ad-078834",
+        "ad-079444",
+        "ad-050221",
+        "ad-026347",
+        "ad-013884",
+        "ad-098245",
+        "ad-065871",
+        "ad-012315",
+        "ad-007183",
+        "ad-093802",
+        "ad-060786",
+        "ad-016151",
+        "ad-031099",
+        "ad-051005",
+        "ad-005886",
+        "ad-067280",
+        "ad-005925",
+        "ad-031414",
+        "ad-062149",
+        "ad-045158",
+        "ad-076155",
+        "ad-045911",
+        "ad-037490",
+        "ad-022703",
+        "ad-061387",
+        "ad-088167",
+        "ad-039368",
+        "ad-098026",
+        "ad-072438",
+        "ad-078350",
+        "ad-023950",
+        "ad-026381",
+        "ad-013401",
+        "ad-016278",
+        "ad-062087",
+        "ad-066796",
+        "ad-070569",
+        "ad-070674",
+        "ad-087417",
+        "ad-094559",
+        "ad-055601",
+        "ad-086265"
+      ],
+      "runner_up": {
+        "ad_id": "ad-016720",
+        "input_position": 10,
+        "billing": "cpc",
+        "bid_usd": 1.4682483480660724,
+        "p_ctr": 0.35868120193481445,
+        "p_cvr_given_click": 0.10704848915338516,
+        "expected_cpm_usd": 526.6330822231447,
+        "quality": 0.9260177506559186,
+        "quality_factor": 0.9260177506559186,
+        "quality_adjusted_score": 487.6715822212699,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "tiny-positive-budget": {
+      "name": "tiny-positive-budget",
+      "input": {
+        "snapshot": "auction-input.json",
+        "ad_overrides": {
+          "ad-035871": {
+            "remaining_budget_usd": 1e-06
+          }
+        }
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 64,
+        "rejected": {
+          "ad-069166": [
+            "frequency_cap"
+          ],
+          "ad-071736": [
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "frequency_cap"
+          ],
+          "ad-016356": [
+            "country"
+          ],
+          "ad-008005": [
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "frequency_cap"
+          ],
+          "ad-099388": [
+            "frequency_cap"
+          ],
+          "ad-022165": [
+            "frequency_cap"
+          ],
+          "ad-008125": [
+            "frequency_cap"
+          ],
+          "ad-047846": [
+            "country"
+          ],
+          "ad-015457": [
+            "frequency_cap"
+          ],
+          "ad-062336": [
+            "country"
+          ],
+          "ad-081677": [
+            "frequency_cap"
+          ],
+          "ad-006454": [
+            "frequency_cap"
+          ],
+          "ad-059092": [
+            "frequency_cap"
+          ],
+          "ad-085554": [
+            "frequency_cap"
+          ],
+          "ad-027489": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-092872": [
+            "country"
+          ],
+          "ad-019947": [
+            "frequency_cap"
+          ],
+          "ad-070773": [
+            "frequency_cap"
+          ],
+          "ad-003805": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-043432": [
+            "frequency_cap"
+          ],
+          "ad-073517": [
+            "frequency_cap"
+          ],
+          "ad-071977": [
+            "frequency_cap"
+          ],
+          "ad-027532": [
+            "frequency_cap"
+          ],
+          "ad-062796": [
+            "frequency_cap"
+          ],
+          "ad-042646": [
+            "frequency_cap"
+          ],
+          "ad-065571": [
+            "frequency_cap"
+          ],
+          "ad-056186": [
+            "frequency_cap"
+          ],
+          "ad-010451": [
+            "country",
+            "frequency_cap"
+          ],
+          "ad-065288": [
+            "frequency_cap"
+          ],
+          "ad-030257": [
+            "frequency_cap"
+          ],
+          "ad-051299": [
+            "frequency_cap"
+          ],
+          "ad-014812": [
+            "frequency_cap"
+          ],
+          "ad-068749": [
+            "frequency_cap"
+          ]
+        },
+        "winner": "ad-035871",
+        "clearing_cpm_usd": 726.5709524492247,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 658.4164053593329,
+        "winner_unadjusted_cpm_usd": 937.0696690691157,
+        "price_per_impression_usd": 0.7265709524492248
+      },
+      "allocation_order": [
+        "ad-035871",
+        "ad-007032",
+        "ad-016720",
+        "ad-080581",
+        "ad-099692",
+        "ad-006731",
+        "ad-062991",
+        "ad-000899",
+        "ad-005064",
+        "ad-021953",
+        "ad-040491",
+        "ad-013520",
+        "ad-066143",
+        "ad-077441",
+        "ad-095065",
+        "ad-061589",
+        "ad-088386",
+        "ad-040783",
+        "ad-092035",
+        "ad-039911",
+        "ad-080496",
+        "ad-058692",
+        "ad-078834",
+        "ad-079444",
+        "ad-050221",
+        "ad-026347",
+        "ad-013884",
+        "ad-098245",
+        "ad-065871",
+        "ad-012315",
+        "ad-007183",
+        "ad-093802",
+        "ad-060786",
+        "ad-016151",
+        "ad-031099",
+        "ad-051005",
+        "ad-005886",
+        "ad-067280",
+        "ad-005925",
+        "ad-031414",
+        "ad-062149",
+        "ad-045158",
+        "ad-076155",
+        "ad-045911",
+        "ad-037490",
+        "ad-022703",
+        "ad-061387",
+        "ad-088167",
+        "ad-039368",
+        "ad-098026",
+        "ad-072438",
+        "ad-078350",
+        "ad-023950",
+        "ad-026381",
+        "ad-013401",
+        "ad-016278",
+        "ad-062087",
+        "ad-066796",
+        "ad-070569",
+        "ad-070674",
+        "ad-087417",
+        "ad-094559",
+        "ad-055601",
+        "ad-086265"
+      ],
+      "runner_up": {
+        "ad_id": "ad-007032",
+        "input_position": 6,
+        "billing": "cpc",
+        "bid_usd": 1.7182621624431353,
+        "p_ctr": 0.3706226646900177,
+        "p_cvr_given_click": 0.10669034719467163,
+        "expected_cpm_usd": 636.8269012807069,
+        "quality": 0.8016510999621194,
+        "quality_factor": 0.8016510999621194,
+        "quality_adjusted_score": 510.5129858971467,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 4,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "all-inactive": {
+      "name": "all-inactive",
+      "input": {
+        "snapshot": "auction-input.json",
+        "all_ad_overrides": {
+          "active": false
+        }
+      },
+      "candidate_count": 100,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 0,
+        "rejected": {
+          "ad-069166": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-035871": [
+            "inactive"
+          ],
+          "ad-080581": [
+            "inactive"
+          ],
+          "ad-071736": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-077383": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-007032": [
+            "inactive"
+          ],
+          "ad-016356": [
+            "inactive",
+            "country"
+          ],
+          "ad-000899": [
+            "inactive"
+          ],
+          "ad-013520": [
+            "inactive"
+          ],
+          "ad-016720": [
+            "inactive"
+          ],
+          "ad-079444": [
+            "inactive"
+          ],
+          "ad-008005": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-012434": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-047739": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-080496": [
+            "inactive"
+          ],
+          "ad-099692": [
+            "inactive"
+          ],
+          "ad-006731": [
+            "inactive"
+          ],
+          "ad-062991": [
+            "inactive"
+          ],
+          "ad-040491": [
+            "inactive"
+          ],
+          "ad-026347": [
+            "inactive"
+          ],
+          "ad-005064": [
+            "inactive"
+          ],
+          "ad-078834": [
+            "inactive"
+          ],
+          "ad-095065": [
+            "inactive"
+          ],
+          "ad-077441": [
+            "inactive"
+          ],
+          "ad-099388": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-007183": [
+            "inactive"
+          ],
+          "ad-021953": [
+            "inactive"
+          ],
+          "ad-066143": [
+            "inactive"
+          ],
+          "ad-022165": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-008125": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-047846": [
+            "inactive",
+            "country"
+          ],
+          "ad-039911": [
+            "inactive"
+          ],
+          "ad-040783": [
+            "inactive"
+          ],
+          "ad-061589": [
+            "inactive"
+          ],
+          "ad-012315": [
+            "inactive"
+          ],
+          "ad-050221": [
+            "inactive"
+          ],
+          "ad-088386": [
+            "inactive"
+          ],
+          "ad-067280": [
+            "inactive"
+          ],
+          "ad-060786": [
+            "inactive"
+          ],
+          "ad-015457": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-092035": [
+            "inactive"
+          ],
+          "ad-062336": [
+            "inactive",
+            "country"
+          ],
+          "ad-098245": [
+            "inactive"
+          ],
+          "ad-058692": [
+            "inactive"
+          ],
+          "ad-065871": [
+            "inactive"
+          ],
+          "ad-081677": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-013884": [
+            "inactive"
+          ],
+          "ad-006454": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-093802": [
+            "inactive"
+          ],
+          "ad-016151": [
+            "inactive"
+          ],
+          "ad-059092": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-085554": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-031099": [
+            "inactive"
+          ],
+          "ad-005886": [
+            "inactive"
+          ],
+          "ad-037490": [
+            "inactive"
+          ],
+          "ad-027489": [
+            "inactive",
+            "country",
+            "frequency_cap"
+          ],
+          "ad-092872": [
+            "inactive",
+            "country"
+          ],
+          "ad-045158": [
+            "inactive"
+          ],
+          "ad-019947": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-070773": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-003805": [
+            "inactive",
+            "country",
+            "frequency_cap"
+          ],
+          "ad-051005": [
+            "inactive"
+          ],
+          "ad-043432": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-005925": [
+            "inactive"
+          ],
+          "ad-031414": [
+            "inactive"
+          ],
+          "ad-073517": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-071977": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-045911": [
+            "inactive"
+          ],
+          "ad-072438": [
+            "inactive"
+          ],
+          "ad-061387": [
+            "inactive"
+          ],
+          "ad-066796": [
+            "inactive"
+          ],
+          "ad-027532": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-062796": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-076155": [
+            "inactive"
+          ],
+          "ad-039368": [
+            "inactive"
+          ],
+          "ad-088167": [
+            "inactive"
+          ],
+          "ad-022703": [
+            "inactive"
+          ],
+          "ad-042646": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-062149": [
+            "inactive"
+          ],
+          "ad-065571": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-026381": [
+            "inactive"
+          ],
+          "ad-056186": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-010451": [
+            "inactive",
+            "country",
+            "frequency_cap"
+          ],
+          "ad-062087": [
+            "inactive"
+          ],
+          "ad-098026": [
+            "inactive"
+          ],
+          "ad-078350": [
+            "inactive"
+          ],
+          "ad-070674": [
+            "inactive"
+          ],
+          "ad-013401": [
+            "inactive"
+          ],
+          "ad-023950": [
+            "inactive"
+          ],
+          "ad-065288": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-070569": [
+            "inactive"
+          ],
+          "ad-087417": [
+            "inactive"
+          ],
+          "ad-016278": [
+            "inactive"
+          ],
+          "ad-030257": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-051299": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-014812": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-094559": [
+            "inactive"
+          ],
+          "ad-055601": [
+            "inactive"
+          ],
+          "ad-068749": [
+            "inactive",
+            "frequency_cap"
+          ],
+          "ad-086265": [
+            "inactive"
+          ]
+        },
+        "winner": null,
+        "clearing_cpm_usd": null,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing"
+      },
+      "allocation_order": [],
+      "runner_up": null
+    },
+    "winner-quality-divisor": {
+      "name": "winner-quality-divisor",
+      "input": {
+        "handcrafted_candidates": [
+          {
+            "ad": {
+              "ad_id": "a",
+              "bid_usd": 10,
+              "billing": "cpm",
+              "quality": 0.8,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 10,
+            "advertiser_value_per_impression_usd": 1.0
+          },
+          {
+            "ad": {
+              "ad_id": "b",
+              "bid_usd": 12,
+              "billing": "cpm",
+              "quality": 0.5,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 12,
+            "advertiser_value_per_impression_usd": 1.0
+          }
+        ]
+      },
+      "candidate_count": 2,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 2,
+        "rejected": {},
+        "winner": "a",
+        "clearing_cpm_usd": 7.5,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 8.0,
+        "winner_unadjusted_cpm_usd": 10,
+        "price_per_impression_usd": 0.0075
+      },
+      "allocation_order": [
+        "a",
+        "b"
+      ],
+      "runner_up": {
+        "ad_id": "b",
+        "input_position": 2,
+        "billing": "cpm",
+        "bid_usd": 12,
+        "p_ctr": 0.1,
+        "p_cvr_given_click": 0.2,
+        "expected_cpm_usd": 12,
+        "quality": 0.5,
+        "quality_factor": 0.5,
+        "quality_adjusted_score": 6.0,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "raw-floor-before-quality": {
+      "name": "raw-floor-before-quality",
+      "input": {
+        "handcrafted_candidates": [
+          {
+            "ad": {
+              "ad_id": "below",
+              "bid_usd": 4,
+              "billing": "cpm",
+              "quality": 10,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 4,
+            "advertiser_value_per_impression_usd": 1.0
+          },
+          {
+            "ad": {
+              "ad_id": "eligible",
+              "bid_usd": 6,
+              "billing": "cpm",
+              "quality": 0.2,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 6,
+            "advertiser_value_per_impression_usd": 1.0
+          }
+        ]
+      },
+      "candidate_count": 2,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 5.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 5.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 1,
+        "rejected": {
+          "below": [
+            "below_floor"
+          ]
+        },
+        "winner": "eligible",
+        "clearing_cpm_usd": 5.0,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 1.2000000000000002,
+        "winner_unadjusted_cpm_usd": 6,
+        "price_per_impression_usd": 0.005
+      },
+      "allocation_order": [
+        "eligible"
+      ],
+      "runner_up": null
+    },
+    "single-bidder": {
+      "name": "single-bidder",
+      "input": {
+        "handcrafted_candidates": [
+          {
+            "ad": {
+              "ad_id": "solo",
+              "bid_usd": 3,
+              "billing": "cpm",
+              "quality": 0.8,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 3,
+            "advertiser_value_per_impression_usd": 1.0
+          }
+        ]
+      },
+      "candidate_count": 1,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 2.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 2.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 1,
+        "rejected": {},
+        "winner": "solo",
+        "clearing_cpm_usd": 2.0,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 2.4000000000000004,
+        "winner_unadjusted_cpm_usd": 3,
+        "price_per_impression_usd": 0.002
+      },
+      "allocation_order": [
+        "solo"
+      ],
+      "runner_up": null
+    },
+    "tie": {
+      "name": "tie",
+      "input": {
+        "handcrafted_candidates": [
+          {
+            "ad": {
+              "ad_id": "z",
+              "bid_usd": 3,
+              "billing": "cpm",
+              "quality": 1.0,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 3,
+            "advertiser_value_per_impression_usd": 1.0
+          },
+          {
+            "ad": {
+              "ad_id": "a",
+              "bid_usd": 3,
+              "billing": "cpm",
+              "quality": 1.0,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 3,
+            "advertiser_value_per_impression_usd": 1.0
+          }
+        ]
+      },
+      "candidate_count": 2,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 2,
+        "rejected": {},
+        "winner": "a",
+        "clearing_cpm_usd": 3,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 3.0,
+        "winner_unadjusted_cpm_usd": 3,
+        "price_per_impression_usd": 0.003
+      },
+      "allocation_order": [
+        "a",
+        "z"
+      ],
+      "runner_up": {
+        "ad_id": "z",
+        "input_position": 1,
+        "billing": "cpm",
+        "bid_usd": 3,
+        "p_ctr": 0.1,
+        "p_cvr_given_click": 0.2,
+        "expected_cpm_usd": 3,
+        "quality": 1.0,
+        "quality_factor": 1.0,
+        "quality_adjusted_score": 3.0,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "increment-cap": {
+      "name": "increment-cap",
+      "input": {
+        "handcrafted_candidates": [
+          {
+            "ad": {
+              "ad_id": "z",
+              "bid_usd": 3,
+              "billing": "cpm",
+              "quality": 1.0,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 3,
+            "advertiser_value_per_impression_usd": 1.0
+          },
+          {
+            "ad": {
+              "ad_id": "a",
+              "bid_usd": 3,
+              "billing": "cpm",
+              "quality": 1.0,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 3,
+            "advertiser_value_per_impression_usd": 1.0
+          }
+        ]
+      },
+      "candidate_count": 2,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 10.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 2,
+        "rejected": {},
+        "winner": "a",
+        "clearing_cpm_usd": 3,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 3.0,
+        "winner_unadjusted_cpm_usd": 3,
+        "price_per_impression_usd": 0.003
+      },
+      "allocation_order": [
+        "a",
+        "z"
+      ],
+      "runner_up": {
+        "ad_id": "z",
+        "input_position": 1,
+        "billing": "cpm",
+        "bid_usd": 3,
+        "p_ctr": 0.1,
+        "p_cvr_given_click": 0.2,
+        "expected_cpm_usd": 3,
+        "quality": 1.0,
+        "quality_factor": 1.0,
+        "quality_adjusted_score": 3.0,
+        "active": true,
+        "countries": [
+          "US"
+        ],
+        "remaining_budget_usd": 100.0,
+        "frequency_cap": 5,
+        "user_impressions": 0,
+        "eligible": true,
+        "reasons": [],
+        "auction_position": 2
+      }
+    },
+    "single-positive-increment": {
+      "name": "single-positive-increment",
+      "input": {
+        "handcrafted_candidates": [
+          {
+            "ad": {
+              "ad_id": "solo",
+              "bid_usd": 10,
+              "billing": "cpm",
+              "quality": 0.5,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 10,
+            "advertiser_value_per_impression_usd": 1.0
+          }
+        ]
+      },
+      "candidate_count": 1,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 2.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 1,
+        "rejected": {},
+        "winner": "solo",
+        "clearing_cpm_usd": 4.0,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 5.0,
+        "winner_unadjusted_cpm_usd": 10,
+        "price_per_impression_usd": 0.004
+      },
+      "allocation_order": [
+        "solo"
+      ],
+      "runner_up": null
+    },
+    "zero-floor-zero-bid": {
+      "name": "zero-floor-zero-bid",
+      "input": {
+        "handcrafted_candidates": [
+          {
+            "ad": {
+              "ad_id": "zero",
+              "bid_usd": 0,
+              "billing": "cpm",
+              "quality": 1.0,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 0,
+            "advertiser_value_per_impression_usd": 1.0
+          }
+        ]
+      },
+      "candidate_count": 1,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 0.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 0.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 1,
+        "rejected": {},
+        "winner": "zero",
+        "clearing_cpm_usd": 0,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+        "winner_score": 0.0,
+        "winner_unadjusted_cpm_usd": 0,
+        "price_per_impression_usd": 0.0
+      },
+      "allocation_order": [
+        "zero"
+      ],
+      "runner_up": null
+    },
+    "positive-floor-zero-bid": {
+      "name": "positive-floor-zero-bid",
+      "input": {
+        "handcrafted_candidates": [
+          {
+            "ad": {
+              "ad_id": "zero",
+              "bid_usd": 0,
+              "billing": "cpm",
+              "quality": 1.0,
+              "countries": [
+                "US"
+              ],
+              "active": true,
+              "remaining_budget_usd": 100.0,
+              "frequency_cap": 5,
+              "user_impressions": 0
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 0,
+            "advertiser_value_per_impression_usd": 1.0
+          }
+        ]
+      },
+      "candidate_count": 1,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 0,
+        "rejected": {
+          "zero": [
+            "below_floor"
+          ]
+        },
+        "winner": null,
+        "clearing_cpm_usd": null,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing"
+      },
+      "allocation_order": [],
+      "runner_up": null
+    },
+    "empty": {
+      "name": "empty",
+      "input": {
+        "handcrafted_candidates": []
+      },
+      "candidate_count": 0,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 0,
+        "rejected": {},
+        "winner": null,
+        "clearing_cpm_usd": null,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing"
+      },
+      "allocation_order": [],
+      "runner_up": null
+    },
+    "all-five-reasons": {
+      "name": "all-five-reasons",
+      "input": {
+        "handcrafted_candidates": [
+          {
+            "ad": {
+              "ad_id": "blocked",
+              "bid_usd": 0,
+              "billing": "cpm",
+              "quality": 1.0,
+              "countries": [
+                "GB"
+              ],
+              "active": false,
+              "remaining_budget_usd": 0,
+              "frequency_cap": 2,
+              "user_impressions": 2
+            },
+            "p_ctr": 0.1,
+            "p_cvr_given_click": 0.2,
+            "expected_cpm_usd": 0,
+            "advertiser_value_per_impression_usd": 1.0
+          }
+        ]
+      },
+      "candidate_count": 1,
+      "configuration": {
+        "country": "US",
+        "rule": "second-price",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "score_increment": 0.0
+      },
+      "result": {
+        "rule": "second-price",
+        "country": "US",
+        "floor_cpm_usd": 1.0,
+        "quality_exponent": 1.0,
+        "eligible_count": 0,
+        "rejected": {
+          "blocked": [
+            "inactive",
+            "country",
+            "budget_exhausted",
+            "frequency_cap",
+            "below_floor"
+          ]
+        },
+        "winner": null,
+        "clearing_cpm_usd": null,
+        "settlement": "educational eCPM conversion, not real CPC/CPA billing"
+      },
+      "allocation_order": [],
+      "runner_up": null
+    }
+  },
+  "invalid_inputs": [
+    {
+      "case": "duplicate-ids",
+      "error_type": "ValueError",
+      "message": "Duplicate candidate ad IDs"
+    },
+    {
+      "case": "negative-floor",
+      "error_type": "ValueError",
+      "message": "floor must be finite and non-negative"
+    },
+    {
+      "case": "negative-exponent",
+      "error_type": "ValueError",
+      "message": "quality_exponent must be finite and non-negative"
+    },
+    {
+      "case": "nonfinite-increment",
+      "error_type": "ValueError",
+      "message": "score_increment must be finite and non-negative"
+    },
+    {
+      "case": "unsupported-rule",
+      "error_type": "ValueError",
+      "message": "Auction rule must be first-price or second-price"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "downloaded_at_utc": "2026-10-12T05:09:36.269535+00:00",
+  "dataset": "Criteo 2014 Display Advertising Challenge",
+  "creator": "Criteo",
+  "challenge_url": "https://www.kaggle.com/c/criteo-display-ad-challenge/data",
+  "original_source_and_terms_url": "https://ailab.criteo.com/kaggle-contest-dataset-now-available-academic-use/",
+  "mirror_page": "https://figshare.com/articles/dataset/5732310/1",
+  "mirror_download_url": "https://ndownloader.figshare.com/files/10082655",
+  "mirror_metadata_url": "https://api.figshare.com/v2/articles/5732310",
+  "resolved_public_endpoint": {
+    "host": "s3-eu-west-1.amazonaws.com",
+    "path": "/pfigshare-u-files/10082655/dac.tar.gz"
+  },
+  "original_license": "CC-BY-NC-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_note": "Use Criteo's original Attribution-NonCommercial-ShareAlike terms, not the mirror's conflicting CC0 metadata. Educational use; no production-use permission.",
+  "archive_total_bytes": 4576820670,
+  "archive_published_md5_not_verified": "df9b1b3766d9ff91d5ca3eb3d23bed27",
+  "download_byte_limit": 1073741824,
+  "download_seconds": 36.61170999985188,
+  "dataset_version": "dac-v1",
+  "archive_member": "train.txt",
+  "member_total_bytes": 11147184845,
+  "selection": "First N consecutive labeled rows of train.txt; not random",
+  "rows": 100000,
+  "sample_bytes": 24328072,
+  "sample_sha256": "60f36a031bfe6f8ed9d9afeb5fdb4421091e98f3e1df236f38f18808d0493802",
+  "compressed_bytes_read": 541173760,
+  "compressed_prefix_sha256": "dd1c969b18c5916d51218111350c9871a174fbbd03fd0fe97ce29f256c56b5eb",
+  "archive_readme_sha256": "df4f65430e31d8f9234b99bb7e8eb048899189d6bbdd59acfc26def08f0bd90b",
+  "skipped_members": [
+    {
+      "name": "test.txt",
+      "uncompressed_bytes": 1460246311
+    }
+  ],
+  "full_archive_checksum_verified": false,
+  "integrity_boundary": "Partial gzip stream: full archive MD5 and final gzip CRC not checked. SHA-256 values identify the received compressed prefix and saved rows."
+}

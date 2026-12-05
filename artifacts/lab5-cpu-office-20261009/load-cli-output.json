@@ -1,0 +1,65 @@
+{
+  "report": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab5-cpu-office-20261009\\torch-http.json",
+  "benchmarks": [
+    {
+      "batch_size": 1,
+      "successful_requests_per_second": 99.95956735742871,
+      "success_latency": {
+        "samples": 1000,
+        "mean_ms": 12.827022249344736,
+        "p50_ms": 10.141299804672599,
+        "p95_ms": 25.286464765667915,
+        "p99_ms": 29.939831905066963
+      },
+      "outcomes": {
+        "ok": 1000
+      },
+      "fraction_offered_successful_within_slo": 1.0
+    },
+    {
+      "batch_size": 8,
+      "successful_requests_per_second": 99.9840125580362,
+      "success_latency": {
+        "samples": 1000,
+        "mean_ms": 12.54578890139237,
+        "p50_ms": 10.27240022085607,
+        "p95_ms": 25.309124938212335,
+        "p99_ms": 27.334634205326434
+      },
+      "outcomes": {
+        "ok": 1000
+      },
+      "fraction_offered_successful_within_slo": 1.0
+    },
+    {
+      "batch_size": 32,
+      "successful_requests_per_second": 99.95353659729201,
+      "success_latency": {
+        "samples": 1000,
+        "mean_ms": 14.906301198992878,
+        "p50_ms": 13.771400321274996,
+        "p95_ms": 28.02689033560455,
+        "p99_ms": 32.13828034698963
+      },
+      "outcomes": {
+        "ok": 1000
+      },
+      "fraction_offered_successful_within_slo": 1.0
+    },
+    {
+      "batch_size": 64,
+      "successful_requests_per_second": 99.95925660863197,
+      "success_latency": {
+        "samples": 1000,
+        "mean_ms": 15.800275908783078,
+        "p50_ms": 15.196349704638124,
+        "p95_ms": 26.952800061553713,
+        "p99_ms": 35.59139787219465
+      },
+      "outcomes": {
+        "ok": 1000
+      },
+      "fraction_offered_successful_within_slo": 1.0
+    }
+  ]
+}

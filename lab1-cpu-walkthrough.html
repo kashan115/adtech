@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A CPU-first Lab 1 walkthrough with measured logistic regression, MLP, and DLRM-style training results, explanations, and reproducible PowerShell commands.">
+  <title>Lab 1: Your CPU-First CTR Workshop</title>
+  <style>
+    :root { color-scheme: light; --ink: #17304a; --muted: #4f657b; --paper: #ffffff; --canvas: #edf3f8; --line: #d6e2ed; --accent: #006f78; --soft: #e5f5f3; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.65 system-ui, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+    a { color: #006579; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible, pre:focus-visible, .table-wrap:focus-visible { outline: 3px solid #c16a00; outline-offset: 4px; }
+    header { background: #133348; color: #fff; padding: 54px max(24px, calc((100vw - 1080px) / 2)); }
+    header p { max-width: 810px; color: #dfebf4; }
+    header a { color: #b1e9e1; }
+    h1 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.13; margin: 12px 0 22px; max-width: 900px; }
+    h2 { font-size: 1.8rem; line-height: 1.25; margin: 8px 0 18px; }
+    h3 { font-size: 1.2rem; margin: 26px 0 10px; }
+    h4 { margin: 0 0 10px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 750; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { border: 1px solid #567084; border-radius: 99px; padding: 4px 12px; font-size: .85rem; }
+    nav { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
+    nav .links { display: flex; gap: 18px; max-width: 1130px; margin: auto; padding: 15px 24px; overflow-x: auto; }
+    nav a { flex: 0 0 auto; font-size: .9rem; font-weight: 700; text-decoration: none; }
+    main { max-width: 1128px; margin: auto; padding: 26px 24px 60px; min-width: 0; }
+    section { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 4vw, 38px); margin-bottom: 24px; min-width: 0; }
+    section > :last-child { margin-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 20px; background: #f5f8fb; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+    .callout { border-left: 4px solid var(--accent); background: var(--soft); padding: 16px 20px; margin: 20px 0; }
+    .warning { border-color: #ac6500; background: #fff5e6; }
+    .muted, figcaption { color: var(--muted); font-size: .92rem; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; min-width: 670px; font-size: .93rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: #edf4f8; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tr.best { background: #ebf8f3; }
+    code { font: .89em/1.5 Consolas, "Courier New", monospace; background: #edf3f7; border-radius: 4px; padding: 2px 5px; }
+    pre { background: #132b40; color: #e6f1f8; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: .9rem; }
+    pre code { background: none; padding: 0; color: inherit; }
+    li { margin: 7px 0; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0; }
+    .flow span { padding: 10px 14px; border-radius: 8px; background: #e9f2f7; font-weight: 650; }
+    .flow b { color: var(--accent); }
+    details { border: 1px solid var(--line); border-radius: 10px; padding: 15px 18px; margin: 12px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { text-align: center; padding: 5px 24px 35px; color: var(--muted); }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } main { padding: 18px 12px; } header { padding: 35px 22px; } h2 { font-size: 1.5rem; } }
+    @media print { body { background: white; font-size: 10pt; } nav, .screen-only { display: none; } header { padding: 18px; background: white; color: black; } header p, header a { color: black; } main { max-width: none; padding: 0; } section { border: 0; padding: 15px 0; } h2, h3 { break-after: avoid; } tr, .callout { break-inside: avoid; } pre { white-space: pre-wrap; background: #f4f4f4; color: black; } table { min-width: 0; } .table-wrap { overflow: visible; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Lab 01 / office desktop edition / measured 9 October 2026</div>
+    <h1>You can learn CTR prediction<br>without your RTX 4090.</h1>
+    <p>The CPU environment is configured, all three models have trained twice, and their saved checkpoints reproduce the reported holdout metrics. This workshop explains what ran, what the numbers mean, and what you should try yourself.</p>
+    <div class="tags"><span class="tag">CPU-only PyTorch</span><span class="tag">20,000 synthetic impressions</span><span class="tag">3 trained models</span><span class="tag">No cloud provisioning</span></div>
+    <p><a href="README.md">Project overview</a> &middot; <a href="labs/01-ctr/README.md">Lab 1 reference notes</a> &middot; <a href="lab1-real-criteo-walkthrough.html">Completed real-data follow-up</a></p>
+  </header>
+  <nav aria-label="CPU workshop sections"><div class="links">
+    <a href="#start">Start here</a><a href="#environment">Environment</a><a href="#data">Data</a><a href="#train">Train</a><a href="#quality">Quality</a><a href="#speed">CPU speed</a><a href="#memory">Memory</a><a href="#predict">Predict</a><a href="#artifacts">Your files</a><a href="#next">Next steps</a>
+  </div></nav>
+  <main>
+    <div class="callout"><strong>GPU follow-up completed:</strong> <a href="blog/gpu-ad-platform.html">Eight labs with measured CPU/RTX 4090 comparisons</a>, including larger-batch inference and HTTP load. This page preserves the October CPU recording; future-tense GPU instructions below are historical.</div>
+    <div class="callout"><strong>New connected track:</strong> <a href="real-data-labs-walkthrough.html#lab1">All eight labs now have a real-Criteo / explicit-simulation CPU follow-up</a>. This page preserves the original synthetic recording.</div>
+    <section id="start">
+      <div class="eyebrow">Your first learning session</div>
+      <h2>Understand the question before the code</h2>
+      <div class="callout"><strong>New, separate experiment:</strong> <a href="lab1-real-criteo-walkthrough.html">Lab 1B trains all three models on real Criteo data</a>, with 80,000 training and 20,000 held-out rows. This page preserves the original 9 October synthetic experiment; its numbers have not been replaced.</div>
+      <p><strong>CTR means click-through rate.</strong> For each possible ad impression, a model predicts <code>P(click | impression features)</code>. A prediction of 0.12 means an estimated 12% chance of a click, not a command to click and not a guarantee about this one impression.</p>
+      <div class="grid">
+        <div class="card"><h3>Completed in this workspace</h3><p>Isolated Python setup, synthetic data preprocessing, logistic/MLP/DLRM-style training, held-out evaluation, checkpoint saving and reloading, repeated-seed comparison, and CPU batch-size measurements.</p></div>
+        <div class="card"><h3>Not part of this original recording</h3><p>Real Criteo evaluation, RTX 4090 timing, TensorRT, Triton, HTTP load testing, or GPU-cluster experiments. None is required to begin this lesson; the separate real-data follow-up is linked above.</p></div>
+      </div>
+      <div class="callout warning"><strong>Data boundary:</strong> no Criteo file was present, and no dataset was downloaded. These are real executions on synthetic data with the same 13-numeric/26-categorical feature shape. The results are not Criteo accuracy, production CTR estimates, or GPU performance.</div>
+      <ol>
+        <li>Read the data example below and explain what a label and a feature are.</li>
+        <li>Run the small CPU command, then inspect its <code>comparison.json</code>.</li>
+        <li>Use the quality and speed sections to explain why the biggest model did not win this experiment.</li>
+        <li>Load a saved model and produce probabilities without training it again.</li>
+      </ol>
+    </section>
+
+    <section id="environment">
+      <div class="eyebrow">01 / know what is running</div>
+      <h2>Your CPU workspace is ready</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Configured CPU environment"><table>
+        <thead><tr><th scope="col">Component</th><th scope="col">Actual configuration</th><th scope="col">Why it matters</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Desktop</th><td>Windows 11; 16 visible logical CPUs; approximately 64 GiB RAM</td><td>The reported processor name is AMD EPYC 7763 64-Core Processor. That name does not mean this desktop has 64 available cores.</td></tr>
+          <tr><th scope="row">Python</th><td>3.12.10 in <code>.venv</code></td><td>Packages are local to this project. Global Python packages were not changed.</td></tr>
+          <tr><th scope="row">PyTorch / NumPy</th><td>2.14.1+cpu / 1.26.3</td><td>PyTorch runs the models; NumPy prepares the features and metrics.</td></tr>
+          <tr><th scope="row">CPU budget</th><td>4 PyTorch threads; OMP/MKL/OpenBLAS thread limits set to 4 for the recorded runs</td><td>We did not intentionally saturate all desktop CPU threads.</td></tr>
+          <tr><th scope="row">Memory / development tools</th><td>psutil 7.2.2, pytest 9.1.1, Ruff 0.16.10</td><td>Process-memory reporting and the project's existing development tools are available.</td></tr>
+          <tr><th scope="row">GPU status</th><td>CPU-only wheel; CUDA runtime is null; CUDA availability is false in this environment</td><td>This is an intentional CPU setup, not a failed GPU benchmark or proof about the physical host's hardware.</td></tr>
+          <tr><th scope="row">VS Code</th><td>Workspace default interpreter points to <code>.venv\Scripts\python.exe</code></td><td>The explicit commands below work even if an existing terminal or previously selected interpreter differs.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Check the environment yourself</h3>
+      <p>Open a PowerShell terminal in this project's root folder. You do not need to activate the environment or change PowerShell execution policy.</p>
+      <pre tabindex="0"><code>.\.venv\Scripts\python.exe -c "import torch, numpy; print('PyTorch:', torch.__version__); print('NumPy:', numpy.__version__); print('CUDA available:', torch.cuda.is_available())"
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\adlab.exe train --help</code></pre>
+      <details><summary>Only if recreating a CPU environment later</summary>
+        <p>Do not reinstall just to read or run this lesson. For a new CPU checkout, install the CPU wheel first, then resolve all its dependencies and the lab extras through your configured package feed:</p>
+        <pre tabindex="0"><code>python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --no-deps "torch&gt;=2.6,&lt;3" --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -e ".[ml,dev]"
+.\.venv\Scripts\python.exe -m pip check</code></pre>
+        <p><code>--no-deps</code> applies only to the first step; the second step is required. It keeps the special CPU-wheel index separate from the normal dependency feed. This desktop encountered TLS failures at the public Python artifact host; dependency installation was completed using reachable official wheels and the configured package feed. Certificate verification remained enabled.</p>
+        <p>The exact installed snapshot is in <code>artifacts\lab1-cpu-environment\requirements-cpu.txt</code>. New installs can resolve different versions. Do not apply the CPU-only PyTorch pin unchanged to your later GPU environment.</p>
+      </details>
+    </section>
+
+    <section id="data">
+      <div class="eyebrow">02 / follow one impression</div>
+      <h2>From a row of data to model inputs</h2>
+      <div class="flow" aria-label="Training data preparation flow"><span>Click label + 39 features</span><b aria-hidden="true">&rarr;</b><span>Transform and hash</span><b aria-hidden="true">&rarr;</b><span>Train / holdout</span><b aria-hidden="true">&rarr;</b><span>Predicted probability</span></div>
+      <p>A Criteo-shaped labeled record contains <strong>40 fields: 1 label + 13 numeric + 26 categorical</strong>. The label is 1 for click and 0 for no click. Do not invent business meanings for Criteo's anonymized fields. Our generator supplies artificial numeric values, category strings, and click outcomes instead of real advertising records.</p>
+      <div class="grid">
+        <div class="card"><h3>Training set</h3><p><strong>First 16,000 rows</strong>, with 2,766 clicks. Training CTR: <strong>17.2875%</strong>. We fit normalization statistics and model weights using only these rows.</p></div>
+        <div class="card"><h3>Holdout set</h3><p><strong>Final 4,000 rows</strong>, with 684 clicks. Holdout CTR: <strong>17.10%</strong>. These rows are not used to update model weights.</p></div>
+      </div>
+      <h3>The transformation, using actual holdout row 16,001</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="One feature preprocessing example"><table>
+        <thead><tr><th scope="col">Step</th><th scope="col">Example</th><th scope="col">Explanation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Raw numeric feature 1</th><td>0.965985</td><td>Missing counts map to zero; negative counts are clipped to zero.</td></tr>
+          <tr><th scope="row">Log transform</th><td><code>log1p(0.965985) = 0.675993</code></td><td>Compresses the dynamic range. <code>log1p(x)</code> means <code>ln(1 + x)</code>.</td></tr>
+          <tr><th scope="row">Normalize</th><td><code>(log_value - train_mean) / train_std = -1.031190</code></td><td>This feature is about one training-set standard deviation below the training mean. The holdout does not set the statistics.</td></tr>
+          <tr><th scope="row">Categorical feature 1</th><td>String <code>"63"</code> maps to bucket <code>871</code></td><td>Deterministic, field-prefixed hashing selects one of 1,024 buckets. Bucket 0 is reserved for missing values.</td></tr>
+          <tr><th scope="row">Observed label</th><td>0, no click</td><td>The outcome is used for evaluation, not fed into the model as an input feature.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Every categorical field has a separate weight or embedding table. Different raw categories can hash to the same bucket, creating a collision. The same preprocessing is packaged in the checkpoint and reused when predicting.</p>
+      <div class="callout"><strong>Why no GPU is needed:</strong> the basic learning loop is the same on CPU and GPU. Start by understanding labels, leakage, preprocessing, held-out quality, and saved-model reuse. Moving a broken experiment onto a faster device only makes the wrong experiment run faster.</div>
+      <p class="muted">This 80/20 split is not automatically temporal; no timestamps are inferred. The synthetic labels depend on a simple additive signal involving numeric feature 1 and categorical field 1, plus sampled outcome noise. Most feature fields do not determine the generated label.</p>
+    </section>
+
+    <section id="train">
+      <div class="eyebrow">03 / train, do not just read</div>
+      <h2>Run your first CPU experiment</h2>
+      <h3>A small first run</h3>
+      <p>This creates new output rather than overwriting the recorded office experiment. A timestamped directory separates each invocation.</p>
+      <pre tabindex="0"><code>$run = ".\artifacts\lab1-cpu-practice-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+$env:OMP_NUM_THREADS = "4"
+$env:MKL_NUM_THREADS = "4"
+$env:OPENBLAS_NUM_THREADS = "4"
+.\.venv\Scripts\adlab.exe train --synthetic --rows 4096 --epochs 2 --models logistic mlp dlrm --devices cpu --threads 4 --output $run</code></pre>
+      <p><strong>Expect different quality numbers from the tables below:</strong> this is a smaller smoke run, not the recorded 20,000-row experiment.</p>
+      <h3>Reproduce the recorded experiment</h3>
+      <pre tabindex="0"><code>$run = ".\artifacts\lab1-cpu-repeat-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+.\.venv\Scripts\adlab.exe train --synthetic --rows 20000 --target ctr --models logistic mlp dlrm --devices cpu --buckets 1024 --embedding-dim 16 --epochs 5 --batch-size 256 --threads 4 --iterations 1000 --warmup 100 --seed 42 --output $run</code></pre>
+      <p>Keep the four-thread environment settings from the first block. Model timing will vary with desktop activity even when the inputs and weights match.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Training configuration explained"><table>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Epochs</th><td>5</td><td>Five passes over the 16,000 training rows: 80,000 training-example visits per model.</td></tr>
+          <tr><th scope="row">Training batch</th><td>256</td><td>Up to 256 examples contribute to each weight update. The final batch can be smaller.</td></tr>
+          <tr><th scope="row">Optimizer / loss</th><td>Adam, learning rate 0.001 / binary cross-entropy with logits</td><td>The model emits a logit; the stable loss compares it with the binary label and drives gradient updates.</td></tr>
+          <tr><th scope="row">Embedding width</th><td>16</td><td>MLP and DLRM-style models learn 16 numbers per category bucket per field. Logistic uses one scalar weight per bucket.</td></tr>
+          <tr><th scope="row">Precision / seed</th><td>FP32 / 42</td><td>Same declared precision, deterministic data seed, initial model seed, and shuffled-training seed for the comparison.</td></tr>
+          <tr><th scope="row">Inference measurement</th><td>100 warmups, then 1,000 timed batches per batch size</td><td>Separate from the training batch size. The measured inference batches are 1, 8, 32, and 64.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>What the three models actually compute</h3>
+      <p><strong>Logistic:</strong> add a dense linear term and the 26 selected category weights. <strong>MLP:</strong> concatenate numeric features and categorical embeddings, then use 128- and 64-unit hidden layers. <strong>DLRM-style:</strong> project numeric features into an embedding, combine it with 26 categorical embeddings, compute <code>27 &times; 26 / 2 = 351</code> pairwise dot products, then use a top MLP.</p>
+      <p>Training repeats: forward pass &rarr; compute loss &rarr; backpropagate gradients &rarr; update weights. Prediction performs only the forward computation plus probability conversion, with no weight updates. This DLRM-inspired teaching model is not the complete distributed DLRM system.</p>
+    </section>
+
+    <section id="quality">
+      <div class="eyebrow">04 / read the measured result</div>
+      <h2>The linear baseline won this experiment</h2>
+      <p>The constant baseline predicts the <strong>training</strong> click rate, 0.172875, for every holdout row. It learns no ordering between impressions. All metrics below use the same 4,000 holdout rows.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Actual holdout model quality"><table>
+        <thead><tr><th scope="col">Model</th><th scope="col">ROC AUC<br>higher is better</th><th scope="col">Log loss<br>lower is better</th><th scope="col">Brier score<br>lower is better</th><th scope="col">10-bin ECE<br>lower is better</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Constant CTR</th><td>0.5000</td><td>0.4575</td><td>0.1418</td><td>0.0019</td></tr>
+          <tr class="best"><th scope="row">Logistic</th><td>0.6674</td><td>0.4301</td><td>0.1330</td><td>0.0194</td></tr>
+          <tr><th scope="row">MLP</th><td>0.5936</td><td>0.5910</td><td>0.1594</td><td>0.1151</td></tr>
+          <tr><th scope="row">DLRM-style</th><td>0.5790</td><td>0.6189</td><td>0.1616</td><td>0.1229</td></tr>
+        </tbody>
+      </table></div>
+      <p>Logistic reduced holdout log loss by approximately <strong>5.98%</strong> relative to the constant baseline. Both neural models ranked somewhat better than a constant score but assigned probabilities poorly enough to have worse log loss than the constant baseline.</p>
+      <div class="grid">
+        <div class="card"><h3>ROC AUC asks about ordering</h3><p>Does a clicked impression tend to receive a higher score than an unclicked one? AUC 0.5 represents chance ordering, with ties accounted for. It does not mean 50% of clicks were predicted correctly.</p></div>
+        <div class="card"><h3>Log loss asks about probabilities</h3><p>It penalizes confident wrong predictions strongly. For one row, the loss is <code>-[y ln(p) + (1-y) ln(1-p)]</code>. Lower holdout loss is better; a lower training loss alone is not enough.</p></div>
+      </div>
+      <p><strong>Brier score</strong> is mean squared probability error. <strong>ECE</strong> compares predicted and observed click rates within ten score bins. The constant baseline has a very small ECE because the two sets have similar overall click rates, yet its AUC is only 0.5. Calibration alone is not useful discrimination.</p>
+      <div class="callout warning"><strong>Accuracy trap:</strong> always predicting &ldquo;no click&rdquo; would achieve 82.9% accuracy on this holdout because most impressions did not click. That is not a useful personalized CTR model.</div>
+      <h3>Why the larger models lost: look for overfitting</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Final training versus holdout log loss"><table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Final model on training rows</th><th scope="col">Same model on holdout rows</th><th scope="col">Interpretation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Logistic</th><td>0.4152</td><td>0.4301</td><td>A relatively small generalization gap.</td></tr>
+          <tr><th scope="row">MLP</th><td>0.1403</td><td>0.5910</td><td>Much closer fit to the training outcomes, poor transfer to unseen rows.</td></tr>
+          <tr><th scope="row">DLRM-style</th><td>0.1470</td><td>0.6189</td><td>The same strong overfitting pattern.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The generator contains a simple additive signal, which suits logistic regression. The neural networks have far more capacity, many irrelevant feature combinations, only 16,000 training examples, and no regularization or early stopping in this starter. Five epochs and shared defaults are not an equally tuned comparison.</p>
+      <p>In <code>comparison.json</code>, <code>epoch_log_losses</code> averages the losses observed while weights change within each epoch. The table above instead evaluates the final frozen checkpoint on the training rows, so those training-loss values differ.</p>
+      <div class="callout"><strong>Correct conclusion:</strong> for this fixed synthetic experiment, logistic gives better held-out quality at lower training and parameter cost. <strong>Incorrect conclusion:</strong> MLP or DLRM can never outperform logistic on real ad data.</div>
+      <p class="muted">The second complete run produced identical model parameter/buffer tensors and identical holdout metrics. That demonstrates repeatability here, not a guarantee of bitwise equality across devices or software versions. Use a separate validation set for tuning and an untouched test set before making serious model-selection claims.</p>
+    </section>
+
+    <section id="speed">
+      <div class="eyebrow">05 / separate latency from throughput</div>
+      <h2>What this CPU actually measured</h2>
+      <p>First-run measurements below use four CPU threads. Each latency sample is one entire forward batch, not one example inside a larger batch.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Actual CPU inference measurements"><table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Batch size</th><th scope="col">Mean batch latency (ms)</th><th scope="col">Observed batch p99 (ms)</th><th scope="col">Scored examples / second</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Logistic</th><td>1</td><td>0.415</td><td>0.825</td><td>2,406</td></tr>
+          <tr><th scope="row">Logistic</th><td>8</td><td>0.514</td><td>0.882</td><td>15,537</td></tr>
+          <tr><th scope="row">Logistic</th><td>32</td><td>0.523</td><td>1.045</td><td>61,076</td></tr>
+          <tr class="best"><th scope="row">Logistic</th><td>64</td><td>0.524</td><td>0.990</td><td>122,005</td></tr>
+          <tr><th scope="row">MLP</th><td>1</td><td>0.404</td><td>0.846</td><td>2,474</td></tr>
+          <tr><th scope="row">MLP</th><td>8</td><td>0.523</td><td>1.039</td><td>15,294</td></tr>
+          <tr><th scope="row">MLP</th><td>32</td><td>0.569</td><td>1.078</td><td>56,182</td></tr>
+          <tr><th scope="row">MLP</th><td>64</td><td>0.629</td><td>1.105</td><td>101,723</td></tr>
+          <tr><th scope="row">DLRM-style</th><td>1</td><td>0.492</td><td>0.899</td><td>2,032</td></tr>
+          <tr><th scope="row">DLRM-style</th><td>8</td><td>0.645</td><td>1.319</td><td>12,391</td></tr>
+          <tr><th scope="row">DLRM-style</th><td>32</td><td>0.724</td><td>1.316</td><td>44,147</td></tr>
+          <tr><th scope="row">DLRM-style</th><td>64</td><td>0.838</td><td>1.650</td><td>76,353</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warning"><strong>Measurement boundary:</strong> preprocessed tensors already reside on the CPU. Timing covers the model's logit-forward call, not raw-feature preparation, sigmoid/output conversion, batch assembly, network transfer, queues, or HTTP. Repeated fixed input batches also have warm-cache behavior. These are microbenchmark examples/second, <strong>not ad requests/second or production capacity</strong>.</div>
+      <h3>Worked example: batching logistic regression</h3>
+      <p>Batch 64 scores about <strong>50.7 times as many examples per second</strong> as batch 1 in this run. Mean batch execution rises only from 0.415 to 0.524 ms because much of the fixed overhead is shared. But an individual item still waits for its batch to be assembled and completed. Dividing batch time by 64 gives an amortized compute cost, not that item's response latency.</p>
+      <p>The MLP is slightly faster than logistic at batch 1 here. Parameter count alone does not determine tiny-batch latency: Python dispatch, many separate embedding calls, operation structure, thread scheduling, and measurement variation matter. Do not declare a universal speed ranking from these small differences.</p>
+      <h3>Training cost and repeat variation</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="CPU training time and benchmark repeat"><table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Training time, first / repeat</th><th scope="col">First-run training examples/s</th><th scope="col">Batch-64 examples/s, first / repeat</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Logistic</th><td>1.410 / 1.368 seconds</td><td>56,725</td><td>122,005 / 123,216</td></tr>
+          <tr><th scope="row">MLP</th><td>2.503 / 2.345 seconds</td><td>31,964</td><td>101,723 / 101,679</td></tr>
+          <tr><th scope="row">DLRM-style</th><td>2.804 / 2.717 seconds</td><td>28,526</td><td>76,353 / 77,789</td></tr>
+        </tbody>
+      </table></div>
+      <p>Training time covers the five epochs, including batch selection, forward/backward passes, transfers, loss retrieval, and optimizer work. It excludes data generation/parsing, model initialization, holdout evaluation, and checkpoint writing, so the CLI's wall-clock duration is longer.</p>
+      <p class="muted">Each batch-size measurement has only 1,000 timed samples, collected over a short interval on a shared cloud desktop. The observed p99 is not a reliable service SLO, and two runs do not give a confidence interval. Do not average per-run p99 values to claim a combined p99.</p>
+    </section>
+
+    <section id="memory">
+      <div class="eyebrow">06 / understand the model footprint</div>
+      <h2>Embeddings already dominate these tiny models</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Measured model parameter footprint"><table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">FP32 parameter storage</th><th scope="col">Embedding/hashed-table share</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Logistic</th><td>26,638</td><td>106,552 bytes / 0.102 MiB</td><td>99.95%; one scalar per category bucket</td></tr>
+          <tr><th scope="row">MLP</th><td>489,345</td><td>1,957,380 bytes / 1.867 MiB</td><td>87.05%</td></tr>
+          <tr><th scope="row">DLRM-style</th><td>483,345</td><td>1,933,380 bytes / 1.844 MiB</td><td>88.13%</td></tr>
+        </tbody>
+      </table></div>
+      <p>For the MLP and DLRM-style models, categorical embedding storage alone is <code>26 fields &times; 1,024 buckets &times; 16 dimensions &times; 4 bytes = 1,703,936 bytes</code>, or 1.625 MiB. Larger catalogs and wider embeddings grow this term directly.</p>
+      <p>Parameter storage is not total training memory. Gradients, Adam state, activations, buffers, runtime libraries, input data, and allocator overhead require additional memory. The report's after-run process RSS includes the process and data; it is neither model-only memory nor peak memory. A checkpoint's file size includes serialization metadata and buffers, so it also differs from parameter bytes.</p>
+    </section>
+
+    <section id="predict">
+      <div class="eyebrow">07 / reuse what you trained</div>
+      <h2>Load a checkpoint and score new examples</h2>
+      <p>This command uses the recorded logistic checkpoint and five newly generated demonstration records. It does not retrain the model and does not represent live ad traffic.</p>
+      <pre tabindex="0"><code>.\.venv\Scripts\python.exe -c "from adtech_lab.models import Predictor; from adtech_lab.data import synthetic_records; model = Predictor(r'artifacts\lab1-cpu-office-20261009\first\ctr_logistic_cpu.pt'); print(model.predict(synthetic_records(5)).tolist())"</code></pre>
+      <p>The checkpoint carries the weights, model type, click task, synthetic-data provenance, feature schema/hash version, and training normalization. Only load locally trusted checkpoints.</p>
+      <h3>Interpret a probability, not one lucky label</h3>
+      <p>For the actual held-out row 16,001 shown earlier, logistic predicted <strong>0.12061</strong>, MLP predicted <strong>0.01648</strong>, and DLRM-style predicted <strong>0.00496</strong>. The observed label was 0. That single no-click outcome cannot establish which model is better; we need the complete holdout metrics.</p>
+      <p>The five-record command generates a new small dataset. Its output is not expected to match that held-out row: changing the generator's row count changes the categorical random-number sequence.</p>
+      <details open><summary>Why does a score of 0.12 not imply the next user will click?</summary><p>Probability describes uncertainty across comparable events. Most events with a well-calibrated 12% click probability still do not click. Evaluate calibration on many relevant examples, not one binary outcome.</p></details>
+      <details open><summary>What would an ad platform do with this score?</summary><p>A later ranking stage can combine predicted CTR with an advertiser's bid and other constraints. It must use the right probability semantics and pricing units. Lab 1 establishes prediction quality and cost; it does not implement the whole bidding system.</p></details>
+    </section>
+
+    <section id="artifacts">
+      <div class="eyebrow">08 / inspect the evidence</div>
+      <h2>Your results are saved, not just printed</h2>
+      <p>Open these paths in VS Code's Explorer. This HTML is a static, offline explanation of the recorded experiment; rerunning a command does not silently replace its tables.</p>
+      <pre tabindex="0"><code>artifacts\lab1-cpu-office-20261009\
+  first\comparison.json
+  first\ctr_logistic_cpu.pt
+  first\ctr_mlp_cpu.pt
+  first\ctr_dlrm_cpu.pt
+  repeat\comparison.json
+  repeat\ctr_logistic_cpu.pt
+  repeat\ctr_mlp_cpu.pt
+  repeat\ctr_dlrm_cpu.pt
+  analysis.json
+  synthetic-encoded-dataset.npz
+
+artifacts\lab1-cpu-environment\
+  requirements-cpu.txt
+  dependency-install.json
+  lab-install.json</code></pre>
+      <p><strong>comparison.json</strong> is the CLI's full result. <strong>analysis.json</strong> adds the constant baseline, final-training evaluation, repeat checks, full sample feature transformations, exact experiment configuration, and source/data-array SHA-256 fingerprints. The <strong>NPZ</strong> contains the generated log-transformed dense features, categorical bucket IDs, and labels; it is not Criteo data or an input format currently accepted by <code>adlab train</code>.</p>
+      <pre tabindex="0"><code>$result = Get-Content .\artifacts\lab1-cpu-office-20261009\first\comparison.json -Raw | ConvertFrom-Json
+$result.runs | Select-Object model, training_seconds, parameter_bytes
+$result.runs | ForEach-Object { $_.model; $_.holdout; $_.inference }</code></pre>
+      <p>If you copy only source files and this HTML to another machine, generated checkpoints and JSON reports may not be included. Copy the artifacts explicitly when needed, or regenerate them. Do not copy a virtual environment between machines.</p>
+    </section>
+
+    <section id="next">
+      <div class="eyebrow">09 / finish the lesson in the right order</div>
+      <h2>Practice now; compare GPUs later</h2>
+      <ol>
+        <li><strong>Read a result:</strong> identify the held-out AUC and log loss for each model. Explain why the constant baseline has excellent coarse calibration but no personalized ordering.</li>
+        <li><strong>Explain overfitting:</strong> compare final training and holdout log loss. Do not choose more epochs merely because training loss decreases. For tuning, introduce a validation split rather than repeatedly selecting on the holdout.</li>
+        <li><strong>Explain batching:</strong> distinguish latency per batch, examples/second, requests/second, and waiting time to fill a batch.</li>
+        <li><strong>Try one controlled CPU change:</strong> repeat the full command with <code>--threads 1</code> and a new output path. Keep data, architecture, seed, and precision fixed; run experiments sequentially. More CPU threads are not automatically faster for small models.</li>
+      </ol>
+      <div class="callout warning"><strong>Synthetic-generator limitation:</strong> keep <code>--rows</code>, <code>--seed</code>, and <code>--buckets</code> fixed when claiming the same data. In this starter, part of the synthetic label signal uses the hashed category ID, so changing the bucket count also changes synthetic labels. Use a fixed real labeled dataset for an isolated hash-budget quality experiment.</div>
+      <h3>When you obtain real Criteo data</h3>
+      <p>Obtain the labeled training TSV from the <a href="https://www.kaggle.com/c/criteo-display-ad-challenge/data">official challenge</a>, review its terms, and extract it yourself to <code>data\train.txt</code>. Start with a bounded CPU subset:</p>
+      <pre tabindex="0"><code>.\.venv\Scripts\adlab.exe train --criteo .\data\train.txt --rows 100000 --epochs 3 --models logistic mlp dlrm --devices cpu --threads 4 --output .\artifacts\criteo-cpu-first</code></pre>
+      <p>That result would be a new experiment. The Kaggle test file has no labels and is not accepted. The starter's holdout is not a temporal split; account for sampling, time windows, validation, and leakage before treating real-data probabilities as production-calibrated CTR.</p>
+      <h3 id="gpu-later">When you are home with the RTX 4090</h3>
+      <p>Create a fresh environment on the home machine. Select a compatible CUDA-enabled PyTorch build with the <a href="https://pytorch.org/get-started/locally/">official installer selector</a>, not this desktop's CPU-only wheel. Confirm CUDA availability and the actual device name, then compare <strong>the home CPU and home GPU</strong> on the same experiment:</p>
+      <pre tabindex="0"><code>.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CUDA unavailable')"
+.\.venv\Scripts\adlab.exe train --synthetic --rows 20000 --target ctr --models logistic mlp dlrm --devices cpu cuda --buckets 1024 --embedding-dim 16 --epochs 5 --batch-size 256 --threads 4 --iterations 1000 --warmup 100 --seed 42 --output .\artifacts\lab1-home-cpu-gpu</code></pre>
+      <p>Match the data-generation version, source/configuration, precision, and measurement boundary; preserve the exact NumPy version when reproducing this synthetic dataset and compare the recorded data fingerprints. GPU numerical results need not be bitwise identical. For a strict inference-only device comparison, move the same saved model weights between devices instead of comparing differently trained checkpoints.</p>
+      <div class="callout"><strong>No GPU speedup has been measured yet.</strong> Comparing the office CPU with a different home machine changes more than the accelerator. Tiny batch-1 models can be dominated by dispatch and transfer overhead, so a GPU is not guaranteed to win every case.</div>
+      <h3>Your mastery checkpoint</h3>
+      <p>You are ready to move on when you can explain why logistic won this dataset, why 82.9% no-click accuracy is misleading, why batch-64 throughput is not request latency, and how a checkpoint keeps preprocessing consistent during prediction.</p>
+      <p><strong>Continue on this CPU desktop:</strong> <a href="lab2-cpu-walkthrough.html">Lab 2: candidate retrieval, with actual input/output samples and FAISS measurements</a>.</p>
+      <p><a href="labs/01-ctr/README.md">Review the Lab 1 notes and exercises</a></p>
+    </section>
+  </main>
+  <footer>CPU-first learning, grounded in saved measurements. No external scripts, fonts, telemetry, or runtime network dependency.</footer>
+</body>
+</html>

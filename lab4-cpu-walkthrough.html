@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CPU auction workshop: reuse Lab 3's 100 scored ads, explain eligibility and quality, calculate actual first- and second-price results, and explore floors, ties, no fill, and snapshot budget limitations.">
+  <title>Lab 4: Your CPU Auction and Eligibility Workshop</title>
+  <style>
+    :root { color-scheme: light; --ink: #153940; --muted: #466773; --paper: #fff; --canvas: #edf5f4; --line: #d2e3e0; --accent: #087b70; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font: 16px/1.65 system-ui, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+    a { color: #086657; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible, pre:focus-visible, .table-wrap:focus-visible { outline: 3px solid #b27103; outline-offset: 4px; }
+    header { background: #173d42; color: white; padding: 48px max(24px, calc((100vw - 1080px) / 2)); }
+    header p { max-width: 890px; color: #e0f0ed; }
+    header a { color: #b1ece0; }
+    h1 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.13; max-width: 940px; margin: 12px 0 22px; }
+    h2 { font-size: 1.8rem; line-height: 1.25; margin: 8px 0 18px; }
+    h3 { font-size: 1.2rem; margin: 26px 0 10px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 750; }
+    .tags, .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tag { border: 1px solid #599493; border-radius: 99px; padding: 4px 12px; font-size: .85rem; }
+    nav { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid var(--line); }
+    nav .links { display: flex; gap: 18px; max-width: 1130px; margin: auto; padding: 15px 24px; overflow-x: auto; }
+    nav a { flex: 0 0 auto; font-size: .9rem; font-weight: 700; text-decoration: none; }
+    main { max-width: 1128px; margin: auto; padding: 26px 24px 60px; min-width: 0; }
+    section { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 4vw, 38px); margin-bottom: 24px; min-width: 0; }
+    section > :last-child { margin-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 20px; background: #f3f8f7; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+    .card h3 { margin-top: 0; }
+    .callout { border-left: 4px solid var(--accent); background: #e7f5f1; padding: 16px 20px; margin: 20px 0; }
+    .warning { border-color: #ac6500; background: #fff5e6; }
+    .muted { color: var(--muted); font-size: .92rem; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .93rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: #e9f3f0; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tr.highlight { background: #eaf6f0; }
+    code { font: .89em/1.5 Consolas, "Courier New", monospace; background: #edf3f2; border-radius: 4px; padding: 2px 5px; }
+    pre { background: #162f35; color: #e6f4f0; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: .9rem; }
+    pre code { background: none; padding: 0; color: inherit; }
+    li { margin: 7px 0; }
+    .flow { margin: 20px 0; }
+    .flow span { padding: 10px 14px; border-radius: 8px; background: #e8f2ee; font-weight: 650; }
+    .flow b { color: var(--accent); }
+    details { border: 1px solid var(--line); border-radius: 10px; padding: 15px 18px; margin: 12px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { text-align: center; padding: 5px 24px 35px; color: var(--muted); }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } main { padding: 18px 12px; } header { padding: 35px 22px; } h2 { font-size: 1.5rem; } }
+    @media print { body { background: white; font-size: 10pt; } nav { display: none; } header { padding: 18px; background: white; color: black; } header p, header a { color: black; } main { max-width: none; padding: 0; } section { border: 0; padding: 15px 0; } h2, h3 { break-after: avoid; } tr, .callout { break-inside: avoid; } pre { white-space: pre-wrap; background: #f4f4f4; color: black; } table { min-width: 0; } .table-wrap { overflow: visible; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Lab 04 / CPU office desktop / recorded 9 October 2026</div>
+    <h1>Turn ranked candidates<br>into a winner and a price.</h1>
+    <p>Continue directly from Lab 3. Check which ads may participate, apply quality once, select a single-slot winner, and calculate two different prices from the same bids. No new model training or GPU is needed.</p>
+    <div class="tags"><span class="tag">100 unchanged candidates</span><span class="tag">64 eligible</span><span class="tag">2 pricing rules</span><span class="tag">25 saved scenarios</span></div>
+    <p><a href="lab3-cpu-walkthrough.html">Previous: CPU Lab 3</a> &middot; <a href="README.md">Project overview</a> &middot; <a href="labs/04-auction/README.md">Lab 4 reference notes</a></p>
+  </header>
+  <nav aria-label="Auction workshop sections"><div class="links">
+    <a href="#start">Start here</a><a href="#input">Input</a><a href="#eligibility">Eligibility</a><a href="#quality">Quality</a><a href="#pricing">Prices</a><a href="#output">Output</a><a href="#run">Run it</a><a href="#experiments">Experiments</a><a href="#edge-cases">Edge cases</a><a href="#speed">CPU timing</a><a href="#artifacts">Your files</a><a href="#next">Next lab</a>
+  </div></nav>
+  <main>
+    <div class="callout"><strong>New real-data track:</strong> <a href="real-data-labs-walkthrough.html#lab4">Follow the connected real-feature ranking into four toy auction cases</a>. Commercial attributes are simulated. This page preserves the original synthetic recording.</div>
+    <section id="start">
+      <div class="eyebrow">The question this lab answers</div>
+      <h2>Who may win, who does win, and at what price?</h2>
+      <div class="flow" aria-label="Auction flow"><span>100 scored ads</span><b aria-hidden="true">&rarr;</b><span>64 eligible</span><b aria-hidden="true">&rarr;</b><span>Quality-adjusted order</span><b aria-hidden="true">&rarr;</b><span>Winner + price</span></div>
+      <div class="grid">
+        <div class="card"><h3>The actual result</h3><p><code>ad-035871</code> wins under both baseline rules. First price is <strong>USD 937.070 CPM</strong>; the simplified second price is <strong>USD 726.571 CPM</strong>. Bids, probabilities, eligibility, and quality settings are identical between those two runs.</p></div>
+        <div class="card"><h3>What this does not mean</h3><p>No ad was served and no money was collected. This is a synthetic, single-slot teaching auction in converted eCPM units, not a real CPC/CPA billing system, production DSP, or exchange.</p></div>
+      </div>
+      <div class="callout warning"><strong>Lab 3's leader still cannot serve:</strong> <code>ad-069166</code> has already reached 5 impressions at a frequency cap of 5. Its high score does not override that constraint. It is excluded from both allocation and price competition.</div>
+      <p>Read <strong>Input &rarr; Eligibility &rarr; Quality &rarr; Prices &rarr; Output</strong> first. Then replay the saved request and explore the controlled policy changes.</p>
+    </section>
+
+    <section id="input">
+      <div class="eyebrow">01 / reuse the work you already did</div>
+      <h2>The input is a scored snapshot, not another model call</h2>
+      <p>Both CLI auctions used <code>artifacts\lab3-cpu-office-20261009\ranking.json</code> unchanged. An exact byte-for-byte copy is saved as <code>artifacts\lab4-cpu-office-20261009\auction-input.json</code>. We did not regenerate candidates, retrain models, or rerun retrieval.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Auction inputs and configuration"><table>
+        <thead><tr><th scope="col">Input</th><th scope="col">Recorded value</th><th scope="col">Role</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Candidates</th><td>100 complete scored ad records</td><td>Stored CTR/CVR probabilities, expected CPM, advertiser gross value, and ad metadata from Lab 3.</td></tr>
+          <tr><th scope="row">Country</th><td>US</td><td>Check each candidate's permitted countries.</td></tr>
+          <tr><th scope="row">Unadjusted CPM floor</th><td>USD 1.00</td><td>Eligibility threshold and minimum clearing CPM for an allocated ad.</td></tr>
+          <tr><th scope="row">Quality exponent</th><td>1.0</td><td>Use <code>qualityFactor = quality^1</code> in allocation.</td></tr>
+          <tr><th scope="row">Score increment</th><td>0.0</td><td>No extra score-unit increment in the second-price calculation.</td></tr>
+          <tr><th scope="row">Rule</th><td>first-price or second-price</td><td>Changes the price calculation, not the baseline allocation order.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Actual input preview: the eventual winner</h3>
+      <p>This rounded excerpt shows one of the 100 candidates plus the request settings. It is <strong>not the full request</strong>: using only this ad would remove its competitors and change the second price. The full-precision snapshot contains every original record.</p>
+      <pre tabindex="0"><code>{
+  "candidate_count": 100,
+  "configuration": {
+    "country": "US",
+    "rule": "second-price",
+    "floor_cpm_usd": 1.0,
+    "quality_exponent": 1.0,
+    "score_increment": 0.0
+  },
+  "candidate_preview": {
+    "ad": {
+      "ad_id": "ad-035871",
+      "bid_usd": 2.905667,
+      "billing": "cpc",
+      "quality": 0.702633,
+      "countries": ["US"],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    "p_ctr": 0.322497,
+    "p_cvr_given_click": 0.071891,
+    "expected_cpm_usd": 937.069669,
+    "advertiser_value_per_impression_usd": 1.159238
+  }
+}</code></pre>
+      <p>For this CPC ad, Lab 3 already calculated <code>expectedCPM = 1000 * pCTR * bidUSDPerClick</code>. The auction reads that stored value. Conditional CVR and advertiser gross value are retained in the record but do not determine this auction's allocation.</p>
+      <div class="callout"><strong>Keep the input contract consistent.</strong> Editing <code>bid_usd</code> or <code>p_ctr</code> alone does not recompute <code>expected_cpm_usd</code>. Recalculate ranking values upstream before testing a changed bid or prediction. This lab changes policy settings and eligibility metadata, not the stored model predictions.</div>
+    </section>
+
+    <section id="eligibility">
+      <div class="eyebrow">02 / permission comes before competition</div>
+      <h2>100 candidates become 64 eligible participants</h2>
+      <p>The engine records every applicable reason rather than stopping at the first failure. These counts apply to the unchanged US snapshot at a USD 1 floor.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Eligibility reason counts"><table>
+        <thead><tr><th scope="col">Reason code</th><th scope="col">Reject when</th><th scope="col">Ads with flag</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">inactive</th><td>The ad is not active.</td><td>0</td></tr>
+          <tr><th scope="row">country</th><td>US is not in the ad's allowed countries.</td><td>7</td></tr>
+          <tr><th scope="row">budget_exhausted</th><td>Remaining budget is zero.</td><td>0</td></tr>
+          <tr><th scope="row">frequency_cap</th><td>User impressions are greater than or equal to the cap.</td><td>32</td></tr>
+          <tr><th scope="row">below_floor</th><td>Unadjusted expected CPM is below USD 1.</td><td>0</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Nonoverlapping eligibility groups"><table>
+        <thead><tr><th scope="col">Disjoint group</th><th scope="col">Candidate count</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Eligible</th><td>64</td></tr>
+          <tr><th scope="row">Frequency cap only</th><td>29</td></tr>
+          <tr><th scope="row">Country only</th><td>4</td></tr>
+          <tr><th scope="row">Both country and frequency cap</th><td>3</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>32 + 7 flags do not mean 39 rejected ads.</strong> Three ads have both reasons, so there are <strong>36 distinct rejections</strong> and 64 eligible ads. The four disjoint groups sum to 100.</p>
+      <h3>Why the highest Lab 3 score is rejected</h3>
+      <pre tabindex="0"><code>ad-069166
+  Lab 3 position:              1
+  Unadjusted expected CPM:    $946.602369
+  Active / country:           true / US
+  Remaining budget:          $100
+  User impressions:           5
+  Frequency cap:              5
+  Rejection:                  frequency_cap
+  Auction position:           none</code></pre>
+      <p>The comparison is <code>user_impressions &gt;= frequency_cap</code>, not just &ldquo;greater than.&rdquo; An ad that has already reached the cap is blocked. The engine also rejects an ad below the <strong>unadjusted expected-CPM floor</strong>, even if a large quality factor would give it a high weighted score.</p>
+      <details open><summary>Why show inactive and exhausted-budget checks if the baseline has none?</summary><p>Those checks are implemented, but those failure states do not occur in this saved baseline. Separate counterfactuals deactivate the winner or set its budget to zero. Do not present injected examples as failures observed in the original input.</p></details>
+    </section>
+
+    <section id="quality">
+      <div class="eyebrow">03 / reorder only eligible ads</div>
+      <h2>Quality affects the order and the runner-up</h2>
+      <pre tabindex="0"><code>qualityFactor = quality ** qualityExponent
+auctionScore = expectedCPM * qualityFactor
+
+Order: descending auctionScore
+Exact tie: ascending ad ID</code></pre>
+      <p>Quality is a supplied synthetic weight, not a newly trained model or a calibrated probability. It must be finite and positive. The exponent must be finite and non-negative. Exponent zero removes quality weighting; exponent one uses the weight directly.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Top ten eligible quality-adjusted candidates"><table>
+        <thead><tr><th scope="col">Auction pos.</th><th scope="col">Lab 3 pos.</th><th scope="col">Ad ID</th><th scope="col">Unadjusted CPM USD</th><th scope="col">Quality factor, exponent 1</th><th scope="col">Auction score</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td>1</td><td>2</td><th scope="row">ad-035871</th><td>937.070</td><td>0.702633</td><td>658.416</td></tr>
+          <tr><td>2</td><td>6</td><th scope="row">ad-007032</th><td>636.827</td><td>0.801651</td><td>510.513</td></tr>
+          <tr><td>3</td><td>10</td><th scope="row">ad-016720</th><td>526.633</td><td>0.926018</td><td>487.672</td></tr>
+          <tr><td>4</td><td>3</td><th scope="row">ad-080581</th><td>763.367</td><td>0.622287</td><td>475.034</td></tr>
+          <tr><td>5</td><td>16</td><th scope="row">ad-099692</th><td>494.250</td><td>0.945276</td><td>467.202</td></tr>
+          <tr><td>6</td><td>17</td><th scope="row">ad-006731</th><td>485.648</td><td>0.949138</td><td>460.947</td></tr>
+          <tr><td>7</td><td>18</td><th scope="row">ad-062991</th><td>470.230</td><td>0.974414</td><td>458.199</td></tr>
+          <tr><td>8</td><td>8</td><th scope="row">ad-000899</th><td>534.476</td><td>0.740331</td><td>395.690</td></tr>
+          <tr><td>9</td><td>21</td><th scope="row">ad-005064</th><td>400.975</td><td>0.975131</td><td>391.003</td></tr>
+          <tr><td>10</td><td>27</td><th scope="row">ad-021953</th><td>377.256</td><td>0.986613</td><td>372.205</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><strong>The runner-up is ad-007032, not simply the next raw-value candidate.</strong> It was sixth in Lab 3, but its better quality makes it second among eligible auction participants. That runner-up's weighted score will determine the baseline second-price threshold.</div>
+      <p>Our continuing example, <code>ad-078834</code>, was first in retrieval and 22nd by Lab 3 seller value. It passes eligibility but is <strong>23rd among the 64 eligible ads</strong> after quality weighting, with score 260.736287. Removing ineligible ads and changing the scoring function are different operations.</p>
+      <p class="muted">Apply quality once. Lab 3's <code>expected_cpm_usd</code> is unadjusted; do not pre-multiply it by quality and then let this auction multiply it again. Auction scores are weighted comparison quantities, not automatically monetary prices.</p>
+    </section>
+
+    <section id="pricing">
+      <div class="eyebrow">04 / allocation and payment are separate decisions</div>
+      <h2>The same winner can have two different prices</h2>
+      <pre tabindex="0"><code>F = unadjusted CPM floor
+W = winner's unadjusted expected CPM
+Q = winner's quality factor
+R = eligible runner-up's quality-adjusted score
+D = configured score increment
+
+First-price CPM  = W
+Second-price CPM = min(W, max(F, (R + D) / Q))
+Price / impression = clearingCPM / 1000
+
+No eligible runner-up: use R = 0.
+No eligible winner: return null winner and null price.</code></pre>
+      <p>Divide by the <strong>winner's</strong> quality factor, not the runner-up's. We are finding the winner's unadjusted CPM needed to match the next eligible score. A floor and a cap at the winner's effective bid then bound the price. The increment is in <strong>score units</strong>, not raw CPM units.</p>
+      <h3>Actual second-price calculation</h3>
+      <pre tabindex="0"><code>Winner:    ad-035871
+  Expected CPM                 = 937.0696690691
+  Quality factor               =   0.7026333549
+  Weighted score               = 658.4164053593
+
+Runner-up: ad-007032
+  Expected CPM                 = 636.8269012807
+  Quality factor               =   0.8016511000
+  Weighted score               = 510.5129858971
+
+Normalize runner score:
+  (510.5129858971 + 0) / 0.7026333549
+                               ~ 726.5709524492 CPM
+
+Apply floor: max(1, 726.5709524492)
+Apply bid cap: min(937.0696690691, 726.5709524492)
+Second-price result            ~ $726.570952 / 1,000 impressions</code></pre>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Actual first and second prices"><table>
+        <thead><tr><th scope="col">Rule</th><th scope="col">Winner</th><th scope="col">Clearing CPM USD</th><th scope="col">Converted USD / impression</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">first-price</th><td>ad-035871</td><td>937.069669</td><td>0.937070</td></tr>
+          <tr><th scope="row">second-price</th><td>ad-035871</td><td>726.570952</td><td>0.726571</td></tr>
+        </tbody>
+      </table></div>
+      <p>The baseline floor and bid cap are not binding. Calculations use full-precision saved values; this page rounds for reading. First price uses the winning <strong>unadjusted CPM</strong>, not its 658.416405 weighted score.</p>
+      <div class="callout warning"><strong>This is not evidence that one auction rule is economically better.</strong> We held all bids fixed. Real participants may bid differently under different rules, and these synthetic probabilities and bids are not market forecasts. No truthfulness, production GSP, or VCG property is claimed for this simplified rule.</div>
+    </section>
+
+    <section id="output">
+      <div class="eyebrow">05 / read the decision, not just the winner field</div>
+      <h2>A result includes allocation, price, and rejection reasons</h2>
+      <p>This is a rounded summary of the saved second-price result, with its 36 rejections counted and one shown. <code>second-price.json</code> retains the complete rejection map. The <code>rejected_preview</code> field below is only a teaching excerpt.</p>
+      <pre tabindex="0"><code>{
+  "rule": "second-price",
+  "country": "US",
+  "floor_cpm_usd": 1.0,
+  "quality_exponent": 1.0,
+  "eligible_count": 64,
+  "rejected_count": 36,
+  "winner": "ad-035871",
+  "winner_score": 658.416405,
+  "winner_unadjusted_cpm_usd": 937.069669,
+  "clearing_cpm_usd": 726.570952,
+  "price_per_impression_usd": 0.726571,
+  "rejected_preview": {
+    "ad-069166": ["frequency_cap"]
+  },
+  "settlement": "educational eCPM conversion, not real CPC/CPA billing"
+}</code></pre>
+      <p>The CLI result records the rule, country, floor, and exponent. The analysis additionally preserves the complete configuration, including score increment, and the eligible order, runner-up, and price trace.</p>
+      <div class="callout warning"><strong>A winner is not a delivered impression.</strong> The function does not send a creative, charge a click, reserve budget, or update frequency. Its per-impression price is an educational conversion of eCPM; real CPC/CPA settlement needs the corresponding attributed billable events and contracts.</div>
+      <details open><summary>Why are some fields absent when there is no fill?</summary><p>An empty eligible set returns <code>winner: null</code> and <code>clearing_cpm_usd: null</code>, with no winning-score or per-impression-price fields. This is a valid decision, not an invalid-input error. A configured zero-price allocation is different: it has a non-null winner and price 0.</p></details>
+    </section>
+
+    <section id="run">
+      <div class="eyebrow">06 / run it on this desktop</div>
+      <h2>Replay the saved candidates without rerunning ML</h2>
+      <h3 id="environment">The existing environment is sufficient</h3>
+      <p>The run used Python 3.12.10 and the existing package environment. No additional installation, GPU, cloud resource, or model load was needed. PyTorch was not loaded in the analysis process.</p>
+      <pre tabindex="0"><code>Set-Location C:\Users\kkashanjat\ADTECH
+$saved = '.\artifacts\lab4-cpu-office-20261009'
+$candidatesPath = "$saved\auction-input.json"
+$rerun = ".\artifacts\lab4-rerun-$(Get-Date -Format yyyyMMdd-HHmmss)"
+
+.\.venv\Scripts\adlab.exe auction --candidates $candidatesPath --country US --rule first-price --floor-cpm 1 --quality-exponent 1 --score-increment 0 --output "$rerun\first-price.json"
+.\.venv\Scripts\adlab.exe auction --candidates $candidatesPath --country US --rule second-price --floor-cpm 1 --quality-exponent 1 --score-increment 0 --output "$rerun\second-price.json"</code></pre>
+      <p>These commands create new result files and preserve the recorded run. The source snapshot is the exact Lab 3 ranking; do not run the default toy <code>adlab rank</code> and assume it generates the same candidates or trained predictions.</p>
+      <h3>Execute the complete saved input through the Python API</h3>
+      <p>Copy this entire block into PowerShell from the project folder. It loads all 100 full records rather than the shortened input preview.</p>
+      <pre tabindex="0"><code>@'
+import json
+from pathlib import Path
+from adtech_lab.auction import RankedAd, run_auction
+
+root = Path(r"artifacts\lab4-cpu-office-20261009")
+payload = json.loads((root / "auction-input.json").read_text())
+candidates = [RankedAd.from_dict(row) for row in payload["candidates"]]
+print("Input candidates:", len(candidates))
+for rule in ("first-price", "second-price"):
+    result = run_auction(
+        candidates, country="US", rule=rule,
+        floor_cpm_usd=1, quality_exponent=1, score_increment=0,
+    )
+    if result["winner"] is None:
+        print(f"{rule}: no fill")
+        continue
+    print(f"{rule}: eligible={result['eligible_count']}, "
+          f"winner={result['winner']}, CPM=${result['clearing_cpm_usd']:.6f}")
+print("Lab 3 leader rejected:", result["rejected"][candidates[0].ad.ad_id])
+'@ | .\.venv\Scripts\python.exe -</code></pre>
+      <pre tabindex="0"><code>Input candidates: 100
+first-price: eligible=64, winner=ad-035871, CPM=$937.069669
+second-price: eligible=64, winner=ad-035871, CPM=$726.570952
+Lab 3 leader rejected: ['frequency_cap']</code></pre>
+      <details><summary>Rebuild the original analysis, scenarios, and CPU timings</summary><p>The recorded-run analyzer checks the original Lab 3 report and both saved CLI results, then replaces derived CSVs, scenario results, the price trace, and analysis/timing evidence. It does not replace the source, either baseline CLI output, or any model. Copy the run folder first if you need to retain this timing snapshot. The HTML is static and does not automatically refresh.</p><pre tabindex="0"><code>.\.venv\Scripts\python.exe .\artifacts\lab4-cpu-office-20261009\analyze_auction.py</code></pre></details>
+    </section>
+
+    <section id="experiments">
+      <div class="eyebrow">07 / change one policy at a time</div>
+      <h2>Explain the change before choosing a setting</h2>
+      <h3>Quality exponent: same eligible set, different competition</h3>
+      <p>These are second-price runs with the same 100 records, US country, USD 1 floor, and zero increment. Only the exponent changes.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Quality exponent experiments"><table>
+        <thead><tr><th scope="col">Exponent</th><th scope="col">Eligible</th><th scope="col">Winner</th><th scope="col">Runner-up</th><th scope="col">Clearing CPM USD</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>64</td><td>ad-035871</td><td>ad-080581</td><td>763.367</td></tr>
+          <tr class="highlight"><th scope="row">1</th><td>64</td><td>ad-035871</td><td>ad-007032</td><td>726.571</td></tr>
+          <tr><th scope="row">2</th><td>64</td><td>ad-035871</td><td>ad-016720</td><td>914.722</td></tr>
+          <tr><th scope="row">3</th><td>64</td><td>ad-062991</td><td>ad-016720</td><td>451.996</td></tr>
+        </tbody>
+      </table></div>
+      <p>Exponent 3 makes <code>ad-062991</code>, originally 18th in Lab 3, the winner. That demonstrates policy sensitivity, not improved model accuracy or proven better user experience. Even when the winner stays the same, a different runner-up changes its threshold price.</p>
+      <h3>Floor: removing a bidder can reduce the second price</h3>
+      <p>These runs keep exponent 1, US country, zero increment, and the same bids. The floor is applied to <strong>unadjusted expected CPM before competition</strong>.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Floor experiments"><table>
+        <thead><tr><th scope="col">Floor CPM USD</th><th scope="col">Eligible</th><th scope="col">Winner</th><th scope="col">Runner-up</th><th scope="col">Clearing CPM USD</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>64</td><td>ad-035871</td><td>ad-007032</td><td>726.571</td></tr>
+          <tr><th scope="row">500</th><td>7</td><td>ad-035871</td><td>ad-007032</td><td>726.571</td></tr>
+          <tr class="highlight"><th scope="row">700</th><td>2</td><td>ad-035871</td><td>ad-080581</td><td>700.000</td></tr>
+          <tr><th scope="row">900</th><td>1</td><td>ad-035871</td><td>None</td><td>900.000</td></tr>
+          <tr><th scope="row">1000</th><td>0</td><td>No fill</td><td>None</td><td>null</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warning"><strong>Do not assume this rule's price is monotonic in the floor.</strong> At a USD 700 floor, <code>ad-007032</code> is excluded because its raw expected CPM is only 636.827. The new runner-up sets a lower threshold, and the floor binds at USD 700 instead of the original 726.571. This follows this particular combination of raw-value eligibility and quality-weighted competition; it is not a universal auction result.</div>
+      <p>The winner's weighted score at that floor is still 658.416, below 700. That is valid: the floor applies to its <strong>937.070 unadjusted CPM</strong>, not its weighted score. At floor 900 it is the only eligible bidder and pays the floor. At floor 1000 there is no eligible bidder.</p>
+      <pre tabindex="0"><code>.\.venv\Scripts\adlab.exe auction --candidates $candidatesPath --country US --rule second-price --floor-cpm 1 --quality-exponent 3 --score-increment 0 --output "$rerun\quality-3.json"
+.\.venv\Scripts\adlab.exe auction --candidates $candidatesPath --country US --rule second-price --floor-cpm 700 --quality-exponent 1 --score-increment 0 --output "$rerun\floor-700.json"
+.\.venv\Scripts\adlab.exe auction --candidates $candidatesPath --country US --rule second-price --floor-cpm 1000 --quality-exponent 1 --score-increment 0 --output "$rerun\no-fill.json"</code></pre>
+      <p class="muted">Run the setup block in <a href="#run">Run it</a> first to define the paths. All 25 recorded cases, including the other settings, are already in <code>scenarios.json</code>.</p>
+      <h3>Context and state changes are separate counterfactuals</h3>
+      <p>Each row starts from the original baseline, not the previous row's changed state. The script uses separate copies; the original snapshot remains unchanged. The GB case only changes filtering on this same shortlist; it does not retrieve or rescore a new GB request.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Context and eligibility counterfactuals"><table>
+        <thead><tr><th scope="col">Independent change</th><th scope="col">Eligible</th><th scope="col">Winner</th><th scope="col">Clearing CPM USD</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Request country becomes GB</th><td>4</td><td>ad-016356</td><td>417.821</td></tr>
+          <tr><th scope="row">Deactivate the baseline winner</th><td>63</td><td>ad-007032</td><td>608.334</td></tr>
+          <tr><th scope="row">Set the baseline winner's budget to zero</th><td>63</td><td>ad-007032</td><td>608.334</td></tr>
+          <tr><th scope="row">Set the baseline winner's impressions to its cap</th><td>63</td><td>ad-007032</td><td>608.334</td></tr>
+          <tr><th scope="row">Set all candidates inactive</th><td>0</td><td>No fill</td><td>null</td></tr>
+          <tr><th scope="row">Set the baseline winner's budget to USD 0.000001</th><td>64</td><td>ad-035871</td><td>726.571</td></tr>
+        </tbody>
+      </table></div>
+      <p>The final row intentionally exposes a boundary: the budget is positive, so the ad remains eligible even though that tiny balance is below the converted per-impression price. The check is <strong>not an affordability check, reservation, or spending ledger</strong>.</p>
+    </section>
+
+    <section id="edge-cases">
+      <div class="eyebrow">08 / the unusual cases define the contract</div>
+      <h2>No fill, zero price, and invalid input are different outcomes</h2>
+      <p>These additional cases use small, clearly labeled <strong>handcrafted CPM bids</strong>, not the 100-candidate model run. Their complete input records and configurations are saved alongside their results.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Handcrafted auction edge cases"><table>
+        <thead><tr><th scope="col">Case</th><th scope="col">Setup</th><th scope="col">Recorded second-price outcome</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Winner-quality divisor</th><td>A: CPM 10, quality 0.8; B: CPM 12, quality 0.5; floor 1.</td><td>A wins; CPM 7.5 = (12 &times; 0.5) / 0.8.</td></tr>
+          <tr><th scope="row">Raw floor before quality</th><td>CPM 4, quality 10 versus CPM 6, quality 0.2; floor 5.</td><td>The CPM 4 ad is rejected. The CPM 6 ad wins at CPM 5, despite its weighted score of 1.2.</td></tr>
+          <tr><th scope="row">One bidder, zero increment</th><td>CPM 3, quality 0.8; floor 2.</td><td>Winner solo; CPM 2.</td></tr>
+          <tr><th scope="row">Equal-score tie</th><td>IDs z and a both bid CPM 3 with quality 1.</td><td>ID a wins; CPM 3. Input order does not decide the tie.</td></tr>
+          <tr><th scope="row">Increment hits the bid cap</th><td>The same tie, with score increment 10.</td><td>ID a still wins; CPM stays capped at 3.</td></tr>
+          <tr><th scope="row">One bidder, positive increment</th><td>CPM 10, quality 0.5; floor 1; increment 2.</td><td>Winner solo; CPM 4 = (0 + 2) / 0.5, not the floor.</td></tr>
+          <tr><th scope="row">Zero bid, zero floor</th><td>One otherwise eligible CPM 0 ad; floor 0.</td><td>Winner zero; price 0. This is an allocation, not null/no fill.</td></tr>
+          <tr><th scope="row">Zero bid, positive floor</th><td>The same ad at floor 1.</td><td>No fill; below_floor.</td></tr>
+          <tr><th scope="row">Empty input</th><td>No candidate records.</td><td>No fill; null winner and null price.</td></tr>
+          <tr><th scope="row">All five reasons</th><td>Inactive GB-only ad, budget 0, impressions at cap, CPM 0; US request and floor 1.</td><td>No fill; all five rejection reasons are recorded for that one ad.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Unless a row overrides them, these examples use exponent 1, zero increment, US country, and floor 1. A positive increment modifies pricing but does not rerun allocation; the cap can prevent it from strictly exceeding a tied competitor's score.</p>
+      <details open><summary>When should the program fail rather than return no fill?</summary><p>The saved invalid-input checks exercise duplicate IDs, a negative floor, a negative exponent, a non-finite increment, and an unsupported rule. They raise <code>ValueError</code>; the CLI reports errors and exits nonzero. Those are configuration/input errors, unlike a valid auction in which every candidate is ineligible.</p></details>
+      <details open><summary>What happens if I run this same auction again?</summary><p>It returns the same result. The function does not reserve or deduct budget and does not increment user impressions. Both facts were checked against the complete input snapshot. Replaying one request 2,000 times in the timing experiment did not create 2,000 delivered impressions or consume any balance.</p></details>
+      <div class="callout warning"><strong>Production work that is deliberately absent:</strong> atomic budget reservations and accounting, pacing, live frequency updates, consent, creative-policy checks, fraud controls, bid currencies, deadlines, attribution, and settlement. Real systems often filter before expensive ranking and recheck mutable constraints at final allocation.</div>
+      <pre tabindex="0"><code>.\.venv\Scripts\python.exe -m pytest -q tests\test_ranking_auction.py tests\test_cli.py</code></pre>
+    </section>
+
+    <section id="speed">
+      <div class="eyebrow">09 / time the auction, not the entire ad request</div>
+      <h2>A small CPU policy path after model inference</h2>
+      <p>The measurement repeats the baseline second-price auction on already-loaded <code>RankedAd</code> objects. Each repetition checks 100 candidates, retains 64, calculates quality scores, sorts, computes the price, and constructs the result. There are 100 untimed warmups and 2,000 serial timed repetitions.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="CPU auction measurements"><table>
+        <thead><tr><th scope="col">Mean ms / auction</th><th scope="col">p50 ms</th><th scope="col">p95 ms</th><th scope="col">p99 ms</th><th scope="col">Serial replays / second</th></tr></thead>
+        <tbody><tr><td>0.073</td><td>0.069</td><td>0.092</td><td>0.129</td><td>13,717.34</td></tr></tbody>
+      </table></div>
+      <p>These are local microbenchmark results, <strong>not service capacity, production QPS, or an end-to-end SLO</strong>. The same snapshot is replayed in one process; diverse traffic, concurrency, and state contention are not measured.</p>
+      <p class="muted">Excluded: JSON parsing, files, model loading, CTR/CVR prediction, retrieval, feature lookup, HTTP, queues, and any accounting ledger. The recorded process RSS is only a point-in-time reading, not peak memory or the incremental memory cost of an auction. Do not add this p99 to Lab 3's separately measured p99 and call the sum end-to-end p99.</p>
+    </section>
+
+    <section id="artifacts">
+      <div class="eyebrow">10 / every decision has evidence</div>
+      <h2>Your recorded run stays on disk</h2>
+      <pre tabindex="0"><code>C:\Users\kkashanjat\ADTECH\artifacts\lab4-cpu-office-20261009
+  auction-input.json
+  first-price.json
+  second-price.json
+  eligibility.csv
+  eligible-order.csv
+  price-trace.json
+  scenarios.json
+  analysis.json
+  analyze_auction.py</code></pre>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Saved auction artifacts"><table>
+        <thead><tr><th scope="col">File</th><th scope="col">What to inspect</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">auction-input.json</th><td>The complete, byte-identical copy of Lab 3's 100-candidate ranking.</td></tr>
+          <tr><th scope="row">first-price.json / second-price.json</th><td>The two actual CLI results, including all rejection reasons, winner, and converted price.</td></tr>
+          <tr><th scope="row">eligibility.csv</th><td>All 100 rows in Lab 3 order, with metadata, raw value, quality, reasons, and an auction position only when eligible.</td></tr>
+          <tr><th scope="row">eligible-order.csv</th><td>Only the 64 eligible rows, sorted by their quality-adjusted auction score.</td></tr>
+          <tr><th scope="row">price-trace.json</th><td>The excluded Lab 3 leader, winner, runner-up, quality normalization, floor/cap steps, and both prices.</td></tr>
+          <tr><th scope="row">scenarios.json</th><td>25 cases with configuration and replayable inputs or snapshot overrides, plus five expected invalid-input errors.</td></tr>
+          <tr><th scope="row">analysis.json</th><td>Full baseline audit, disjoint counts, scenario summaries, environment, all 2,000 timing samples, and source/input fingerprints.</td></tr>
+          <tr><th scope="row">analyze_auction.py</th><td>The persistent evidence/replay script. It verifies the baseline before regenerating derived evidence.</td></tr>
+        </tbody>
+      </table></div>
+      <p><code>eligibility.csv</code> also shows hypothetical weighted scores for rejected ads to aid diagnosis. Those rows have no auction position and did not participate in allocation or pricing.</p>
+      <pre tabindex="0"><code>Import-Csv .\artifacts\lab4-cpu-office-20261009\eligible-order.csv |
+  Select-Object -First 10 auction_position, input_position, ad_id, quality_adjusted_score
+
+Start-Process .\artifacts\lab4-cpu-office-20261009\eligibility.csv</code></pre>
+      <p class="muted">This HTML is a self-contained reading snapshot and does not load the artifacts at runtime. Executing the examples requires the saved files and installed environment. No web server is needed to read the guide.</p>
+    </section>
+
+    <section id="next">
+      <div class="eyebrow">11 / connect the business rule to the serving system</div>
+      <h2 id="practice">Explain the result without memorizing the winner</h2>
+      <ol>
+        <li><strong>Trace the rejected leader:</strong> why does 5 impressions at a cap of 5 block ad-069166 despite its high predicted value?</li>
+        <li><strong>Count correctly:</strong> explain why 32 frequency flags plus 7 country flags produce 36 distinct rejected ads.</li>
+        <li><strong>Find the real competitor:</strong> explain why ad-007032, sixth in Lab 3, becomes the baseline auction runner-up.</li>
+        <li><strong>Calculate the price:</strong> reproduce 510.512986 / 0.702633 &asymp; 726.570952 using the full-precision saved values, then check floor and cap.</li>
+        <li><strong>Challenge a policy assumption:</strong> explain why the USD 700 floor lowers this example's second price and why a positive budget is not an affordability guarantee.</li>
+        <li><strong>Name the missing system:</strong> explain why neither a returned winner nor a repeated benchmark updates a budget ledger or delivers an impression.</li>
+      </ol>
+      <p>A DSP choosing among its own ads and an exchange choosing among DSP bids are different stages. This local auction reuses candidate records to teach allocation and pricing; it does not implement the whole SSP/exchange/DSP path.</p>
+      <div class="callout"><strong>The next lab changes the serving boundary.</strong> Lab 5 serves model predictions and measures request latency and batching. The PyTorch CPU path can be explored on this office desktop; TensorRT and GPU-serving measurements must wait for suitable GPU access. No GPU optimization was performed by this auction lab.</div>
+      <p><a href="labs/04-auction/README.md">Review the Lab 4 notes and exercises</a> &middot; <a href="lab5-cpu-walkthrough.html">Continue to the CPU Lab 5 serving workshop</a></p>
+      <p class="muted">Implementation references: <a href="src/adtech_lab/auction.py">auction rules and validation</a>, <a href="src/adtech_lab/cli.py">CLI integration</a>, <a href="tests/test_ranking_auction.py">ranking and auction cases</a>, and <a href="tests/test_cli.py">CLI checks</a>. The existing engine was reused; this lesson adds recorded experiments, regression coverage, and explanations.</p>
+    </section>
+  </main>
+  <footer>Eligibility before competition. Quality once. Explicit price units. An explainable simulation, not a production billing system. No external scripts, fonts, telemetry, or runtime network dependency.</footer>
+</body>
+</html>

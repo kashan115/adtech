@@ -1,0 +1,1541 @@
+{
+  "started_at_utc": "2026-10-10T02:20:16.072197+00:00",
+  "completed_at_utc": "2026-10-10T02:20:20.216824+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "logical_cpus": 16,
+    "numpy": "2.5.3",
+    "process_rss_bytes": 36564992,
+    "process_rss_status": "measured current process RSS, not peak RSS",
+    "sqlite_version": "3.49.1"
+  },
+  "transport": "SQLite WAL, synchronous=FULL; single-machine durable log",
+  "kafka_status": "NOT RUN; no broker or Kafka consumer group was started",
+  "user_id": "user-0",
+  "ad_id": "ad-035871",
+  "event_provenance": "Synthetic events; Lab 4 winner ID is only an illustrative identifier",
+  "baseline": {
+    "event_counts": {
+      "impression": 100,
+      "click": 18,
+      "conversion": 1
+    },
+    "event_total": 119,
+    "stages": [
+      {
+        "stage": "01-published",
+        "command": [
+          "C:\\Users\\kkashanjat\\ADTECH\\.venv\\Scripts\\python.exe",
+          "-m",
+          "adtech_lab",
+          "feedback",
+          "publish",
+          "--database",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\feedback.sqlite",
+          "--transport",
+          "sqlite",
+          "--user-id",
+          "user-0",
+          "--ad-id",
+          "ad-035871",
+          "--output",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\01-published.json",
+          "--impressions",
+          "100",
+          "--seed",
+          "42"
+        ],
+        "report": {
+          "transport": "sqlite",
+          "producer": {
+            "published": 119
+          },
+          "features": {
+            "found": false,
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "smoothed_ctr": 0.1,
+            "prior": "Beta(1,9), explicit cold-start prior",
+            "event_age_seconds": null
+          }
+        },
+        "state": {
+          "features": {
+            "found": false,
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "smoothed_ctr": 0.1,
+            "prior": "Beta(1,9), explicit cold-start prior",
+            "event_age_seconds": null
+          },
+          "rows": {
+            "event_log": 119,
+            "consumer_offsets": 0,
+            "processed_events": 0,
+            "impression_state": 0,
+            "online_features": 0
+          },
+          "offsets": {}
+        }
+      },
+      {
+        "stage": "02-before-consume",
+        "command": [
+          "C:\\Users\\kkashanjat\\ADTECH\\.venv\\Scripts\\python.exe",
+          "-m",
+          "adtech_lab",
+          "feedback",
+          "show",
+          "--database",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\feedback.sqlite",
+          "--transport",
+          "sqlite",
+          "--user-id",
+          "user-0",
+          "--ad-id",
+          "ad-035871",
+          "--output",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\02-before-consume.json"
+        ],
+        "report": {
+          "transport": "sqlite",
+          "features": {
+            "found": false,
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "smoothed_ctr": 0.1,
+            "prior": "Beta(1,9), explicit cold-start prior",
+            "event_age_seconds": null
+          }
+        },
+        "state": {
+          "features": {
+            "found": false,
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "smoothed_ctr": 0.1,
+            "prior": "Beta(1,9), explicit cold-start prior",
+            "event_age_seconds": null
+          },
+          "rows": {
+            "event_log": 119,
+            "consumer_offsets": 0,
+            "processed_events": 0,
+            "impression_state": 0,
+            "online_features": 0
+          },
+          "offsets": {}
+        }
+      },
+      {
+        "stage": "03-partial",
+        "command": [
+          "C:\\Users\\kkashanjat\\ADTECH\\.venv\\Scripts\\python.exe",
+          "-m",
+          "adtech_lab",
+          "feedback",
+          "consume",
+          "--database",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\feedback.sqlite",
+          "--transport",
+          "sqlite",
+          "--user-id",
+          "user-0",
+          "--ad-id",
+          "ad-035871",
+          "--output",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\03-partial.json",
+          "--max-events",
+          "25"
+        ],
+        "report": {
+          "transport": "sqlite",
+          "consumer": {
+            "read": 25,
+            "applied": 25,
+            "offset": 25,
+            "backlog": 94
+          },
+          "features": {
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 22,
+            "clicks": 3,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+            "materialized_at": "2026-10-10T02:20:17.519801+00:00",
+            "found": true,
+            "smoothed_ctr": 0.125,
+            "event_age_seconds": 0.995406
+          }
+        },
+        "state": {
+          "features": {
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 22,
+            "clicks": 3,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+            "materialized_at": "2026-10-10T02:20:17.519801+00:00",
+            "found": true,
+            "smoothed_ctr": 0.125,
+            "event_age_seconds": 1.045011
+          },
+          "rows": {
+            "event_log": 119,
+            "consumer_offsets": 1,
+            "processed_events": 25,
+            "impression_state": 22,
+            "online_features": 1
+          },
+          "offsets": {
+            "online-features-v1": 25
+          }
+        }
+      },
+      {
+        "stage": "04-after-partial",
+        "command": [
+          "C:\\Users\\kkashanjat\\ADTECH\\.venv\\Scripts\\python.exe",
+          "-m",
+          "adtech_lab",
+          "feedback",
+          "show",
+          "--database",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\feedback.sqlite",
+          "--transport",
+          "sqlite",
+          "--user-id",
+          "user-0",
+          "--ad-id",
+          "ad-035871",
+          "--output",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\04-after-partial.json"
+        ],
+        "report": {
+          "transport": "sqlite",
+          "features": {
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 22,
+            "clicks": 3,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+            "materialized_at": "2026-10-10T02:20:17.519801+00:00",
+            "found": true,
+            "smoothed_ctr": 0.125,
+            "event_age_seconds": 1.494333
+          }
+        },
+        "state": {
+          "features": {
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 22,
+            "clicks": 3,
+            "conversions": 0,
+            "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+            "materialized_at": "2026-10-10T02:20:17.519801+00:00",
+            "found": true,
+            "smoothed_ctr": 0.125,
+            "event_age_seconds": 1.544759
+          },
+          "rows": {
+            "event_log": 119,
+            "consumer_offsets": 1,
+            "processed_events": 25,
+            "impression_state": 22,
+            "online_features": 1
+          },
+          "offsets": {
+            "online-features-v1": 25
+          }
+        }
+      },
+      {
+        "stage": "05-drained",
+        "command": [
+          "C:\\Users\\kkashanjat\\ADTECH\\.venv\\Scripts\\python.exe",
+          "-m",
+          "adtech_lab",
+          "feedback",
+          "consume",
+          "--database",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\feedback.sqlite",
+          "--transport",
+          "sqlite",
+          "--user-id",
+          "user-0",
+          "--ad-id",
+          "ad-035871",
+          "--output",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\05-drained.json",
+          "--max-events",
+          "10000"
+        ],
+        "report": {
+          "transport": "sqlite",
+          "consumer": {
+            "read": 94,
+            "applied": 94,
+            "offset": 119,
+            "backlog": 0
+          },
+          "features": {
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 100,
+            "clicks": 18,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+            "materialized_at": "2026-10-10T02:20:18.525643+00:00",
+            "found": true,
+            "smoothed_ctr": 0.17272727272727273,
+            "event_age_seconds": 2.003199
+          }
+        },
+        "state": {
+          "features": {
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 100,
+            "clicks": 18,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+            "materialized_at": "2026-10-10T02:20:18.525643+00:00",
+            "found": true,
+            "smoothed_ctr": 0.17272727272727273,
+            "event_age_seconds": 2.056082
+          },
+          "rows": {
+            "event_log": 119,
+            "consumer_offsets": 1,
+            "processed_events": 119,
+            "impression_state": 100,
+            "online_features": 1
+          },
+          "offsets": {
+            "online-features-v1": 119
+          }
+        }
+      },
+      {
+        "stage": "06-after-consume",
+        "command": [
+          "C:\\Users\\kkashanjat\\ADTECH\\.venv\\Scripts\\python.exe",
+          "-m",
+          "adtech_lab",
+          "feedback",
+          "show",
+          "--database",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\feedback.sqlite",
+          "--transport",
+          "sqlite",
+          "--user-id",
+          "user-0",
+          "--ad-id",
+          "ad-035871",
+          "--output",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\06-after-consume.json"
+        ],
+        "report": {
+          "transport": "sqlite",
+          "features": {
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 100,
+            "clicks": 18,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+            "materialized_at": "2026-10-10T02:20:18.525643+00:00",
+            "found": true,
+            "smoothed_ctr": 0.17272727272727273,
+            "event_age_seconds": 2.500926
+          }
+        },
+        "state": {
+          "features": {
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 100,
+            "clicks": 18,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+            "materialized_at": "2026-10-10T02:20:18.525643+00:00",
+            "found": true,
+            "smoothed_ctr": 0.17272727272727273,
+            "event_age_seconds": 2.552623
+          },
+          "rows": {
+            "event_log": 119,
+            "consumer_offsets": 1,
+            "processed_events": 119,
+            "impression_state": 100,
+            "online_features": 1
+          },
+          "offsets": {
+            "online-features-v1": 119
+          }
+        }
+      },
+      {
+        "stage": "07-idle",
+        "command": [
+          "C:\\Users\\kkashanjat\\ADTECH\\.venv\\Scripts\\python.exe",
+          "-m",
+          "adtech_lab",
+          "feedback",
+          "consume",
+          "--database",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\feedback.sqlite",
+          "--transport",
+          "sqlite",
+          "--user-id",
+          "user-0",
+          "--ad-id",
+          "ad-035871",
+          "--output",
+          "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\07-idle.json",
+          "--max-events",
+          "10000"
+        ],
+        "report": {
+          "transport": "sqlite",
+          "consumer": {
+            "read": 0,
+            "applied": 0,
+            "offset": 119,
+            "backlog": 0
+          },
+          "features": {
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 100,
+            "clicks": 18,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+            "materialized_at": "2026-10-10T02:20:18.525643+00:00",
+            "found": true,
+            "smoothed_ctr": 0.17272727272727273,
+            "event_age_seconds": 3.018696
+          }
+        },
+        "state": {
+          "features": {
+            "user_id": "user-0",
+            "ad_id": "ad-035871",
+            "impressions": 100,
+            "clicks": 18,
+            "conversions": 1,
+            "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+            "materialized_at": "2026-10-10T02:20:18.525643+00:00",
+            "found": true,
+            "smoothed_ctr": 0.17272727272727273,
+            "event_age_seconds": 3.075365
+          },
+          "rows": {
+            "event_log": 119,
+            "consumer_offsets": 1,
+            "processed_events": 119,
+            "impression_state": 100,
+            "online_features": 1
+          },
+          "offsets": {
+            "online-features-v1": 119
+          }
+        }
+      }
+    ],
+    "replay": {
+      "inserted": 0,
+      "consumer": {
+        "read": 0,
+        "applied": 0,
+        "offset": 119,
+        "backlog": 0
+      },
+      "new_cursor": {
+        "read": 119,
+        "applied": 0,
+        "offset": 119,
+        "backlog": 0
+      }
+    },
+    "final": {
+      "features": {
+        "user_id": "user-0",
+        "ad_id": "ad-035871",
+        "impressions": 100,
+        "clicks": 18,
+        "conversions": 1,
+        "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+        "materialized_at": "2026-10-10T02:20:18.525643+00:00",
+        "found": true,
+        "smoothed_ctr": 0.17272727272727273,
+        "event_age_seconds": 3.086444
+      },
+      "rows": {
+        "event_log": 119,
+        "consumer_offsets": 2,
+        "processed_events": 119,
+        "impression_state": 100,
+        "online_features": 1
+      },
+      "offsets": {
+        "online-features-v1": 119,
+        "replay-audit": 119
+      }
+    },
+    "rebuild": {
+      "consumer": {
+        "read": 119,
+        "applied": 119,
+        "offset": 119,
+        "backlog": 0
+      },
+      "state": {
+        "features": {
+          "user_id": "user-0",
+          "ad_id": "ad-035871",
+          "impressions": 100,
+          "clicks": 18,
+          "conversions": 1,
+          "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+          "materialized_at": "2026-10-10T02:20:19.645522+00:00",
+          "found": true,
+          "smoothed_ctr": 0.17272727272727273,
+          "event_age_seconds": 3.114073
+        },
+        "rows": {
+          "event_log": 119,
+          "consumer_offsets": 1,
+          "processed_events": 119,
+          "impression_state": 100,
+          "online_features": 1
+        },
+        "offsets": {
+          "online-features-v1": 119
+        }
+      }
+    }
+  },
+  "ordering": {
+    "orders": [
+      {
+        "order": [
+          "impression",
+          "click",
+          "conversion"
+        ],
+        "name": "icv",
+        "steps": [
+          {
+            "input": {
+              "event_id": "icv-impression",
+              "impression_id": "icv-impression-1",
+              "event_type": "impression",
+              "user_id": "order-icv",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:16.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 1,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 0,
+              "conversion": 0
+            },
+            "features": {
+              "user_id": "order-icv",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 0,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.660525+00:00",
+              "found": true,
+              "smoothed_ctr": 0.09090909090909091,
+              "event_age_seconds": 303.589331
+            }
+          },
+          {
+            "input": {
+              "event_id": "icv-click",
+              "impression_id": "icv-impression-1",
+              "event_type": "click",
+              "user_id": "order-icv",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:17.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 2,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 1,
+              "conversion": 0
+            },
+            "features": {
+              "user_id": "order-icv",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 1,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:17.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.661528+00:00",
+              "found": true,
+              "smoothed_ctr": 0.18181818181818182,
+              "event_age_seconds": 302.590327
+            }
+          },
+          {
+            "input": {
+              "event_id": "icv-conversion",
+              "impression_id": "icv-impression-1",
+              "event_type": "conversion",
+              "user_id": "order-icv",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:18.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 3,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 1,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-icv",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 1,
+              "conversions": 1,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.662524+00:00",
+              "found": true,
+              "smoothed_ctr": 0.18181818181818182,
+              "event_age_seconds": 301.591324
+            }
+          }
+        ]
+      },
+      {
+        "order": [
+          "impression",
+          "conversion",
+          "click"
+        ],
+        "name": "ivc",
+        "steps": [
+          {
+            "input": {
+              "event_id": "ivc-impression",
+              "impression_id": "ivc-impression-1",
+              "event_type": "impression",
+              "user_id": "order-ivc",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:16.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 4,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 0,
+              "conversion": 0
+            },
+            "features": {
+              "user_id": "order-ivc",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 0,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.663521+00:00",
+              "found": true,
+              "smoothed_ctr": 0.09090909090909091,
+              "event_age_seconds": 303.592332
+            }
+          },
+          {
+            "input": {
+              "event_id": "ivc-conversion",
+              "impression_id": "ivc-impression-1",
+              "event_type": "conversion",
+              "user_id": "order-ivc",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:18.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 5,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 0,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-ivc",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 0,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.665526+00:00",
+              "found": true,
+              "smoothed_ctr": 0.09090909090909091,
+              "event_age_seconds": 301.596503
+            }
+          },
+          {
+            "input": {
+              "event_id": "ivc-click",
+              "impression_id": "ivc-impression-1",
+              "event_type": "click",
+              "user_id": "order-ivc",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:17.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 6,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 1,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-ivc",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 1,
+              "conversions": 1,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.669707+00:00",
+              "found": true,
+              "smoothed_ctr": 0.18181818181818182,
+              "event_age_seconds": 301.598515
+            }
+          }
+        ]
+      },
+      {
+        "order": [
+          "click",
+          "impression",
+          "conversion"
+        ],
+        "name": "civ",
+        "steps": [
+          {
+            "input": {
+              "event_id": "civ-click",
+              "impression_id": "civ-impression-1",
+              "event_type": "click",
+              "user_id": "order-civ",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:17.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 7,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 0,
+              "click": 1,
+              "conversion": 0
+            },
+            "features": {
+              "user_id": "order-civ",
+              "ad_id": "ad-035871",
+              "impressions": 0,
+              "clicks": 0,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:17.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.670712+00:00",
+              "found": true,
+              "smoothed_ctr": 0.1,
+              "event_age_seconds": 302.599813
+            }
+          },
+          {
+            "input": {
+              "event_id": "civ-impression",
+              "impression_id": "civ-impression-1",
+              "event_type": "impression",
+              "user_id": "order-civ",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:16.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 8,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 1,
+              "conversion": 0
+            },
+            "features": {
+              "user_id": "order-civ",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 1,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:17.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.672010+00:00",
+              "found": true,
+              "smoothed_ctr": 0.18181818181818182,
+              "event_age_seconds": 302.600842
+            }
+          },
+          {
+            "input": {
+              "event_id": "civ-conversion",
+              "impression_id": "civ-impression-1",
+              "event_type": "conversion",
+              "user_id": "order-civ",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:18.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 9,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 1,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-civ",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 1,
+              "conversions": 1,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.674039+00:00",
+              "found": true,
+              "smoothed_ctr": 0.18181818181818182,
+              "event_age_seconds": 301.602841
+            }
+          }
+        ]
+      },
+      {
+        "order": [
+          "click",
+          "conversion",
+          "impression"
+        ],
+        "name": "cvi",
+        "steps": [
+          {
+            "input": {
+              "event_id": "cvi-click",
+              "impression_id": "cvi-impression-1",
+              "event_type": "click",
+              "user_id": "order-cvi",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:17.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 10,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 0,
+              "click": 1,
+              "conversion": 0
+            },
+            "features": {
+              "user_id": "order-cvi",
+              "ad_id": "ad-035871",
+              "impressions": 0,
+              "clicks": 0,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:17.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.676035+00:00",
+              "found": true,
+              "smoothed_ctr": 0.1,
+              "event_age_seconds": 302.603838
+            }
+          },
+          {
+            "input": {
+              "event_id": "cvi-conversion",
+              "impression_id": "cvi-impression-1",
+              "event_type": "conversion",
+              "user_id": "order-cvi",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:18.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 11,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 0,
+              "click": 1,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-cvi",
+              "ad_id": "ad-035871",
+              "impressions": 0,
+              "clicks": 0,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.677039+00:00",
+              "found": true,
+              "smoothed_ctr": 0.1,
+              "event_age_seconds": 301.604842
+            }
+          },
+          {
+            "input": {
+              "event_id": "cvi-impression",
+              "impression_id": "cvi-impression-1",
+              "event_type": "impression",
+              "user_id": "order-cvi",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:16.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 12,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 1,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-cvi",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 1,
+              "conversions": 1,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.678041+00:00",
+              "found": true,
+              "smoothed_ctr": 0.18181818181818182,
+              "event_age_seconds": 301.610834
+            }
+          }
+        ]
+      },
+      {
+        "order": [
+          "conversion",
+          "impression",
+          "click"
+        ],
+        "name": "vic",
+        "steps": [
+          {
+            "input": {
+              "event_id": "vic-conversion",
+              "impression_id": "vic-impression-1",
+              "event_type": "conversion",
+              "user_id": "order-vic",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:18.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 13,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 0,
+              "click": 0,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-vic",
+              "ad_id": "ad-035871",
+              "impressions": 0,
+              "clicks": 0,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.688033+00:00",
+              "found": true,
+              "smoothed_ctr": 0.1,
+              "event_age_seconds": 301.617837
+            }
+          },
+          {
+            "input": {
+              "event_id": "vic-impression",
+              "impression_id": "vic-impression-1",
+              "event_type": "impression",
+              "user_id": "order-vic",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:16.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 14,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 0,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-vic",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 0,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.695033+00:00",
+              "found": true,
+              "smoothed_ctr": 0.09090909090909091,
+              "event_age_seconds": 301.622836
+            }
+          },
+          {
+            "input": {
+              "event_id": "vic-click",
+              "impression_id": "vic-impression-1",
+              "event_type": "click",
+              "user_id": "order-vic",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:17.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 15,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 1,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-vic",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 1,
+              "conversions": 1,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.696034+00:00",
+              "found": true,
+              "smoothed_ctr": 0.18181818181818182,
+              "event_age_seconds": 301.625836
+            }
+          }
+        ]
+      },
+      {
+        "order": [
+          "conversion",
+          "click",
+          "impression"
+        ],
+        "name": "vci",
+        "steps": [
+          {
+            "input": {
+              "event_id": "vci-conversion",
+              "impression_id": "vci-impression-1",
+              "event_type": "conversion",
+              "user_id": "order-vci",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:18.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 16,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 0,
+              "click": 0,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-vci",
+              "ad_id": "ad-035871",
+              "impressions": 0,
+              "clicks": 0,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.699031+00:00",
+              "found": true,
+              "smoothed_ctr": 0.1,
+              "event_age_seconds": 301.631645
+            }
+          },
+          {
+            "input": {
+              "event_id": "vci-click",
+              "impression_id": "vci-impression-1",
+              "event_type": "click",
+              "user_id": "order-vci",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:17.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 17,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 0,
+              "click": 1,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-vci",
+              "ad_id": "ad-035871",
+              "impressions": 0,
+              "clicks": 0,
+              "conversions": 0,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.704830+00:00",
+              "found": true,
+              "smoothed_ctr": 0.1,
+              "event_age_seconds": 301.633637
+            }
+          },
+          {
+            "input": {
+              "event_id": "vci-impression",
+              "impression_id": "vci-impression-1",
+              "event_type": "impression",
+              "user_id": "order-vci",
+              "ad_id": "ad-035871",
+              "event_time": "2026-10-10T02:15:16.072197+00:00",
+              "schema_version": 1
+            },
+            "consumer": {
+              "read": 1,
+              "applied": 1,
+              "offset": 18,
+              "backlog": 0
+            },
+            "seen_flags": {
+              "impression": 1,
+              "click": 1,
+              "conversion": 1
+            },
+            "features": {
+              "user_id": "order-vci",
+              "ad_id": "ad-035871",
+              "impressions": 1,
+              "clicks": 1,
+              "conversions": 1,
+              "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+              "materialized_at": "2026-10-10T02:20:19.709833+00:00",
+              "found": true,
+              "smoothed_ctr": 0.18181818181818182,
+              "event_age_seconds": 301.643636
+            }
+          }
+        ]
+      }
+    ],
+    "new_ids_same_stages": {
+      "events": [
+        {
+          "event_id": "new-id-icv-impression",
+          "impression_id": "icv-impression-1",
+          "event_type": "impression",
+          "user_id": "order-icv",
+          "ad_id": "ad-035871",
+          "event_time": "2026-10-10T02:15:16.072197+00:00",
+          "schema_version": 1
+        },
+        {
+          "event_id": "new-id-icv-click",
+          "impression_id": "icv-impression-1",
+          "event_type": "click",
+          "user_id": "order-icv",
+          "ad_id": "ad-035871",
+          "event_time": "2026-10-10T02:15:17.072197+00:00",
+          "schema_version": 1
+        },
+        {
+          "event_id": "new-id-icv-conversion",
+          "impression_id": "icv-impression-1",
+          "event_type": "conversion",
+          "user_id": "order-icv",
+          "ad_id": "ad-035871",
+          "event_time": "2026-10-10T02:15:18.072197+00:00",
+          "schema_version": 1
+        }
+      ],
+      "inserted": 3,
+      "consumer": {
+        "read": 3,
+        "applied": 3,
+        "offset": 21,
+        "backlog": 0
+      },
+      "before": {
+        "user_id": "order-icv",
+        "ad_id": "ad-035871",
+        "impressions": 1,
+        "clicks": 1,
+        "conversions": 1,
+        "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+        "materialized_at": "2026-10-10T02:20:19.662524+00:00",
+        "found": true,
+        "smoothed_ctr": 0.18181818181818182,
+        "event_age_seconds": 301.643636
+      },
+      "after": {
+        "user_id": "order-icv",
+        "ad_id": "ad-035871",
+        "impressions": 1,
+        "clicks": 1,
+        "conversions": 1,
+        "latest_event_time": "2026-10-10T02:15:18.072197+00:00",
+        "materialized_at": "2026-10-10T02:20:19.717837+00:00",
+        "found": true,
+        "smoothed_ctr": 0.18181818181818182,
+        "event_age_seconds": 301.650652
+      }
+    }
+  },
+  "failure_cases": {
+    "append_conflict": {
+      "inputs": [
+        {
+          "event_id": "would-be-new",
+          "impression_id": "would-be-new",
+          "event_type": "impression",
+          "user_id": "user-0",
+          "ad_id": "ad-035871",
+          "event_time": "2026-10-10T02:15:16.072197+00:00",
+          "schema_version": 1
+        },
+        {
+          "event_id": "safe-impression",
+          "impression_id": "safe-1",
+          "event_type": "impression",
+          "user_id": "user-0",
+          "ad_id": "different-ad",
+          "event_time": "2026-10-10T02:15:16.072197+00:00",
+          "schema_version": 1
+        }
+      ],
+      "error": "Conflicting payload for event ID safe-impression",
+      "processed_replay_error": "Conflicting replay for event ID safe-impression",
+      "before": {
+        "features": {
+          "user_id": "user-0",
+          "ad_id": "ad-035871",
+          "impressions": 1,
+          "clicks": 0,
+          "conversions": 0,
+          "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+          "materialized_at": "2026-10-10T02:20:19.745979+00:00",
+          "found": true,
+          "smoothed_ctr": 0.09090909090909091,
+          "event_age_seconds": 303.674782
+        },
+        "rows": {
+          "event_log": 1,
+          "consumer_offsets": 1,
+          "processed_events": 1,
+          "impression_state": 1,
+          "online_features": 1
+        },
+        "offsets": {
+          "online-features-v1": 1
+        }
+      },
+      "after": {
+        "features": {
+          "user_id": "user-0",
+          "ad_id": "ad-035871",
+          "impressions": 1,
+          "clicks": 0,
+          "conversions": 0,
+          "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+          "materialized_at": "2026-10-10T02:20:19.745979+00:00",
+          "found": true,
+          "smoothed_ctr": 0.09090909090909091,
+          "event_age_seconds": 303.675783
+        },
+        "rows": {
+          "event_log": 1,
+          "consumer_offsets": 1,
+          "processed_events": 1,
+          "impression_state": 1,
+          "online_features": 1
+        },
+        "offsets": {
+          "online-features-v1": 1
+        }
+      }
+    },
+    "poison_identity": {
+      "events": [
+        {
+          "event_id": "safe-impression",
+          "impression_id": "safe-1",
+          "event_type": "impression",
+          "user_id": "user-0",
+          "ad_id": "ad-035871",
+          "event_time": "2026-10-10T02:15:16.072197+00:00",
+          "schema_version": 1
+        },
+        {
+          "event_id": "safe-click",
+          "impression_id": "safe-1",
+          "event_type": "click",
+          "user_id": "user-0",
+          "ad_id": "ad-035871",
+          "event_time": "2026-10-10T02:15:16.072197+00:00",
+          "schema_version": 1
+        },
+        {
+          "event_id": "poison-identity",
+          "impression_id": "safe-1",
+          "event_type": "conversion",
+          "user_id": "other",
+          "ad_id": "ad-035871",
+          "event_time": "2026-10-10T02:15:16.072197+00:00",
+          "schema_version": 1
+        }
+      ],
+      "errors_on_two_attempts": [
+        "Impression identity changed: safe-1",
+        "Impression identity changed: safe-1"
+      ],
+      "before": {
+        "features": {
+          "user_id": "user-0",
+          "ad_id": "ad-035871",
+          "impressions": 1,
+          "clicks": 0,
+          "conversions": 0,
+          "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+          "materialized_at": "2026-10-10T02:20:19.760985+00:00",
+          "found": true,
+          "smoothed_ctr": 0.09090909090909091,
+          "event_age_seconds": 303.690078
+        },
+        "rows": {
+          "event_log": 3,
+          "consumer_offsets": 1,
+          "processed_events": 1,
+          "impression_state": 1,
+          "online_features": 1
+        },
+        "offsets": {
+          "online-features-v1": 1
+        }
+      },
+      "after": {
+        "features": {
+          "user_id": "user-0",
+          "ad_id": "ad-035871",
+          "impressions": 1,
+          "clicks": 0,
+          "conversions": 0,
+          "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+          "materialized_at": "2026-10-10T02:20:19.760985+00:00",
+          "found": true,
+          "smoothed_ctr": 0.09090909090909091,
+          "event_age_seconds": 303.690078
+        },
+        "rows": {
+          "event_log": 3,
+          "consumer_offsets": 1,
+          "processed_events": 1,
+          "impression_state": 1,
+          "online_features": 1
+        },
+        "offsets": {
+          "online-features-v1": 1
+        }
+      },
+      "backlog": 2,
+      "status": "INTENTIONALLY BLOCKED in this isolated database; not silently skipped"
+    },
+    "abrupt_exit": {
+      "exit_code": 73,
+      "failpoint": "os._exit(73) after uncommitted impression, before click and offset commit",
+      "before": {
+        "features": {
+          "found": false,
+          "user_id": "user-0",
+          "ad_id": "ad-035871",
+          "impressions": 0,
+          "clicks": 0,
+          "conversions": 0,
+          "smoothed_ctr": 0.1,
+          "prior": "Beta(1,9), explicit cold-start prior",
+          "event_age_seconds": null
+        },
+        "rows": {
+          "event_log": 2,
+          "consumer_offsets": 0,
+          "processed_events": 0,
+          "impression_state": 0,
+          "online_features": 0
+        },
+        "offsets": {}
+      },
+      "after_exit": {
+        "features": {
+          "found": false,
+          "user_id": "user-0",
+          "ad_id": "ad-035871",
+          "impressions": 0,
+          "clicks": 0,
+          "conversions": 0,
+          "smoothed_ctr": 0.1,
+          "prior": "Beta(1,9), explicit cold-start prior",
+          "event_age_seconds": null
+        },
+        "rows": {
+          "event_log": 2,
+          "consumer_offsets": 0,
+          "processed_events": 0,
+          "impression_state": 0,
+          "online_features": 0
+        },
+        "offsets": {}
+      },
+      "recovery_consumer": {
+        "read": 2,
+        "applied": 2,
+        "offset": 2,
+        "backlog": 0
+      },
+      "after_recovery": {
+        "features": {
+          "user_id": "user-0",
+          "ad_id": "ad-035871",
+          "impressions": 1,
+          "clicks": 1,
+          "conversions": 0,
+          "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+          "materialized_at": "2026-10-10T02:20:20.163296+00:00",
+          "found": true,
+          "smoothed_ctr": 0.18181818181818182,
+          "event_age_seconds": 304.10297
+        },
+        "rows": {
+          "event_log": 2,
+          "consumer_offsets": 1,
+          "processed_events": 2,
+          "impression_state": 1,
+          "online_features": 1
+        },
+        "offsets": {
+          "online-features-v1": 2
+        }
+      }
+    },
+    "invalid_inputs": {
+      "empty-id": "Event, impression, user and ad IDs cannot be empty",
+      "unsupported-type": "Unsupported event schema/type",
+      "schema-version-2": "Unsupported event schema/type",
+      "timezone-missing": "Event timestamps require an explicit timezone"
+    }
+  },
+  "database_integrity": {
+    "conflicts.sqlite": "ok",
+    "crash.sqlite": "ok",
+    "feedback.sqlite": "ok",
+    "ordering.sqlite": "ok",
+    "poison.sqlite": "ok",
+    "rebuild.sqlite": "ok"
+  },
+  "prior_model_unchanged": true,
+  "prior_auction_unchanged": true,
+  "sha256": {
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\run_cpu_feedback.py": "b3e559e3ddeb7317bf976d6bad07dea399e59cef3023e056b77d2f35d0d2ccbc",
+    "C:\\Users\\kkashanjat\\ADTECH\\src\\adtech_lab\\feedback.py": "9a0e2cf09eb7212684713a5c8cfd16d1153d41ccdb55bbc5b7e2226f5045008c",
+    "C:\\Users\\kkashanjat\\ADTECH\\src\\adtech_lab\\cli.py": "17067d90251cb27c3134d0865da89f49a54841b2a2fd1550104a180b6aceaa6a",
+    "C:\\Users\\kkashanjat\\ADTECH\\src\\adtech_lab\\kafka.py": "41bbf8f61fd5fb93ce73aa621ace6c82404d9b59a92c8cddd016c91cc41db901",
+    "C:\\Users\\kkashanjat\\ADTECH\\src\\adtech_lab\\common.py": "8734b38e71e6e02a9d0a825b2092cecc2c756f846e365cadec136d3721766ad5",
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab4-cpu-office-20261009\\second-price.json": "4e2401c3c1c681d7ca3fd5bac85b5e1a38050ca501df779d719bbff1dd51a25c",
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab5-cpu-office-20261009\\checkpoint\\ctr_mlp_cpu.pt": "c8c7bfc3701f6bd4317ed44cbeac0707d80b1c7d0c3d3cde1ccf28bdedf77cbb",
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\conflicts.sqlite": "2cdb18231246622b3f8215949f89a9996f587cd08752677620afa602556fc0aa",
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\crash.sqlite": "35d2f72dcb207da4910fc4ddb397f90660b6f8490be39f8327caa964bb1f6ede",
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\feedback.sqlite": "e56011022c2e9354e09fa4b9f5f0c043b32494bb4495d246dc56ee2a09d0d907",
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\ordering.sqlite": "1059cc2e237886c6e8c1e1ab480533c0ef63a6949c7f286b126e4f127f160c28",
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\poison.sqlite": "711cfef9cf9a4ce1d91cd42fd27fab6c75e8999aca5e2a955b5dac3fdfa99b18",
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab6-cpu-office-20261009\\rebuild.sqlite": "6e43fb729ea9eb574e458f6ad3db81c59c4d3e08dfd83360090feb232ac855b5"
+  }
+}

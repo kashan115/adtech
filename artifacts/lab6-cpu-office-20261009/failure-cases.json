@@ -1,0 +1,241 @@
+{
+  "append_conflict": {
+    "inputs": [
+      {
+        "event_id": "would-be-new",
+        "impression_id": "would-be-new",
+        "event_type": "impression",
+        "user_id": "user-0",
+        "ad_id": "ad-035871",
+        "event_time": "2026-10-10T02:15:16.072197+00:00",
+        "schema_version": 1
+      },
+      {
+        "event_id": "safe-impression",
+        "impression_id": "safe-1",
+        "event_type": "impression",
+        "user_id": "user-0",
+        "ad_id": "different-ad",
+        "event_time": "2026-10-10T02:15:16.072197+00:00",
+        "schema_version": 1
+      }
+    ],
+    "error": "Conflicting payload for event ID safe-impression",
+    "processed_replay_error": "Conflicting replay for event ID safe-impression",
+    "before": {
+      "features": {
+        "user_id": "user-0",
+        "ad_id": "ad-035871",
+        "impressions": 1,
+        "clicks": 0,
+        "conversions": 0,
+        "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+        "materialized_at": "2026-10-10T02:20:19.745979+00:00",
+        "found": true,
+        "smoothed_ctr": 0.09090909090909091,
+        "event_age_seconds": 303.674782
+      },
+      "rows": {
+        "event_log": 1,
+        "consumer_offsets": 1,
+        "processed_events": 1,
+        "impression_state": 1,
+        "online_features": 1
+      },
+      "offsets": {
+        "online-features-v1": 1
+      }
+    },
+    "after": {
+      "features": {
+        "user_id": "user-0",
+        "ad_id": "ad-035871",
+        "impressions": 1,
+        "clicks": 0,
+        "conversions": 0,
+        "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+        "materialized_at": "2026-10-10T02:20:19.745979+00:00",
+        "found": true,
+        "smoothed_ctr": 0.09090909090909091,
+        "event_age_seconds": 303.675783
+      },
+      "rows": {
+        "event_log": 1,
+        "consumer_offsets": 1,
+        "processed_events": 1,
+        "impression_state": 1,
+        "online_features": 1
+      },
+      "offsets": {
+        "online-features-v1": 1
+      }
+    }
+  },
+  "poison_identity": {
+    "events": [
+      {
+        "event_id": "safe-impression",
+        "impression_id": "safe-1",
+        "event_type": "impression",
+        "user_id": "user-0",
+        "ad_id": "ad-035871",
+        "event_time": "2026-10-10T02:15:16.072197+00:00",
+        "schema_version": 1
+      },
+      {
+        "event_id": "safe-click",
+        "impression_id": "safe-1",
+        "event_type": "click",
+        "user_id": "user-0",
+        "ad_id": "ad-035871",
+        "event_time": "2026-10-10T02:15:16.072197+00:00",
+        "schema_version": 1
+      },
+      {
+        "event_id": "poison-identity",
+        "impression_id": "safe-1",
+        "event_type": "conversion",
+        "user_id": "other",
+        "ad_id": "ad-035871",
+        "event_time": "2026-10-10T02:15:16.072197+00:00",
+        "schema_version": 1
+      }
+    ],
+    "errors_on_two_attempts": [
+      "Impression identity changed: safe-1",
+      "Impression identity changed: safe-1"
+    ],
+    "before": {
+      "features": {
+        "user_id": "user-0",
+        "ad_id": "ad-035871",
+        "impressions": 1,
+        "clicks": 0,
+        "conversions": 0,
+        "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+        "materialized_at": "2026-10-10T02:20:19.760985+00:00",
+        "found": true,
+        "smoothed_ctr": 0.09090909090909091,
+        "event_age_seconds": 303.690078
+      },
+      "rows": {
+        "event_log": 3,
+        "consumer_offsets": 1,
+        "processed_events": 1,
+        "impression_state": 1,
+        "online_features": 1
+      },
+      "offsets": {
+        "online-features-v1": 1
+      }
+    },
+    "after": {
+      "features": {
+        "user_id": "user-0",
+        "ad_id": "ad-035871",
+        "impressions": 1,
+        "clicks": 0,
+        "conversions": 0,
+        "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+        "materialized_at": "2026-10-10T02:20:19.760985+00:00",
+        "found": true,
+        "smoothed_ctr": 0.09090909090909091,
+        "event_age_seconds": 303.690078
+      },
+      "rows": {
+        "event_log": 3,
+        "consumer_offsets": 1,
+        "processed_events": 1,
+        "impression_state": 1,
+        "online_features": 1
+      },
+      "offsets": {
+        "online-features-v1": 1
+      }
+    },
+    "backlog": 2,
+    "status": "INTENTIONALLY BLOCKED in this isolated database; not silently skipped"
+  },
+  "abrupt_exit": {
+    "exit_code": 73,
+    "failpoint": "os._exit(73) after uncommitted impression, before click and offset commit",
+    "before": {
+      "features": {
+        "found": false,
+        "user_id": "user-0",
+        "ad_id": "ad-035871",
+        "impressions": 0,
+        "clicks": 0,
+        "conversions": 0,
+        "smoothed_ctr": 0.1,
+        "prior": "Beta(1,9), explicit cold-start prior",
+        "event_age_seconds": null
+      },
+      "rows": {
+        "event_log": 2,
+        "consumer_offsets": 0,
+        "processed_events": 0,
+        "impression_state": 0,
+        "online_features": 0
+      },
+      "offsets": {}
+    },
+    "after_exit": {
+      "features": {
+        "found": false,
+        "user_id": "user-0",
+        "ad_id": "ad-035871",
+        "impressions": 0,
+        "clicks": 0,
+        "conversions": 0,
+        "smoothed_ctr": 0.1,
+        "prior": "Beta(1,9), explicit cold-start prior",
+        "event_age_seconds": null
+      },
+      "rows": {
+        "event_log": 2,
+        "consumer_offsets": 0,
+        "processed_events": 0,
+        "impression_state": 0,
+        "online_features": 0
+      },
+      "offsets": {}
+    },
+    "recovery_consumer": {
+      "read": 2,
+      "applied": 2,
+      "offset": 2,
+      "backlog": 0
+    },
+    "after_recovery": {
+      "features": {
+        "user_id": "user-0",
+        "ad_id": "ad-035871",
+        "impressions": 1,
+        "clicks": 1,
+        "conversions": 0,
+        "latest_event_time": "2026-10-10T02:15:16.072197+00:00",
+        "materialized_at": "2026-10-10T02:20:20.163296+00:00",
+        "found": true,
+        "smoothed_ctr": 0.18181818181818182,
+        "event_age_seconds": 304.10297
+      },
+      "rows": {
+        "event_log": 2,
+        "consumer_offsets": 1,
+        "processed_events": 2,
+        "impression_state": 1,
+        "online_features": 1
+      },
+      "offsets": {
+        "online-features-v1": 2
+      }
+    }
+  },
+  "invalid_inputs": {
+    "empty-id": "Event, impression, user and ad IDs cannot be empty",
+    "unsupported-type": "Unsupported event schema/type",
+    "schema-version-2": "Unsupported event schema/type",
+    "timezone-missing": "Event timestamps require an explicit timezone"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "user_id": "user-000000",
+  "ranking_population": 100,
+  "auction_run": false,
+  "ad_id": "ad-078834",
+  "retrieval_position": 1,
+  "retrieval_similarity": 0.6152300834655762,
+  "p_ctr": 0.14283758401870728,
+  "p_cvr_given_click": 0.12508341670036316,
+  "p_conversion_per_impression": 0.017866613042285096,
+  "billing": "cpc",
+  "bid_usd": 2.778881529842299,
+  "expected_cpm_usd": 396.9287239968832,
+  "advertiser_value_per_impression_usd": 0.893330667167902,
+  "ineligibility_reasons_US": [],
+  "rank_retrieval": 1,
+  "rank_ctr": 63,
+  "rank_seller": 22,
+  "rank_advertiser": 47,
+  "conversion_value_usd": 50.0
+}

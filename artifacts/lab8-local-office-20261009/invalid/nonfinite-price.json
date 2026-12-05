@@ -1,0 +1,31 @@
+{
+  "scenario": "nonfinite-price",
+  "argv": [
+    "C:\\Users\\kkashanjat\\ADTECH\\.venv\\Scripts\\python.exe",
+    "-m",
+    "adtech_lab",
+    "capacity",
+    "--target-qps",
+    "10000",
+    "--qps-per-gpu",
+    "2000",
+    "--headroom",
+    "0.7",
+    "--failures",
+    "1",
+    "--gpu-hourly-cost",
+    "3",
+    "--other-hourly-cost",
+    "5",
+    "--successful-qps",
+    "10000",
+    "--output",
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab8-local-office-20261009\\invalid\\nonfinite-price-capacity.json",
+    "--gpu-hourly-cost",
+    "nan"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "Error: gpu_hourly_cost must be finite and non-negative\n",
+  "report_created": false
+}

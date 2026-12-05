@@ -1,0 +1,45 @@
+{
+  "transport": "sqlite",
+  "first_consume": {
+    "read": 12,
+    "applied": 12,
+    "offset": 12,
+    "backlog": 23
+  },
+  "remaining_consume": {
+    "read": 23,
+    "applied": 23,
+    "offset": 35,
+    "backlog": 0
+  },
+  "audit_replay": {
+    "read": 35,
+    "applied": 0,
+    "offset": 35,
+    "backlog": 0
+  },
+  "exact_append_replay_inserted": 0,
+  "primary_reconsume": {
+    "read": 0,
+    "applied": 0,
+    "offset": 35,
+    "backlog": 0
+  },
+  "durable_counters": {
+    "impressions": 30,
+    "clicks": 5,
+    "conversions": 0
+  },
+  "smoothed_ctr": 0.15,
+  "tables": {
+    "event_log": 35,
+    "processed_events": 35,
+    "impression_state": 30,
+    "online_features": 1
+  },
+  "offsets": {
+    "online-features-v1": 35,
+    "replay-audit-20261009": 35
+  },
+  "feature_unchanged_after_replay": true
+}

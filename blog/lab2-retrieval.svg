@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="384" viewBox="0 0 1200 384" role="img" aria-labelledby="title desc">
+  <title id="title">Lab 2: turn real feature rows into a traceable candidate shortlist</title>
+  <desc id="desc">Use the same CPU-trained MLP to encode 100,000 source rows into normalized 64-dimensional vectors on CPU or CUDA. Search with CPU FAISS flat and HNSW indexes using seeded noisy row-proxy queries. Return exact source-row identities for 100 candidates. Recall compares approximate search with exact search, not real-ad relevance.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#7d8996"/></marker>
+    <style>text{font-family:'Segoe UI',Arial,sans-serif;fill:#172131}.heading{font-size:23px;font-weight:700}.node{font-size:21px;font-weight:700}.body{font-size:18px}.note{font-size:17px;fill:#4b5969}.badge{font-size:15px;fill:#514581}.arrow{fill:none;stroke:#7d8996;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="382" rx="12" fill="#f6f8fb" stroke="#dce2e9"/>
+  <text class="heading" x="24" y="38">LAB 2 - FIND THE SHORTLIST BEFORE SCORING IT</text>
+  <g class="step" text-anchor="middle">
+    <rect x="20" y="84" width="260" height="143" rx="9" fill="#e8ebf0" stroke="#cdd4dd"/>
+    <text class="node" x="150" y="123">Real feature rows</text>
+    <text class="body" x="150" y="159">100K source-row proxies</text>
+    <text class="body" x="150" y="188">Not identified ads or users</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="320" y="84" width="260" height="143" rx="9" fill="#d3efed" stroke="#afe0dd"/>
+    <text class="node" x="450" y="123">MLP representations</text>
+    <text class="body" x="450" y="159">Same CPU-trained weights</text>
+    <text class="body" x="450" y="188">Normalize 64-D row vectors</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="620" y="84" width="260" height="143" rx="9" fill="#d5e6fc" stroke="#afcff9"/>
+    <text class="node" x="750" y="123">CPU FAISS search</text>
+    <text class="body" x="750" y="159">Exact flat vs HNSW</text>
+    <text class="body" x="750" y="188">10K noisy proxy queries</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="920" y="84" width="260" height="143" rx="9" fill="#fbe9d2" stroke="#ecd5b4"/>
+    <text class="node" x="1050" y="123">100 candidate IDs</text>
+    <text class="body" x="1050" y="159">Preserve exact row identity</text>
+    <text class="body" x="1050" y="188">Pass those rows to ranking</text>
+  </g>
+  <path class="arrow" d="M281 155 H314"/>
+  <path class="arrow" d="M581 155 H614"/>
+  <path class="arrow" d="M881 155 H914"/>
+  <rect x="320" y="240" width="260" height="31" rx="10" fill="#e3dbfa"/>
+  <text class="badge" x="450" y="261" text-anchor="middle">CPU or CUDA encoding</text>
+  <text class="note" x="750" y="261" text-anchor="middle">Search stays on CPU</text>
+  <rect x="20" y="294" width="1160" height="69" rx="9" fill="#fff" stroke="#dce2e9"/>
+  <text class="body" x="42" y="322" font-weight="700">Search agreement is not click relevance.</text>
+  <text class="note" x="42" y="348">Recall@100 measures overlap with exact neighbors. This MLP is not a trained user/ad two-tower retrieval model.</text>
+</svg>

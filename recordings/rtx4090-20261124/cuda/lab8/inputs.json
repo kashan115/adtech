@@ -1,0 +1,26 @@
+{
+  "observed_one_worker": {
+    "device": "cuda",
+    "slo_goodput_requests_per_second": 79.96292811981738,
+    "offered_rate": 80,
+    "fraction_offered_within_100ms": 1.0,
+    "met_99_percent_target": true,
+    "request_unit": "one HTTP request containing one candidate row"
+  },
+  "sample_click_rate": 0.23525,
+  "target_requests_per_second": 1000,
+  "usable_fraction": 0.7,
+  "reserved_replicas": 1,
+  "assumed_worker_hourly_usd": 0.1,
+  "assumed_other_hourly_usd": 5,
+  "hypothetical_gpu_inputs": {
+    "target_qps": 10000,
+    "qps_per_gpu": 2000,
+    "usable_fraction": 0.7,
+    "reserve_gpus": 1,
+    "hourly_usd_per_gpu": 3,
+    "other_hourly_usd": 5,
+    "average_qps": 10000
+  },
+  "boundary": "Calculator inputs are assumptions, not cloud measurements."
+}

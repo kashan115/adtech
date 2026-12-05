@@ -1,0 +1,78 @@
+[
+  {
+    "case": "empty-batch",
+    "status_code": 422,
+    "errors": [
+      {
+        "type": "too_short",
+        "loc": [
+          "body",
+          "records"
+        ],
+        "msg": "List should have at least 1 item after validation, not 0"
+      }
+    ]
+  },
+  {
+    "case": "batch-65",
+    "status_code": 422,
+    "errors": [
+      {
+        "type": "too_long",
+        "loc": [
+          "body",
+          "records"
+        ],
+        "msg": "List should have at most 64 items after validation, not 65"
+      }
+    ]
+  },
+  {
+    "case": "dense-12",
+    "status_code": 422,
+    "errors": [
+      {
+        "type": "too_short",
+        "loc": [
+          "body",
+          "records",
+          0,
+          "dense"
+        ],
+        "msg": "List should have at least 13 items after validation, not 12"
+      }
+    ]
+  },
+  {
+    "case": "categorical-25",
+    "status_code": 422,
+    "errors": [
+      {
+        "type": "too_short",
+        "loc": [
+          "body",
+          "records",
+          0,
+          "categorical"
+        ],
+        "msg": "List should have at least 26 items after validation, not 25"
+      }
+    ]
+  },
+  {
+    "case": "unknown-record-field",
+    "status_code": 422,
+    "errors": [
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "body",
+          "records",
+          0,
+          "ad_id"
+        ],
+        "msg": "Extra inputs are not permitted"
+      }
+    ]
+  }
+]

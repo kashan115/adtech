@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="384" viewBox="0 0 1200 384" role="img" aria-labelledby="title desc">
+  <title id="title">Lab 6: replay historical click events without double counting</title>
+  <desc id="desc">Wrap 20,000 held-out historical impressions and their 4,705 observed clicks in generated event identities and replay timestamps. Append to a durable SQLite log, deduplicate event IDs, consume in reverse delivery order and reconcile lifecycle facts. Verify counters, duplicate appends and replay safety. Feedback does not retrain the CTR model or measure clicks caused by the toy auction.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#7d8996"/></marker>
+    <style>text{font-family:'Segoe UI',Arial,sans-serif;fill:#172131}.heading{font-size:23px;font-weight:700}.node{font-size:21px;font-weight:700}.body{font-size:18px}.note{font-size:17px;fill:#4b5969}.arrow{fill:none;stroke:#7d8996;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="382" rx="12" fill="#f6f8fb" stroke="#dce2e9"/>
+  <text class="heading" x="24" y="38">LAB 6 - REMEMBER EACH FACT ONCE, EVEN WHEN IT ARRIVES TWICE</text>
+  <g class="step" text-anchor="middle">
+    <rect x="20" y="84" width="260" height="143" rx="9" fill="#f9dfd6" stroke="#edc4b5"/>
+    <text class="node" x="150" y="123">Historical holdout</text>
+    <text class="body" x="150" y="159">20K observed impressions</text>
+    <text class="body" x="150" y="188">4,705 observed clicks</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="320" y="84" width="260" height="143" rx="9" fill="#d5e6fc" stroke="#afcff9"/>
+    <text class="node" x="450" y="123">Append events</text>
+    <text class="body" x="450" y="159">SQLite durable event log</text>
+    <text class="body" x="450" y="188">Deduplicate by event ID</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="620" y="84" width="260" height="143" rx="9" fill="#d3efed" stroke="#afe0dd"/>
+    <text class="node" x="750" y="123">Consume + reconcile</text>
+    <text class="body" x="750" y="159">Reverse delivery + replay</text>
+    <text class="body" x="750" y="188">Apply each event only once</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="920" y="84" width="260" height="143" rx="9" fill="#d9f1e8" stroke="#bae4d5"/>
+    <text class="node" x="1050" y="123">Counters + audit</text>
+    <text class="body" x="1050" y="159">Impression / click totals</text>
+    <text class="body" x="1050" y="188">Replay adds no new facts</text>
+  </g>
+  <path class="arrow" d="M281 155 H314"/>
+  <path class="arrow" d="M581 155 H614"/>
+  <path class="arrow" d="M881 155 H914"/>
+  <text class="note" x="600" y="265" text-anchor="middle">CPU + SQLite on both device paths - generated IDs and replay times, not historical identities or timestamps</text>
+  <rect x="20" y="294" width="1160" height="69" rx="9" fill="#fff" stroke="#dce2e9"/>
+  <text class="body" x="42" y="322" font-weight="700">A saved receipt and an updated balance are different things.</text>
+  <text class="note" x="42" y="348">Historical labels are not auction-caused clicks. No Kafka broker, live feature lookup or automatic retraining was added.</text>
+</svg>

@@ -1,0 +1,1516 @@
+{
+  "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+  "candidate_indices_0_based": [
+    5436,
+    21967,
+    67197,
+    83765,
+    26633,
+    73725,
+    83698,
+    12802,
+    77001,
+    58398,
+    57121,
+    23663,
+    18195,
+    19302,
+    55520,
+    65851,
+    8162,
+    96529,
+    14894,
+    49311,
+    76723,
+    53698,
+    77582,
+    49516,
+    54517,
+    61467,
+    8493,
+    30192,
+    80724,
+    71112,
+    73268,
+    30647,
+    71551,
+    22144,
+    67217,
+    32419,
+    88238,
+    60029,
+    23128,
+    50139,
+    21463,
+    78749,
+    11974,
+    17900,
+    10534,
+    66960,
+    75026,
+    91071,
+    37007,
+    40067,
+    93560,
+    19372,
+    63087,
+    81906,
+    81491,
+    43518,
+    66274,
+    18138,
+    67657,
+    1870,
+    67148,
+    59036,
+    20792,
+    63690,
+    88817,
+    64707,
+    44798,
+    53625,
+    33705,
+    28001,
+    58507,
+    30440,
+    28964,
+    53414,
+    64909,
+    31498,
+    92445,
+    30471,
+    31659,
+    44645,
+    27828,
+    37874,
+    81574,
+    14986,
+    37732,
+    71222,
+    28223,
+    37269,
+    67485,
+    6859,
+    81418,
+    88725,
+    14972,
+    15878,
+    94906,
+    3753,
+    49147,
+    57110,
+    65953,
+    43441
+  ],
+  "candidate_source_rows": {
+    "proxy-ad-005436": 5437,
+    "proxy-ad-021967": 21968,
+    "proxy-ad-067197": 67198,
+    "proxy-ad-083765": 83766,
+    "proxy-ad-026633": 26634,
+    "proxy-ad-073725": 73726,
+    "proxy-ad-083698": 83699,
+    "proxy-ad-012802": 12803,
+    "proxy-ad-077001": 77002,
+    "proxy-ad-058398": 58399,
+    "proxy-ad-057121": 57122,
+    "proxy-ad-023663": 23664,
+    "proxy-ad-018195": 18196,
+    "proxy-ad-019302": 19303,
+    "proxy-ad-055520": 55521,
+    "proxy-ad-065851": 65852,
+    "proxy-ad-008162": 8163,
+    "proxy-ad-096529": 96530,
+    "proxy-ad-014894": 14895,
+    "proxy-ad-049311": 49312,
+    "proxy-ad-076723": 76724,
+    "proxy-ad-053698": 53699,
+    "proxy-ad-077582": 77583,
+    "proxy-ad-049516": 49517,
+    "proxy-ad-054517": 54518,
+    "proxy-ad-061467": 61468,
+    "proxy-ad-008493": 8494,
+    "proxy-ad-030192": 30193,
+    "proxy-ad-080724": 80725,
+    "proxy-ad-071112": 71113,
+    "proxy-ad-073268": 73269,
+    "proxy-ad-030647": 30648,
+    "proxy-ad-071551": 71552,
+    "proxy-ad-022144": 22145,
+    "proxy-ad-067217": 67218,
+    "proxy-ad-032419": 32420,
+    "proxy-ad-088238": 88239,
+    "proxy-ad-060029": 60030,
+    "proxy-ad-023128": 23129,
+    "proxy-ad-050139": 50140,
+    "proxy-ad-021463": 21464,
+    "proxy-ad-078749": 78750,
+    "proxy-ad-011974": 11975,
+    "proxy-ad-017900": 17901,
+    "proxy-ad-010534": 10535,
+    "proxy-ad-066960": 66961,
+    "proxy-ad-075026": 75027,
+    "proxy-ad-091071": 91072,
+    "proxy-ad-037007": 37008,
+    "proxy-ad-040067": 40068,
+    "proxy-ad-093560": 93561,
+    "proxy-ad-019372": 19373,
+    "proxy-ad-063087": 63088,
+    "proxy-ad-081906": 81907,
+    "proxy-ad-081491": 81492,
+    "proxy-ad-043518": 43519,
+    "proxy-ad-066274": 66275,
+    "proxy-ad-018138": 18139,
+    "proxy-ad-067657": 67658,
+    "proxy-ad-001870": 1871,
+    "proxy-ad-067148": 67149,
+    "proxy-ad-059036": 59037,
+    "proxy-ad-020792": 20793,
+    "proxy-ad-063690": 63691,
+    "proxy-ad-088817": 88818,
+    "proxy-ad-064707": 64708,
+    "proxy-ad-044798": 44799,
+    "proxy-ad-053625": 53626,
+    "proxy-ad-033705": 33706,
+    "proxy-ad-028001": 28002,
+    "proxy-ad-058507": 58508,
+    "proxy-ad-030440": 30441,
+    "proxy-ad-028964": 28965,
+    "proxy-ad-053414": 53415,
+    "proxy-ad-064909": 64910,
+    "proxy-ad-031498": 31499,
+    "proxy-ad-092445": 92446,
+    "proxy-ad-030471": 30472,
+    "proxy-ad-031659": 31660,
+    "proxy-ad-044645": 44646,
+    "proxy-ad-027828": 27829,
+    "proxy-ad-037874": 37875,
+    "proxy-ad-081574": 81575,
+    "proxy-ad-014986": 14987,
+    "proxy-ad-037732": 37733,
+    "proxy-ad-071222": 71223,
+    "proxy-ad-028223": 28224,
+    "proxy-ad-037269": 37270,
+    "proxy-ad-067485": 67486,
+    "proxy-ad-006859": 6860,
+    "proxy-ad-081418": 81419,
+    "proxy-ad-088725": 88726,
+    "proxy-ad-014972": 14973,
+    "proxy-ad-015878": 15879,
+    "proxy-ad-094906": 94907,
+    "proxy-ad-003753": 3754,
+    "proxy-ad-049147": 49148,
+    "proxy-ad-057110": 57111,
+    "proxy-ad-065953": 65954,
+    "proxy-ad-043441": 43442
+  },
+  "simulated_ads": [
+    {
+      "ad_id": "proxy-ad-021967",
+      "bid_usd": 2.9390558790918897,
+      "billing": "cpc",
+      "quality": 0.8805698509951765,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-060029",
+      "bid_usd": 2.5206286801607547,
+      "billing": "cpc",
+      "quality": 0.6585694464113576,
+      "countries": [
+        "GB"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-055520",
+      "bid_usd": 2.412497143540064,
+      "billing": "cpc",
+      "quality": 0.8173591600002954,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-093560",
+      "bid_usd": 2.812021073280068,
+      "billing": "cpc",
+      "quality": 0.5124297456931282,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-028964",
+      "bid_usd": 2.6214012219340614,
+      "billing": "cpc",
+      "quality": 0.826293670280051,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-063087",
+      "bid_usd": 2.832558054000528,
+      "billing": "cpc",
+      "quality": 0.9021804578064854,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-030440",
+      "bid_usd": 2.790870048845445,
+      "billing": "cpc",
+      "quality": 0.7404552141500393,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 6
+    },
+    {
+      "ad_id": "proxy-ad-027828",
+      "bid_usd": 2.828090589225255,
+      "billing": "cpc",
+      "quality": 0.5598667942505614,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    {
+      "ad_id": "proxy-ad-043441",
+      "bid_usd": 2.9505119622467046,
+      "billing": "cpc",
+      "quality": 0.8057718029885348,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-081574",
+      "bid_usd": 2.7459163684038392,
+      "billing": "cpc",
+      "quality": 0.8812660735353262,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    {
+      "ad_id": "proxy-ad-071112",
+      "bid_usd": 2.812800295941993,
+      "billing": "cpc",
+      "quality": 0.7905305698501974,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 1
+    },
+    {
+      "ad_id": "proxy-ad-078749",
+      "bid_usd": 2.154153157919403,
+      "billing": "cpc",
+      "quality": 0.686828864436855,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-015878",
+      "bid_usd": 2.776595567827213,
+      "billing": "cpc",
+      "quality": 0.8281345196637451,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 1
+    },
+    {
+      "ad_id": "proxy-ad-066274",
+      "bid_usd": 1.6347422051907494,
+      "billing": "cpc",
+      "quality": 0.6239197814756791,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-064909",
+      "bid_usd": 2.651797670814735,
+      "billing": "cpc",
+      "quality": 0.5660514186507719,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-053625",
+      "bid_usd": 1.8401700898690931,
+      "billing": "cpc",
+      "quality": 0.7571114350952073,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-067217",
+      "bid_usd": 1.8850903588476235,
+      "billing": "cpc",
+      "quality": 0.5542878705677218,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 1
+    },
+    {
+      "ad_id": "proxy-ad-061467",
+      "bid_usd": 1.94804892235474,
+      "billing": "cpc",
+      "quality": 0.5883863914696159,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-053698",
+      "bid_usd": 2.075706482797221,
+      "billing": "cpc",
+      "quality": 0.6809063052766953,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-092445",
+      "bid_usd": 2.5022104402127416,
+      "billing": "cpc",
+      "quality": 0.7968410022331771,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 6
+    },
+    {
+      "ad_id": "proxy-ad-030647",
+      "bid_usd": 1.7166458270954008,
+      "billing": "cpc",
+      "quality": 0.7453534971772604,
+      "countries": [
+        "GB"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-075026",
+      "bid_usd": 2.1941466840321437,
+      "billing": "cpc",
+      "quality": 0.5609162523142656,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-081418",
+      "bid_usd": 2.6980000607693633,
+      "billing": "cpc",
+      "quality": 0.6419542189320195,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-044798",
+      "bid_usd": 2.5050647006839837,
+      "billing": "cpc",
+      "quality": 0.8897387703856645,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-001870",
+      "bid_usd": 1.211800205844839,
+      "billing": "cpc",
+      "quality": 0.5768066975960293,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 1
+    },
+    {
+      "ad_id": "proxy-ad-021463",
+      "bid_usd": 2.7269812271963123,
+      "billing": "cpc",
+      "quality": 0.9467233198489315,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-077582",
+      "bid_usd": 2.9047441613737863,
+      "billing": "cpc",
+      "quality": 0.9542903453538035,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-081491",
+      "bid_usd": 1.8269239764976337,
+      "billing": "cpc",
+      "quality": 0.8030079103500054,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-049516",
+      "bid_usd": 2.4468772599144866,
+      "billing": "cpc",
+      "quality": 0.8584450945794978,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 6
+    },
+    {
+      "ad_id": "proxy-ad-030471",
+      "bid_usd": 1.133458384597968,
+      "billing": "cpc",
+      "quality": 0.7950379476791546,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 6
+    },
+    {
+      "ad_id": "proxy-ad-008493",
+      "bid_usd": 2.298657389877342,
+      "billing": "cpc",
+      "quality": 0.7160465198875519,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-096529",
+      "bid_usd": 2.154791286817238,
+      "billing": "cpc",
+      "quality": 0.7785160761706391,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-088725",
+      "bid_usd": 2.164211840266342,
+      "billing": "cpc",
+      "quality": 0.8250625077793985,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 6
+    },
+    {
+      "ad_id": "proxy-ad-050139",
+      "bid_usd": 1.5877426500075948,
+      "billing": "cpc",
+      "quality": 0.9961877820279186,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-057121",
+      "bid_usd": 2.5119108937420047,
+      "billing": "cpc",
+      "quality": 0.6937391895150873,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-058398",
+      "bid_usd": 2.5816954901445937,
+      "billing": "cpc",
+      "quality": 0.8501325510011246,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    {
+      "ad_id": "proxy-ad-037874",
+      "bid_usd": 1.5465207519759487,
+      "billing": "cpc",
+      "quality": 0.8871607080709216,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-020792",
+      "bid_usd": 2.627829067055515,
+      "billing": "cpc",
+      "quality": 0.521737531006396,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 1
+    },
+    {
+      "ad_id": "proxy-ad-071222",
+      "bid_usd": 1.6984239103113508,
+      "billing": "cpc",
+      "quality": 0.6881797367404131,
+      "countries": [
+        "GB"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-005436",
+      "bid_usd": 2.434890121389908,
+      "billing": "cpc",
+      "quality": 0.7194392198760262,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 1
+    },
+    {
+      "ad_id": "proxy-ad-011974",
+      "bid_usd": 1.1561512898071618,
+      "billing": "cpc",
+      "quality": 0.9684065752668896,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-071551",
+      "bid_usd": 1.6837235026423845,
+      "billing": "cpc",
+      "quality": 0.6334878315459468,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-014894",
+      "bid_usd": 1.5159671536001764,
+      "billing": "cpc",
+      "quality": 0.9070101923330174,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-037732",
+      "bid_usd": 1.4582995569435246,
+      "billing": "cpc",
+      "quality": 0.864842854338689,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-032419",
+      "bid_usd": 2.3174865357172063,
+      "billing": "cpc",
+      "quality": 0.8843237459588285,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-006859",
+      "bid_usd": 2.7961047387888858,
+      "billing": "cpc",
+      "quality": 0.8906470177157579,
+      "countries": [
+        "US"
+      ],
+      "active": false,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-008162",
+      "bid_usd": 2.633507683170415,
+      "billing": "cpc",
+      "quality": 0.6169697429326704,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 6
+    },
+    {
+      "ad_id": "proxy-ad-033705",
+      "bid_usd": 1.4627237402508837,
+      "billing": "cpc",
+      "quality": 0.819781635618555,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    {
+      "ad_id": "proxy-ad-049311",
+      "bid_usd": 2.305898376491126,
+      "billing": "cpc",
+      "quality": 0.7309386151256937,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-026633",
+      "bid_usd": 2.569077929981455,
+      "billing": "cpc",
+      "quality": 0.8158321995610325,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-076723",
+      "bid_usd": 0.880780256782921,
+      "billing": "cpc",
+      "quality": 0.848160187538868,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 1
+    },
+    {
+      "ad_id": "proxy-ad-073725",
+      "bid_usd": 2.732802803305494,
+      "billing": "cpc",
+      "quality": 0.889191748536881,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 6
+    },
+    {
+      "ad_id": "proxy-ad-023663",
+      "bid_usd": 0.9997705061877709,
+      "billing": "cpc",
+      "quality": 0.5036811348755028,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-058507",
+      "bid_usd": 1.3187389110313636,
+      "billing": "cpc",
+      "quality": 0.6897320398634645,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-054517",
+      "bid_usd": 0.7409774053837482,
+      "billing": "cpc",
+      "quality": 0.9513011982719208,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-028001",
+      "bid_usd": 1.5422234214872126,
+      "billing": "cpc",
+      "quality": 0.6162849702644368,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    {
+      "ad_id": "proxy-ad-064707",
+      "bid_usd": 0.7477828539496887,
+      "billing": "cpc",
+      "quality": 0.9217874757988764,
+      "countries": [
+        "GB"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 6
+    },
+    {
+      "ad_id": "proxy-ad-028223",
+      "bid_usd": 2.877986650009603,
+      "billing": "cpc",
+      "quality": 0.5592392886085207,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-019302",
+      "bid_usd": 0.7863251838399337,
+      "billing": "cpc",
+      "quality": 0.8342014808952358,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-067197",
+      "bid_usd": 1.625964844738918,
+      "billing": "cpc",
+      "quality": 0.6853990121162906,
+      "countries": [
+        "GB"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-057110",
+      "bid_usd": 1.7613274754824664,
+      "billing": "cpc",
+      "quality": 0.8725940641644223,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-067485",
+      "bid_usd": 2.563498777990803,
+      "billing": "cpc",
+      "quality": 0.6476795126720449,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-067657",
+      "bid_usd": 2.5616604761408532,
+      "billing": "cpc",
+      "quality": 0.6551673369620372,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-044645",
+      "bid_usd": 2.4098084750164697,
+      "billing": "cpc",
+      "quality": 0.8996223582560333,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    {
+      "ad_id": "proxy-ad-031659",
+      "bid_usd": 0.928228260231972,
+      "billing": "cpc",
+      "quality": 0.7824753057362209,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-012802",
+      "bid_usd": 1.31456339534538,
+      "billing": "cpc",
+      "quality": 0.6852298530174344,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 6
+    },
+    {
+      "ad_id": "proxy-ad-018195",
+      "bid_usd": 2.262913446565838,
+      "billing": "cpc",
+      "quality": 0.890364515510984,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-063690",
+      "bid_usd": 1.9280816293569318,
+      "billing": "cpc",
+      "quality": 0.7081312128515962,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 1
+    },
+    {
+      "ad_id": "proxy-ad-053414",
+      "bid_usd": 1.2203890354561544,
+      "billing": "cpc",
+      "quality": 0.8674465811551454,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-019372",
+      "bid_usd": 0.8508489926597815,
+      "billing": "cpc",
+      "quality": 0.7095571596581519,
+      "countries": [
+        "GB"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-014972",
+      "bid_usd": 0.5724987580111736,
+      "billing": "cpc",
+      "quality": 0.6204140290205735,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-049147",
+      "bid_usd": 2.245301959946593,
+      "billing": "cpc",
+      "quality": 0.9189901093276915,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-073268",
+      "bid_usd": 0.5570096775742437,
+      "billing": "cpc",
+      "quality": 0.9792796066207227,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-088817",
+      "bid_usd": 1.8093823717940931,
+      "billing": "cpc",
+      "quality": 0.5508359514518579,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-037269",
+      "bid_usd": 1.9706449999230518,
+      "billing": "cpc",
+      "quality": 0.8430481825527244,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-023128",
+      "bid_usd": 1.7876428230792865,
+      "billing": "cpc",
+      "quality": 0.6279825452838014,
+      "countries": [
+        "GB"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    {
+      "ad_id": "proxy-ad-065851",
+      "bid_usd": 0.5770445864198486,
+      "billing": "cpc",
+      "quality": 0.7183586946161812,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-059036",
+      "bid_usd": 1.4840761420800705,
+      "billing": "cpc",
+      "quality": 0.6589955484760247,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-040067",
+      "bid_usd": 1.7214601133788334,
+      "billing": "cpc",
+      "quality": 0.8314321063817912,
+      "countries": [
+        "GB"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-017900",
+      "bid_usd": 0.883210791561235,
+      "billing": "cpc",
+      "quality": 0.5896341540788695,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-077001",
+      "bid_usd": 0.8248037633386791,
+      "billing": "cpc",
+      "quality": 0.7378524631129668,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 6
+    },
+    {
+      "ad_id": "proxy-ad-081906",
+      "bid_usd": 0.7728599919143373,
+      "billing": "cpc",
+      "quality": 0.9147143074413682,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    },
+    {
+      "ad_id": "proxy-ad-037007",
+      "bid_usd": 0.8276443788932831,
+      "billing": "cpc",
+      "quality": 0.5618769018251724,
+      "countries": [
+        "GB"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 6
+    },
+    {
+      "ad_id": "proxy-ad-030192",
+      "bid_usd": 0.7111108028497227,
+      "billing": "cpc",
+      "quality": 0.7079037010853049,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-083765",
+      "bid_usd": 1.6085354970683279,
+      "billing": "cpc",
+      "quality": 0.6136193608923884,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-083698",
+      "bid_usd": 0.6095094144680719,
+      "billing": "cpc",
+      "quality": 0.577144746033774,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-080724",
+      "bid_usd": 1.3246530308319633,
+      "billing": "cpc",
+      "quality": 0.5722620944330234,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-066960",
+      "bid_usd": 0.8597437563781269,
+      "billing": "cpc",
+      "quality": 0.5069681438541007,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    {
+      "ad_id": "proxy-ad-031498",
+      "bid_usd": 0.7112330470588006,
+      "billing": "cpc",
+      "quality": 0.9679699113503131,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-003753",
+      "bid_usd": 0.643079850383151,
+      "billing": "cpc",
+      "quality": 0.9004819268208382,
+      "countries": [
+        "GB"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-067148",
+      "bid_usd": 0.6384885229106503,
+      "billing": "cpc",
+      "quality": 0.5873207354679264,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    {
+      "ad_id": "proxy-ad-018138",
+      "bid_usd": 0.7631951996353123,
+      "billing": "cpc",
+      "quality": 0.533279428477589,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 5
+    },
+    {
+      "ad_id": "proxy-ad-043518",
+      "bid_usd": 1.4354601085179568,
+      "billing": "cpc",
+      "quality": 0.7129410431867549,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-091071",
+      "bid_usd": 0.9994391291501441,
+      "billing": "cpc",
+      "quality": 0.9020622630911314,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 4
+    },
+    {
+      "ad_id": "proxy-ad-022144",
+      "bid_usd": 0.5540301997008261,
+      "billing": "cpc",
+      "quality": 0.9131459620971789,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    {
+      "ad_id": "proxy-ad-094906",
+      "bid_usd": 0.6291447925359973,
+      "billing": "cpc",
+      "quality": 0.8029625888238638,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-088238",
+      "bid_usd": 1.075534977237202,
+      "billing": "cpc",
+      "quality": 0.5187062780880899,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-014986",
+      "bid_usd": 0.8940291215624991,
+      "billing": "cpc",
+      "quality": 0.5738916862710959,
+      "countries": [
+        "GB"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 2
+    },
+    {
+      "ad_id": "proxy-ad-010534",
+      "bid_usd": 0.9910866642864331,
+      "billing": "cpc",
+      "quality": 0.6551618364500473,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    {
+      "ad_id": "proxy-ad-065953",
+      "bid_usd": 0.8880324811027271,
+      "billing": "cpc",
+      "quality": 0.8673105459675807,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 0
+    }
+  ],
+  "prediction_source": {
+    "ctr": "real Criteo-trained logistic checkpoint on the retrieved real feature rows",
+    "cvr": "seeded U(0.01, 0.15) illustration, not a trained or observed conversion model",
+    "commercial_fields": "seeded simulation, not Criteo observations",
+    "cvr_affects_cpc_order": false
+  },
+  "boundary": "The input feature rows are selected by these exact source IDs."
+}

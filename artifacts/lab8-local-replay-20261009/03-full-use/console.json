@@ -1,0 +1,22 @@
+{
+  "report": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab8-local-replay-20261009\\03-full-use\\capacity.json",
+  "inputs": {
+    "target_qps": 10000.0,
+    "measured_slo_compliant_qps_per_gpu": 2000.0,
+    "usable_capacity_fraction": 1.0,
+    "tolerated_gpu_failures": 1,
+    "gpu_hourly_cost_usd": 3.0,
+    "other_hourly_cost_usd": 5.0,
+    "successful_request_qps_for_cost": 10000.0
+  },
+  "active_gpus_needed": 5,
+  "provisioned_gpus": 6,
+  "hourly_total_usd": 23.0,
+  "usd_per_million_successful_requests": 0.6388888888888888,
+  "assumptions": [
+    "User-supplied measurements/prices; not Azure pricing or a hardware benchmark",
+    "Identical independent replicas; linear scaling must be verified under load",
+    "QPS units and request batch/candidate counts must match throughout",
+    "Node-level failures may remove multiple GPUs; reserve accordingly"
+  ]
+}

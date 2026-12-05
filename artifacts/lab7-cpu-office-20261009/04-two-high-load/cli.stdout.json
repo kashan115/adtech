@@ -1,0 +1,31 @@
+{
+  "report": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab7-cpu-office-20261009\\04-two-high-load\\distributed.json",
+  "outcomes": {
+    "client_admission_drop": 9894,
+    "ok": 2106
+  },
+  "success_latency": {
+    "samples": 2106,
+    "mean_ms": 610.8609397390615,
+    "p50_ms": 446.6452666092664,
+    "p95_ms": 1552.856866735965,
+    "p99_ms": 2425.1380463363503
+  },
+  "slo_goodput_requests_per_second": 0.0,
+  "workers": [
+    {
+      "url": "http://127.0.0.1:8626",
+      "sent": 1050,
+      "succeeded": 1050,
+      "failed": 0,
+      "circuit_opens": 0
+    },
+    {
+      "url": "http://127.0.0.1:8627",
+      "sent": 1056,
+      "succeeded": 1056,
+      "failed": 0,
+      "circuit_opens": 0
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "report": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab8-local-office-20261009\\07-late-delivery\\capacity.json",
+  "inputs": {
+    "target_qps": 10000.0,
+    "measured_slo_compliant_qps_per_gpu": 2000.0,
+    "usable_capacity_fraction": 0.7,
+    "tolerated_gpu_failures": 1,
+    "gpu_hourly_cost_usd": 3.0,
+    "other_hourly_cost_usd": 5.0,
+    "successful_request_qps_for_cost": 8000.0
+  },
+  "active_gpus_needed": 8,
+  "provisioned_gpus": 9,
+  "hourly_total_usd": 32.0,
+  "usd_per_million_successful_requests": 1.1111111111111112,
+  "assumptions": [
+    "User-supplied measurements/prices; not Azure pricing or a hardware benchmark",
+    "Identical independent replicas; linear scaling must be verified under load",
+    "QPS units and request batch/candidate counts must match throughout",
+    "Node-level failures may remove multiple GPUs; reserve accordingly"
+  ]
+}

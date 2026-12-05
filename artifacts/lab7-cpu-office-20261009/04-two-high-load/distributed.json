@@ -1,0 +1,2242 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "logical_cpus": 16,
+    "numpy": "2.5.3",
+    "process_rss_bytes": 56881152,
+    "process_rss_status": "measured current process RSS, not peak RSS"
+  },
+  "protocol": "torch",
+  "batch_size": 1,
+  "policy": "least-loaded",
+  "arrival_rate_requests_per_second": 600.0,
+  "arrival_window_seconds": 20.0,
+  "wall_seconds_including_drain": 20.359515800140798,
+  "max_client_inflight": 64,
+  "offered_requests": 12000,
+  "outcomes": {
+    "client_admission_drop": 9894,
+    "ok": 2106
+  },
+  "successful_requests_per_second": 103.44057396421165,
+  "successful_examples_per_second": 103.44057396421165,
+  "slo_ms": 100.0,
+  "successful_requests_within_slo": 0,
+  "slo_goodput_requests_per_second": 0.0,
+  "fraction_offered_successful_within_slo": 0.0,
+  "success_latency": {
+    "samples": 2106,
+    "mean_ms": 610.8609397390615,
+    "p50_ms": 446.6452666092664,
+    "p95_ms": 1552.856866735965,
+    "p99_ms": 2425.1380463363503
+  },
+  "attempted_http_latency": {
+    "samples": 2106,
+    "mean_ms": 610.8609397390615,
+    "p50_ms": 446.6452666092664,
+    "p95_ms": 1552.856866735965,
+    "p99_ms": 2425.1380463363503
+  },
+  "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+  "payload_preparation": "raw records prepared once; server preprocesses",
+  "workers": [
+    {
+      "url": "http://127.0.0.1:8626",
+      "sent": 1050,
+      "succeeded": 1050,
+      "failed": 0,
+      "circuit_opens": 0
+    },
+    {
+      "url": "http://127.0.0.1:8627",
+      "sent": 1056,
+      "succeeded": 1056,
+      "failed": 0,
+      "circuit_opens": 0
+    }
+  ],
+  "queue_samples": [
+    {
+      "elapsed_seconds": 0.00016729999333620071,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 0,
+          "completed_inferences": 0,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 0,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 32,
+          "completed_inferences": 32,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 0.6378953997045755,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 41,
+          "completed_inferences": 40,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 44,
+          "completed_inferences": 44,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 1.0770375998690724,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 56,
+          "completed_inferences": 56,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 61,
+          "completed_inferences": 61,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 1.5604614997282624,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 72,
+          "completed_inferences": 72,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 75,
+          "completed_inferences": 75,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 2.0053591998293996,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 87,
+          "completed_inferences": 87,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 91,
+          "completed_inferences": 91,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 2.474936899729073,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 105,
+          "completed_inferences": 104,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 110,
+          "completed_inferences": 110,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 2.973346000071615,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 122,
+          "completed_inferences": 121,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 126,
+          "completed_inferences": 126,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 3.444860799703747,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 139,
+          "completed_inferences": 139,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 141,
+          "completed_inferences": 141,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 3.9142819000408053,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 154,
+          "completed_inferences": 154,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 158,
+          "completed_inferences": 158,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 4.403866699896753,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 173,
+          "completed_inferences": 172,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 172,
+          "completed_inferences": 172,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 4.885904800146818,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 189,
+          "completed_inferences": 189,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 188,
+          "completed_inferences": 188,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 5.357050199992955,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 205,
+          "completed_inferences": 205,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 201,
+          "completed_inferences": 201,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 5.685747199691832,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 224,
+          "completed_inferences": 224,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 220,
+          "completed_inferences": 220,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 6.0274005997926,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 242,
+          "completed_inferences": 242,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 240,
+          "completed_inferences": 240,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 6.366269499994814,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 260,
+          "completed_inferences": 260,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 258,
+          "completed_inferences": 258,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 6.684332699980587,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 279,
+          "completed_inferences": 279,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 279,
+          "completed_inferences": 279,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 6.995263800024986,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 297,
+          "completed_inferences": 297,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 297,
+          "completed_inferences": 297,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 7.316382399760187,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 313,
+          "completed_inferences": 313,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 319,
+          "completed_inferences": 319,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 7.651589400134981,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 330,
+          "completed_inferences": 330,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 338,
+          "completed_inferences": 337,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 1
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 7.985621799714863,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 350,
+          "completed_inferences": 349,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 355,
+          "completed_inferences": 355,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 8.308450299780816,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 368,
+          "completed_inferences": 368,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 373,
+          "completed_inferences": 373,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 8.639890300109982,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 387,
+          "completed_inferences": 386,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 393,
+          "completed_inferences": 393,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 8.962056700140238,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 407,
+          "completed_inferences": 406,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 412,
+          "completed_inferences": 412,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 9.300015199929476,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 424,
+          "completed_inferences": 424,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 430,
+          "completed_inferences": 430,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 9.61903729988262,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 445,
+          "completed_inferences": 445,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 449,
+          "completed_inferences": 449,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 9.945365000050515,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 462,
+          "completed_inferences": 462,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 467,
+          "completed_inferences": 467,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 10.264575699809939,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 481,
+          "completed_inferences": 481,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 486,
+          "completed_inferences": 486,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 10.594490199815482,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 499,
+          "completed_inferences": 499,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 504,
+          "completed_inferences": 504,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 10.905459700152278,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 517,
+          "completed_inferences": 517,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 521,
+          "completed_inferences": 521,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 11.252999700140208,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 535,
+          "completed_inferences": 535,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 539,
+          "completed_inferences": 539,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 11.571398300118744,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 554,
+          "completed_inferences": 553,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 558,
+          "completed_inferences": 558,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 11.909373899921775,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 572,
+          "completed_inferences": 572,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 577,
+          "completed_inferences": 577,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 12.222320399712771,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 591,
+          "completed_inferences": 591,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 594,
+          "completed_inferences": 594,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 12.544655200093985,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 610,
+          "completed_inferences": 609,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 613,
+          "completed_inferences": 613,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 12.870003699790686,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 629,
+          "completed_inferences": 629,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 631,
+          "completed_inferences": 631,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 13.202792999800295,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 648,
+          "completed_inferences": 648,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 650,
+          "completed_inferences": 650,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 13.525506699923426,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 669,
+          "completed_inferences": 669,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 669,
+          "completed_inferences": 669,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 13.859728199895471,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 687,
+          "completed_inferences": 687,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 687,
+          "completed_inferences": 687,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 14.160554099828005,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 706,
+          "completed_inferences": 705,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 707,
+          "completed_inferences": 707,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 14.480645900126547,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 722,
+          "completed_inferences": 722,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 726,
+          "completed_inferences": 725,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 1
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 14.789114699698985,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 741,
+          "completed_inferences": 741,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 746,
+          "completed_inferences": 746,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 15.112368199974298,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 759,
+          "completed_inferences": 759,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 766,
+          "completed_inferences": 766,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 15.46665949979797,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 779,
+          "completed_inferences": 779,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 787,
+          "completed_inferences": 787,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 15.797107699792832,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 797,
+          "completed_inferences": 797,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 805,
+          "completed_inferences": 805,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 16.131238100118935,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 813,
+          "completed_inferences": 813,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 824,
+          "completed_inferences": 823,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 1
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 16.45805579982698,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 831,
+          "completed_inferences": 831,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 839,
+          "completed_inferences": 839,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 16.782133999746293,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 848,
+          "completed_inferences": 848,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 860,
+          "completed_inferences": 860,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 17.11874989978969,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 867,
+          "completed_inferences": 866,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 880,
+          "completed_inferences": 880,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 17.46620299993083,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 883,
+          "completed_inferences": 883,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 896,
+          "completed_inferences": 896,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 17.776797299738973,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 901,
+          "completed_inferences": 900,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 915,
+          "completed_inferences": 915,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 18.123042199760675,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 919,
+          "completed_inferences": 919,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 934,
+          "completed_inferences": 934,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 18.457351199816912,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 938,
+          "completed_inferences": 938,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 954,
+          "completed_inferences": 954,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 18.771536000072956,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 957,
+          "completed_inferences": 957,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 970,
+          "completed_inferences": 970,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 19.080072899814695,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 973,
+          "completed_inferences": 973,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 989,
+          "completed_inferences": 989,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 19.42352780001238,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 991,
+          "completed_inferences": 991,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 1006,
+          "completed_inferences": 1006,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 19.743951799813658,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 1010,
+          "completed_inferences": 1010,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 1023,
+          "completed_inferences": 1023,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 20.067915100138634,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 1029,
+          "completed_inferences": 1029,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 0
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 1041,
+          "completed_inferences": 1041,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 20.31334859970957,
+      "workers": {
+        "http://127.0.0.1:8626": {
+          "pid": 56860,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 1046,
+          "completed_inferences": 1045,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 26,
+          "inflight": 1
+        },
+        "http://127.0.0.1:8627": {
+          "pid": 76492,
+          "ready": true,
+          "device": "cpu",
+          "model_version": "ctr_mlp_cpu.pt",
+          "received_requests": 1056,
+          "completed_inferences": 1056,
+          "inference_errors": 0,
+          "queue_rejections": 0,
+          "deadline_timeouts": 0,
+          "queue_depth": 0,
+          "queue_capacity": 32,
+          "lifetime_max_queue_depth": 28,
+          "inflight": 0
+        }
+      }
+    }
+  ],
+  "failure_samples": [],
+  "response_samples": {
+    "http://127.0.0.1:8626": {
+      "probabilities": [
+        0.017288653180003166
+      ],
+      "model_version": "ctr_mlp_cpu.pt",
+      "queue_ms": 0.0804997980594635,
+      "service_ms": 1.4710999093949795
+    },
+    "http://127.0.0.1:8627": {
+      "probabilities": [
+        0.017288653180003166
+      ],
+      "model_version": "ctr_mlp_cpu.pt",
+      "queue_ms": 0.09820004925131798,
+      "service_ms": 5.909699946641922
+    }
+  },
+  "fault_injection": null,
+  "notes": [
+    "Fixed-rate arrivals; admission/circuit drops count against availability",
+    "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+    "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+    "HTTP client load balancing is a lab substitute for a production gateway"
+  ],
+  "experiment": {
+    "workers": 2,
+    "device_per_worker": "cpu",
+    "slow_worker_index": null,
+    "slow_worker_delay_ms": 0.0,
+    "terminate_worker_0_after_seconds": null,
+    "owned_pids": [
+      125780,
+      145060
+    ],
+    "server_pids": [
+      56860,
+      76492
+    ],
+    "signalled_worker_0_pids": [],
+    "threads_per_worker": 1,
+    "queue_capacity_per_worker": 32,
+    "server_deadline_ms": 500.0,
+    "client_timeout_seconds": 0.5,
+    "circuit_failures": 0,
+    "circuit_cooldown_seconds": 2,
+    "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+    "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+  },
+  "worker_lifecycle": [
+    {
+      "url": "http://127.0.0.1:8626",
+      "launcher_pid": 125780,
+      "server_pid": 56860,
+      "ready_response": {
+        "status": "ready",
+        "pid": 56860
+      },
+      "server_rss_before_load_bytes": 232407040,
+      "metrics_before_load": {
+        "pid": 56860,
+        "ready": true,
+        "device": "cpu",
+        "model_version": "ctr_mlp_cpu.pt",
+        "received_requests": 0,
+        "completed_inferences": 0,
+        "inference_errors": 0,
+        "queue_rejections": 0,
+        "deadline_timeouts": 0,
+        "queue_depth": 0,
+        "queue_capacity": 32,
+        "lifetime_max_queue_depth": 0,
+        "inflight": 0
+      },
+      "metrics_after_load": {
+        "pid": 56860,
+        "ready": true,
+        "device": "cpu",
+        "model_version": "ctr_mlp_cpu.pt",
+        "received_requests": 1050,
+        "completed_inferences": 1050,
+        "inference_errors": 0,
+        "queue_rejections": 0,
+        "deadline_timeouts": 0,
+        "queue_depth": 0,
+        "queue_capacity": 32,
+        "lifetime_max_queue_depth": 26,
+        "inflight": 0
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8627",
+      "launcher_pid": 145060,
+      "server_pid": 76492,
+      "ready_response": {
+        "status": "ready",
+        "pid": 76492
+      },
+      "server_rss_before_load_bytes": 231862272,
+      "metrics_before_load": {
+        "pid": 76492,
+        "ready": true,
+        "device": "cpu",
+        "model_version": "ctr_mlp_cpu.pt",
+        "received_requests": 0,
+        "completed_inferences": 0,
+        "inference_errors": 0,
+        "queue_rejections": 0,
+        "deadline_timeouts": 0,
+        "queue_depth": 0,
+        "queue_capacity": 32,
+        "lifetime_max_queue_depth": 0,
+        "inflight": 0
+      },
+      "metrics_after_load": {
+        "pid": 76492,
+        "ready": true,
+        "device": "cpu",
+        "model_version": "ctr_mlp_cpu.pt",
+        "received_requests": 1056,
+        "completed_inferences": 1056,
+        "inference_errors": 0,
+        "queue_rejections": 0,
+        "deadline_timeouts": 0,
+        "queue_depth": 0,
+        "queue_capacity": 32,
+        "lifetime_max_queue_depth": 28,
+        "inflight": 0
+      }
+    }
+  ],
+  "cleanup": {
+    "all_owned_processes_stopped": true,
+    "owned_process_trees": [
+      [
+        125780,
+        56860
+      ],
+      [
+        145060,
+        76492
+      ]
+    ],
+    "launcher_exit_codes": [
+      15,
+      15
+    ]
+  }
+}

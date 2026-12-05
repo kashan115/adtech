@@ -1,0 +1,11 @@
+scenario,label,target_qps,hypothetical_qps_per_gpu,usable_fraction,reserve_gpus,active_gpus,provisioned_gpus,successful_qps_for_cost,on_time_qps_for_cost,hourly_usd,usd_per_million_successful_requests,usd_per_million_on_time_requests,report
+01-baseline,Baseline,10000,2000,0.7,1,8,9,10000,10000,32.0,0.8888888888888888,0.8888888888888888,01-baseline\capacity.json
+02-no-reserve,No failure reserve,10000,2000,0.7,0,8,8,10000,10000,29.0,0.8055555555555556,0.8055555555555556,02-no-reserve\capacity.json
+03-full-use,Use 100% of measured capacity,10000,2000,1.0,1,5,6,10000,10000,23.0,0.6388888888888888,0.6388888888888888,03-full-use\capacity.json
+04-more-headroom,Use only 50% of measured capacity,10000,2000,0.5,1,10,11,10000,10000,38.0,1.0555555555555556,1.0555555555555556,04-more-headroom\capacity.json
+05-double-peak,Double peak; same average delivery,20000,2000,0.7,1,15,16,10000,10000,53.0,1.4722222222222223,1.4722222222222223,05-double-peak\capacity.json
+06-quiet-average,One tenth average delivery,10000,2000,0.7,1,8,9,1000,1000,32.0,8.88888888888889,8.88888888888889,06-quiet-average\capacity.json
+07-late-delivery,Failed and late delivery,10000,2000,0.7,1,8,9,8000,7500,32.0,1.1111111111111112,1.1851851851851851,07-late-delivery\capacity.json
+08-faster-hypothesis,Hypothetical double per-GPU throughput,10000,4000,0.7,1,4,5,10000,10000,20.0,0.5555555555555556,0.5555555555555556,08-faster-hypothesis\capacity.json
+09-four-gpu-node,Reserve a four-GPU node,10000,2000,0.7,4,8,12,10000,10000,41.0,1.1388888888888888,1.1388888888888888,09-four-gpu-node\capacity.json
+10-correct-request-unit,"2,000 candidate pairs/s, not opportunities/s",10000,20,0.7,1,715,716,10000,10000,2153.0,59.80555555555556,59.80555555555556,10-correct-request-unit\capacity.json

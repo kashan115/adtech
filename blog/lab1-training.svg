@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="414" viewBox="0 0 1200 414" role="img" aria-labelledby="title desc">
+  <title id="title">Lab 1: learn from training rows, evaluate on separate holdout rows</title>
+  <desc id="desc">Split 100,000 real Criteo rows into 80,000 training rows and 20,000 holdout rows. Fit preprocessing and train logistic, MLP and DLRM-style models only on training rows. Evaluate saved models on holdout rows. CPU and CUDA training use matching configurations but produce separately trained weights.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#7d8996"/></marker>
+    <style>text{font-family:'Segoe UI',Arial,sans-serif;fill:#172131}.heading{font-size:23px;font-weight:700}.node{font-size:21px;font-weight:700}.body{font-size:18px}.note{font-size:17px;fill:#4b5969}.badge{font-size:15px;fill:#514581}.arrow{fill:none;stroke:#7d8996;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="412" rx="12" fill="#f6f8fb" stroke="#dce2e9"/>
+  <text class="heading" x="24" y="38">LAB 1 - TRAIN, THEN CHECK ON UNSEEN ROWS</text>
+  <path class="arrow" d="M450 106 V71 H1050 V106" stroke-dasharray="6 6"/>
+  <rect x="565" y="56" width="370" height="27" fill="#f6f8fb"/>
+  <text class="note" x="750" y="75" text-anchor="middle">20K holdout rows bypass training</text>
+  <g class="step" text-anchor="middle">
+    <rect x="20" y="112" width="260" height="143" rx="9" fill="#e8ebf0" stroke="#cdd4dd"/>
+    <text class="node" x="150" y="151">100K real rows</text>
+    <text class="body" x="150" y="187">39 features per impression</text>
+    <text class="body" x="150" y="216">Click label: 0 or 1</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="320" y="112" width="260" height="143" rx="9" fill="#d5e6fc" stroke="#afcff9"/>
+    <text class="node" x="450" y="151">Split once</text>
+    <text class="body" x="450" y="187">First 80K for learning</text>
+    <text class="body" x="450" y="216">Final 20K for evaluation</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="620" y="112" width="260" height="143" rx="9" fill="#e3dbfa" stroke="#cbbef1"/>
+    <text class="node" x="750" y="151">Train on 80K</text>
+    <text class="body" x="750" y="187">Logistic / MLP / DLRM</text>
+    <text class="body" x="750" y="216">Save weights + transforms</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="920" y="112" width="260" height="143" rx="9" fill="#d9f1e8" stroke="#bae4d5"/>
+    <text class="node" x="1050" y="151">Evaluate on 20K</text>
+    <text class="body" x="1050" y="187">Predictions + AUC + loss</text>
+    <text class="body" x="1050" y="216">Reload checkpoint to verify</text>
+  </g>
+  <path class="arrow" d="M281 183 H314"/>
+  <path class="arrow" d="M581 183 H614"/>
+  <path class="arrow" d="M881 183 H914"/>
+  <rect x="620" y="267" width="260" height="31" rx="10" fill="#e3dbfa"/>
+  <text class="badge" x="750" y="288" text-anchor="middle">CPU / CUDA: separate training runs</text>
+  <rect x="20" y="323" width="1160" height="69" rx="9" fill="#fff" stroke="#dce2e9"/>
+  <text class="body" x="42" y="351" font-weight="700">Keep the test pages out of the lesson.</text>
+  <text class="note" x="42" y="377">Holdout labels do not update weights or normalization. Matching seeds do not guarantee identical CPU/CUDA weights.</text>
+</svg>

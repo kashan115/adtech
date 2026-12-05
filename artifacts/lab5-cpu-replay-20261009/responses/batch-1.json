@@ -1,0 +1,8 @@
+{
+  "probabilities": [
+    0.17558574676513672
+  ],
+  "model_version": "ctr_mlp_cpu.pt",
+  "queue_ms": 0.031599774956703186,
+  "service_ms": 0.8856002241373062
+}

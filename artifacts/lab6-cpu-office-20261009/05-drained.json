@@ -1,0 +1,21 @@
+{
+  "transport": "sqlite",
+  "consumer": {
+    "read": 94,
+    "applied": 94,
+    "offset": 119,
+    "backlog": 0
+  },
+  "features": {
+    "user_id": "user-0",
+    "ad_id": "ad-035871",
+    "impressions": 100,
+    "clicks": 18,
+    "conversions": 1,
+    "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+    "materialized_at": "2026-10-10T02:20:18.525643+00:00",
+    "found": true,
+    "smoothed_ctr": 0.17272727272727273,
+    "event_age_seconds": 2.003199
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "configuration": {
+    "country": "US",
+    "rule": "second-price",
+    "floor_cpm_usd": 1.0,
+    "quality_exponent": 1.0,
+    "score_increment": 0.0
+  },
+  "lab3_rank_one": {
+    "ad_id": "ad-069166",
+    "input_position": 1,
+    "billing": "cpc",
+    "bid_usd": 1.9290362671426022,
+    "p_ctr": 0.49071258306503296,
+    "p_cvr_given_click": 0.1176319345831871,
+    "expected_cpm_usd": 946.6023694756753,
+    "quality": 0.857785244761729,
+    "quality_factor": 0.857785244761729,
+    "quality_adjusted_score": 811.9815451927249,
+    "active": true,
+    "countries": [
+      "US"
+    ],
+    "remaining_budget_usd": 100.0,
+    "frequency_cap": 5,
+    "user_impressions": 5,
+    "eligible": false,
+    "reasons": [
+      "frequency_cap"
+    ],
+    "auction_position": null
+  },
+  "winner": {
+    "ad_id": "ad-035871",
+    "input_position": 2,
+    "billing": "cpc",
+    "bid_usd": 2.9056669053683857,
+    "p_ctr": 0.32249727845191956,
+    "p_cvr_given_click": 0.07189131528139114,
+    "expected_cpm_usd": 937.0696690691157,
+    "quality": 0.7026333549066883,
+    "quality_factor": 0.7026333549066883,
+    "quality_adjusted_score": 658.4164053593329,
+    "active": true,
+    "countries": [
+      "US"
+    ],
+    "remaining_budget_usd": 100.0,
+    "frequency_cap": 5,
+    "user_impressions": 0,
+    "eligible": true,
+    "reasons": [],
+    "auction_position": 1
+  },
+  "runner_up": {
+    "ad_id": "ad-007032",
+    "input_position": 6,
+    "billing": "cpc",
+    "bid_usd": 1.7182621624431353,
+    "p_ctr": 0.3706226646900177,
+    "p_cvr_given_click": 0.10669034719467163,
+    "expected_cpm_usd": 636.8269012807069,
+    "quality": 0.8016510999621194,
+    "quality_factor": 0.8016510999621194,
+    "quality_adjusted_score": 510.5129858971467,
+    "active": true,
+    "countries": [
+      "US"
+    ],
+    "remaining_budget_usd": 100.0,
+    "frequency_cap": 5,
+    "user_impressions": 4,
+    "eligible": true,
+    "reasons": [],
+    "auction_position": 2
+  },
+  "normalized_runner_threshold_cpm_usd": 726.5709524492247,
+  "after_floor_cpm_usd": 726.5709524492247,
+  "after_bid_cap_cpm_usd": 726.5709524492247,
+  "first_price_cpm_usd": 937.0696690691157,
+  "second_price_cpm_usd": 726.5709524492247,
+  "first_price_per_impression_usd": 0.9370696690691157,
+  "second_price_per_impression_usd": 0.7265709524492248,
+  "synthetic_price_difference_cpm_usd": 210.49871661989096,
+  "floor_binding": false,
+  "bid_cap_binding": false
+}

@@ -1,0 +1,1753 @@
+{
+  "recorded_at_utc": "2026-11-24T07:16:38.876414+00:00",
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 32,
+    "numpy": "2.2.6",
+    "process_rss_bytes": 450170880,
+    "process_rss_status": "measured current process RSS, not peak RSS"
+  },
+  "scope": {
+    "real": [
+      "Criteo impression feature rows",
+      "observed click labels",
+      "trained CTR weights"
+    ],
+    "simulated": [
+      "candidate IDs stand for feature rows, not identified real ads",
+      "query vectors are noisy learned row representations, not real users",
+      "CPC bids, quality, countries, budgets and frequency counts",
+      "conditional CVR assumptions; Criteo has no conversion labels",
+      "feedback identities and replay timestamps, not historical identities/timestamps"
+    ],
+    "not_executed": [
+      "Azure resource operations",
+      "TensorRT engine build",
+      "Triton server"
+    ],
+    "license": "Criteo data-derived artifacts: CC-BY-NC-SA-4.0; educational noncommercial use",
+    "business_boundary": "This is a connected mechanics demonstration, not live ad targeting, a relevance benchmark, a calibrated auction, or measured business lift."
+  },
+  "source_code_sha256": {
+    "real_data_labs.py": "7ee7f464c5a08fc3537adf1fd65a750bbb29c1158d0da950a4de7fb04aaf3cfc",
+    "retrieval.py": "505b1aeaa48bcdf730b58a103c94e2ecc3fb9f44a5bb85173ea5bc7a25214af2",
+    "ranking.py": "7f2c6b881ea7dde5efae23ff0748a7720a42792c5941a24a95d28fb74262b121",
+    "auction.py": "ce2f9682724f713e15c5c3d010895bbd7bbe050f1e98a4f87ba6b21159f0ab2f",
+    "data.py": "08740791ab2ba069810ba57c47d445527edf5007c7ca97dcf9cca2ec54796e76",
+    "models.py": "56c64932e9b863ea2697ba3f4f4db4baf6ce5cc2e6a28742fd77a0d488c7ed9b",
+    "loadgen.py": "e2a39313086f0647c41917d91ee1aff043a35639560e9ba904c99a418a1a40ed",
+    "distributed.py": "7d66597f1dd41537544e59294aa1638dec5a089ad33311d97ffdf36145c78028",
+    "exporting.py": "e52d96252aed3516f85e232607b36da4b6db755329389184acc01df581ef3425",
+    "feedback.py": "9a0e2cf09eb7212684713a5c8cfd16d1153d41ccdb55bbc5b7e2226f5045008c",
+    "capacity.py": "7e8c0ae8f81b45421a346c837f421b19708e529350c8e44206130e39f9144d99",
+    "common.py": "8734b38e71e6e02a9d0a825b2092cecc2c756f846e365cadec136d3721766ad5"
+  },
+  "device": "cpu",
+  "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+  "scenarios": {
+    "one-healthy": {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 432103424,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 80,
+      "arrival_window_seconds": 15,
+      "wall_seconds_including_drain": 15.001365500036627,
+      "max_client_inflight": 64,
+      "offered_requests": 1200,
+      "outcomes": {
+        "ok": 1200
+      },
+      "successful_requests_per_second": 79.9927179960431,
+      "successful_examples_per_second": 79.9927179960431,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 1200,
+      "slo_goodput_requests_per_second": 79.9927179960431,
+      "fraction_offered_successful_within_slo": 1.0,
+      "success_latency": {
+        "samples": 1200,
+        "mean_ms": 8.7315394783703,
+        "p50_ms": 8.174850139766932,
+        "p95_ms": 16.35573026724159,
+        "p99_ms": 19.59126792382449
+      },
+      "attempted_http_latency": {
+        "samples": 1200,
+        "mean_ms": 8.7315394783703,
+        "p50_ms": 8.174850139766932,
+        "p95_ms": 16.35573026724159,
+        "p99_ms": 19.59126792382449
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "sent": 1200,
+          "succeeded": 1200,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19380": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.041999854147434235,
+          "service_ms": 1.1301999911665916
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          12900
+        ],
+        "server_pids": [
+          37444
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "launcher_pid": 12900,
+          "server_pid": 37444,
+          "ready_response": {
+            "status": "ready",
+            "pid": 37444
+          },
+          "server_rss_before_load_bytes": 445145088,
+          "metrics_before_load": {
+            "pid": 37444,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 37444,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 1200,
+            "completed_inferences": 1200,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 2,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            12900,
+            37444
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "response_sample_parity_verified": true
+    },
+    "two-healthy": {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 438321152,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 80,
+      "arrival_window_seconds": 15,
+      "wall_seconds_including_drain": 15.01064240001142,
+      "max_client_inflight": 64,
+      "offered_requests": 1200,
+      "outcomes": {
+        "ok": 1200
+      },
+      "successful_requests_per_second": 79.94328077518435,
+      "successful_examples_per_second": 79.94328077518435,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 1200,
+      "slo_goodput_requests_per_second": 79.94328077518435,
+      "fraction_offered_successful_within_slo": 1.0,
+      "success_latency": {
+        "samples": 1200,
+        "mean_ms": 8.980781408026814,
+        "p50_ms": 8.219249779358506,
+        "p95_ms": 17.443745164200656,
+        "p99_ms": 20.39862086065113
+      },
+      "attempted_http_latency": {
+        "samples": 1200,
+        "mean_ms": 8.980781408026814,
+        "p50_ms": 8.219249779358506,
+        "p95_ms": 17.443745164200656,
+        "p99_ms": 20.39862086065113
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "sent": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "circuit_opens": 0
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "sent": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19380": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.05050003528594971,
+          "service_ms": 0.7613999769091606
+        },
+        "http://127.0.0.1:19381": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.03900006413459778,
+          "service_ms": 0.6973003037273884
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          28596,
+          27880
+        ],
+        "server_pids": [
+          37916,
+          10628
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "launcher_pid": 28596,
+          "server_pid": 37916,
+          "ready_response": {
+            "status": "ready",
+            "pid": 37916
+          },
+          "server_rss_before_load_bytes": 444817408,
+          "metrics_before_load": {
+            "pid": 37916,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 37916,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 600,
+            "completed_inferences": 600,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 1,
+            "inflight": 0
+          }
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "launcher_pid": 27880,
+          "server_pid": 10628,
+          "ready_response": {
+            "status": "ready",
+            "pid": 10628
+          },
+          "server_rss_before_load_bytes": 444825600,
+          "metrics_before_load": {
+            "pid": 10628,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 10628,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 600,
+            "completed_inferences": 600,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 1,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            28596,
+            37916
+          ],
+          [
+            27880,
+            10628
+          ]
+        ],
+        "launcher_exit_codes": [
+          15,
+          15
+        ]
+      },
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "response_sample_parity_verified": true
+    },
+    "one-overloaded": {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 443727872,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 600,
+      "arrival_window_seconds": 15,
+      "wall_seconds_including_drain": 15.11105899978429,
+      "max_client_inflight": 64,
+      "offered_requests": 9000,
+      "outcomes": {
+        "ok": 5481,
+        "client_admission_drop": 3519
+      },
+      "successful_requests_per_second": 362.71448613086886,
+      "successful_examples_per_second": 362.71448613086886,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 2148,
+      "slo_goodput_requests_per_second": 142.14754902556217,
+      "fraction_offered_successful_within_slo": 0.23866666666666667,
+      "success_latency": {
+        "samples": 5481,
+        "mean_ms": 172.4152980531863,
+        "p50_ms": 126.47049967199564,
+        "p95_ms": 450.52333315834403,
+        "p99_ms": 704.0088398382062
+      },
+      "attempted_http_latency": {
+        "samples": 5481,
+        "mean_ms": 172.4152980531863,
+        "p50_ms": 126.47049967199564,
+        "p95_ms": 450.52333315834403,
+        "p99_ms": 704.0088398382062
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "sent": 5481,
+          "succeeded": 5481,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19380": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.1270999200642109,
+          "service_ms": 1.137500163167715
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          38528
+        ],
+        "server_pids": [
+          31128
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "launcher_pid": 38528,
+          "server_pid": 31128,
+          "ready_response": {
+            "status": "ready",
+            "pid": 31128
+          },
+          "server_rss_before_load_bytes": 445054976,
+          "metrics_before_load": {
+            "pid": 31128,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 31128,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 5481,
+            "completed_inferences": 5481,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 4,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            38528,
+            31128
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "response_sample_parity_verified": true
+    },
+    "two-overloaded": {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 444379136,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 600,
+      "arrival_window_seconds": 15,
+      "wall_seconds_including_drain": 15.0991430003196,
+      "max_client_inflight": 64,
+      "offered_requests": 9000,
+      "outcomes": {
+        "ok": 6718,
+        "client_admission_drop": 2282
+      },
+      "successful_requests_per_second": 444.92591399775483,
+      "successful_examples_per_second": 444.92591399775483,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 4561,
+      "slo_goodput_requests_per_second": 302.07012410594814,
+      "fraction_offered_successful_within_slo": 0.5067777777777778,
+      "success_latency": {
+        "samples": 6718,
+        "mean_ms": 87.53380124417255,
+        "p50_ms": 5.985466996207833,
+        "p95_ms": 342.2384499572217,
+        "p99_ms": 571.9005607720464
+      },
+      "attempted_http_latency": {
+        "samples": 6718,
+        "mean_ms": 87.53380124417255,
+        "p50_ms": 5.985466996207833,
+        "p95_ms": 342.2384499572217,
+        "p99_ms": 571.9005607720464
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "sent": 3365,
+          "succeeded": 3365,
+          "failed": 0,
+          "circuit_opens": 0
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "sent": 3353,
+          "succeeded": 3353,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19380": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.033400021493434906,
+          "service_ms": 0.7180999964475632
+        },
+        "http://127.0.0.1:19381": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.036499928683042526,
+          "service_ms": 0.6049000658094883
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          36120,
+          9704
+        ],
+        "server_pids": [
+          3268,
+          38180
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "launcher_pid": 36120,
+          "server_pid": 3268,
+          "ready_response": {
+            "status": "ready",
+            "pid": 3268
+          },
+          "server_rss_before_load_bytes": 444887040,
+          "metrics_before_load": {
+            "pid": 3268,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 3268,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 3365,
+            "completed_inferences": 3365,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 3,
+            "inflight": 0
+          }
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "launcher_pid": 9704,
+          "server_pid": 38180,
+          "ready_response": {
+            "status": "ready",
+            "pid": 38180
+          },
+          "server_rss_before_load_bytes": 444903424,
+          "metrics_before_load": {
+            "pid": 38180,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 38180,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 3353,
+            "completed_inferences": 3353,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 2,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            36120,
+            3268
+          ],
+          [
+            9704,
+            38180
+          ]
+        ],
+        "launcher_exit_codes": [
+          15,
+          15
+        ]
+      },
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "response_sample_parity_verified": true
+    },
+    "slow-round-robin": {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 446377984,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "round-robin",
+      "arrival_rate_requests_per_second": 80,
+      "arrival_window_seconds": 15,
+      "wall_seconds_including_drain": 15.480304599739611,
+      "max_client_inflight": 64,
+      "offered_requests": 1200,
+      "outcomes": {
+        "ok": 602,
+        "timeout": 430,
+        "http_504": 168
+      },
+      "successful_requests_per_second": 38.88812368783273,
+      "successful_examples_per_second": 38.88812368783273,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 600,
+      "slo_goodput_requests_per_second": 38.75892726362066,
+      "fraction_offered_successful_within_slo": 0.5,
+      "success_latency": {
+        "samples": 602,
+        "mean_ms": 10.666545639062097,
+        "p50_ms": 8.832999970763922,
+        "p95_ms": 19.40179483499377,
+        "p99_ms": 21.823113719001416
+      },
+      "attempted_http_latency": {
+        "samples": 1200,
+        "mean_ms": 255.8851893754521,
+        "p50_ms": 103.747199755162,
+        "p95_ms": 516.0541746532544,
+        "p99_ms": 525.4706347361207
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "sent": 600,
+          "succeeded": 2,
+          "failed": 598,
+          "circuit_opens": 0
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "sent": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "http_504",
+          "detail": "{\"detail\":\"Inference deadline exceeded\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "http_504",
+          "detail": "{\"detail\":\"Inference deadline exceeded\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "http_504",
+          "detail": "{\"detail\":\"Inference deadline exceeded\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "http_504",
+          "detail": "{\"detail\":\"Inference deadline exceeded\"}"
+        }
+      ],
+      "response_samples": {
+        "http://127.0.0.1:19381": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.03860006108880043,
+          "service_ms": 0.7170997560024261
+        },
+        "http://127.0.0.1:19380": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.03900006413459778,
+          "service_ms": 177.4708000011742
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": 0,
+        "slow_worker_delay_ms": 200,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          36216,
+          34536
+        ],
+        "server_pids": [
+          37172,
+          34972
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 0,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "launcher_pid": 36216,
+          "server_pid": 37172,
+          "ready_response": {
+            "status": "ready",
+            "pid": 37172
+          },
+          "server_rss_before_load_bytes": 444440576,
+          "metrics_before_load": {
+            "pid": 37172,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 37172,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 600,
+            "completed_inferences": 81,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 598,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 28,
+            "inflight": 0
+          }
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "launcher_pid": 34536,
+          "server_pid": 34972,
+          "ready_response": {
+            "status": "ready",
+            "pid": 34972
+          },
+          "server_rss_before_load_bytes": 444837888,
+          "metrics_before_load": {
+            "pid": 34972,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 34972,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 600,
+            "completed_inferences": 600,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 1,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            36216,
+            37172
+          ],
+          [
+            34536,
+            34972
+          ]
+        ],
+        "launcher_exit_codes": [
+          15,
+          15
+        ]
+      },
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "response_sample_parity_verified": true
+    },
+    "slow-least-loaded": {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 447201280,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 80,
+      "arrival_window_seconds": 15,
+      "wall_seconds_including_drain": 15.204393499996513,
+      "max_client_inflight": 64,
+      "offered_requests": 1200,
+      "outcomes": {
+        "ok": 1200
+      },
+      "successful_requests_per_second": 78.9245555898218,
+      "successful_examples_per_second": 78.9245555898218,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 1123,
+      "slo_goodput_requests_per_second": 73.8602299394749,
+      "fraction_offered_successful_within_slo": 0.9358333333333333,
+      "success_latency": {
+        "samples": 1200,
+        "mean_ms": 27.721295747517917,
+        "p50_ms": 9.054649854078889,
+        "p95_ms": 234.52114488463843,
+        "p99_ms": 361.25199486035854
+      },
+      "attempted_http_latency": {
+        "samples": 1200,
+        "mean_ms": 27.721295747517917,
+        "p50_ms": 9.054649854078889,
+        "p95_ms": 234.52114488463843,
+        "p99_ms": 361.25199486035854
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "sent": 77,
+          "succeeded": 77,
+          "failed": 0,
+          "circuit_opens": 0
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "sent": 1123,
+          "succeeded": 1123,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19381": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.03750016912817955,
+          "service_ms": 0.665800180286169
+        },
+        "http://127.0.0.1:19380": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.042899977415800095,
+          "service_ms": 205.98689978942275
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": 0,
+        "slow_worker_delay_ms": 200,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          27880,
+          628
+        ],
+        "server_pids": [
+          16360,
+          8852
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 0,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "launcher_pid": 27880,
+          "server_pid": 16360,
+          "ready_response": {
+            "status": "ready",
+            "pid": 16360
+          },
+          "server_rss_before_load_bytes": 445005824,
+          "metrics_before_load": {
+            "pid": 16360,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 16360,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 77,
+            "completed_inferences": 77,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 1,
+            "inflight": 0
+          }
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "launcher_pid": 628,
+          "server_pid": 8852,
+          "ready_response": {
+            "status": "ready",
+            "pid": 8852
+          },
+          "server_rss_before_load_bytes": 444514304,
+          "metrics_before_load": {
+            "pid": 8852,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 8852,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 1123,
+            "completed_inferences": 1123,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 1,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            27880,
+            16360
+          ],
+          [
+            628,
+            8852
+          ]
+        ],
+        "launcher_exit_codes": [
+          15,
+          15
+        ]
+      },
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "response_sample_parity_verified": true
+    },
+    "killed-no-breaker": {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 450183168,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "round-robin",
+      "arrival_rate_requests_per_second": 80,
+      "arrival_window_seconds": 15,
+      "wall_seconds_including_drain": 15.47640320006758,
+      "max_client_inflight": 64,
+      "offered_requests": 1200,
+      "outcomes": {
+        "ok": 840,
+        "transport_error": 1,
+        "timeout": 359
+      },
+      "successful_requests_per_second": 54.276177038107406,
+      "successful_examples_per_second": 54.276177038107406,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 840,
+      "slo_goodput_requests_per_second": 54.276177038107406,
+      "fraction_offered_successful_within_slo": 0.7,
+      "success_latency": {
+        "samples": 840,
+        "mean_ms": 9.278793141822375,
+        "p50_ms": 8.82020010612905,
+        "p95_ms": 17.14624003507197,
+        "p99_ms": 19.74476599134505
+      },
+      "attempted_http_latency": {
+        "samples": 1200,
+        "mean_ms": 158.08794343067953,
+        "p50_ms": 12.157649733126163,
+        "p95_ms": 511.90742494072765,
+        "p99_ms": 521.1305020935833
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "sent": 600,
+          "succeeded": 240,
+          "failed": 360,
+          "circuit_opens": 0
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "sent": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "transport_error",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        }
+      ],
+      "response_samples": {
+        "http://127.0.0.1:19380": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.040499959141016006,
+          "service_ms": 0.6817998364567757
+        },
+        "http://127.0.0.1:19381": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.03700004890561104,
+          "service_ms": 0.7090000435709953
+        }
+      },
+      "fault_injection": {
+        "requested_after_seconds": 6,
+        "invoked_at_elapsed_seconds": 6.008029699791223
+      },
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": 6,
+        "owned_pids": [
+          23832,
+          37388
+        ],
+        "server_pids": [
+          36436,
+          11968
+        ],
+        "signalled_worker_0_pids": [
+          36436,
+          23832
+        ],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 0,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "launcher_pid": 23832,
+          "server_pid": 36436,
+          "ready_response": {
+            "status": "ready",
+            "pid": 36436
+          },
+          "server_rss_before_load_bytes": 444678144,
+          "metrics_before_load": {
+            "pid": 36436,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "monitor_error": "timed out"
+          }
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "launcher_pid": 37388,
+          "server_pid": 11968,
+          "ready_response": {
+            "status": "ready",
+            "pid": 11968
+          },
+          "server_rss_before_load_bytes": 444665856,
+          "metrics_before_load": {
+            "pid": 11968,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 11968,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 600,
+            "completed_inferences": 600,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 1,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            23832,
+            36436
+          ],
+          [
+            37388,
+            11968
+          ]
+        ],
+        "launcher_exit_codes": [
+          15,
+          15
+        ]
+      },
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "response_sample_parity_verified": true
+    },
+    "killed-breaker": {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 450162688,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "round-robin",
+      "arrival_rate_requests_per_second": 80,
+      "arrival_window_seconds": 15,
+      "wall_seconds_including_drain": 15.47537829959765,
+      "max_client_inflight": 64,
+      "offered_requests": 1200,
+      "outcomes": {
+        "ok": 1132,
+        "transport_error": 1,
+        "timeout": 67
+      },
+      "successful_requests_per_second": 73.14845414986922,
+      "successful_examples_per_second": 73.14845414986922,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 1132,
+      "slo_goodput_requests_per_second": 73.14845414986922,
+      "fraction_offered_successful_within_slo": 0.9433333333333334,
+      "success_latency": {
+        "samples": 1132,
+        "mean_ms": 8.732554660336683,
+        "p50_ms": 8.17414978519082,
+        "p95_ms": 16.599509771913294,
+        "p99_ms": 19.52024274505676
+      },
+      "attempted_http_latency": {
+        "samples": 1200,
+        "mean_ms": 36.55924663723757,
+        "p50_ms": 8.690449874848127,
+        "p95_ms": 499.15727004408836,
+        "p99_ms": 512.0873904041946
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "sent": 308,
+          "succeeded": 240,
+          "failed": 68,
+          "circuit_opens": 22
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "sent": 892,
+          "succeeded": 892,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "transport_error",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        },
+        {
+          "worker": "http://127.0.0.1:19380",
+          "status": "timeout",
+          "detail": ""
+        }
+      ],
+      "response_samples": {
+        "http://127.0.0.1:19380": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.044700223952531815,
+          "service_ms": 0.7117995992302895
+        },
+        "http://127.0.0.1:19381": {
+          "probabilities": [
+            0.28870779275894165
+          ],
+          "model_version": "ctr_logistic_cpu.pt",
+          "queue_ms": 0.03700004890561104,
+          "service_ms": 0.6125997751951218
+        }
+      },
+      "fault_injection": {
+        "requested_after_seconds": 6,
+        "invoked_at_elapsed_seconds": 6.01094920001924
+      },
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 2,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": 6,
+        "owned_pids": [
+          33700,
+          38612
+        ],
+        "server_pids": [
+          37012,
+          35116
+        ],
+        "signalled_worker_0_pids": [
+          37012,
+          33700
+        ],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19380",
+          "launcher_pid": 33700,
+          "server_pid": 37012,
+          "ready_response": {
+            "status": "ready",
+            "pid": 37012
+          },
+          "server_rss_before_load_bytes": 444522496,
+          "metrics_before_load": {
+            "pid": 37012,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "monitor_error": "timed out"
+          }
+        },
+        {
+          "url": "http://127.0.0.1:19381",
+          "launcher_pid": 38612,
+          "server_pid": 35116,
+          "ready_response": {
+            "status": "ready",
+            "pid": 35116
+          },
+          "server_rss_before_load_bytes": 444678144,
+          "metrics_before_load": {
+            "pid": 35116,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 35116,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_logistic_cpu.pt",
+            "received_requests": 892,
+            "completed_inferences": 892,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 1,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            33700,
+            37012
+          ],
+          [
+            38612,
+            35116
+          ]
+        ],
+        "launcher_exit_codes": [
+          15,
+          15
+        ]
+      },
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "response_sample_parity_verified": true
+    }
+  },
+  "slo_target_fraction": 0.99,
+  "slo_ms": 100,
+  "boundary": "One 15-second trial per scenario, fixed batch-1 real record, same-host processes. These are not maximum-capacity measurements, multi-node tests, or a statistical routing comparison. Least-loaded uses client-observed inflight counts."
+}

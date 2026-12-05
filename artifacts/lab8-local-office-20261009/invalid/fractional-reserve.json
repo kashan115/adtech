@@ -1,0 +1,31 @@
+{
+  "scenario": "fractional-reserve",
+  "argv": [
+    "C:\\Users\\kkashanjat\\ADTECH\\.venv\\Scripts\\python.exe",
+    "-m",
+    "adtech_lab",
+    "capacity",
+    "--target-qps",
+    "10000",
+    "--qps-per-gpu",
+    "2000",
+    "--headroom",
+    "0.7",
+    "--failures",
+    "1",
+    "--gpu-hourly-cost",
+    "3",
+    "--other-hourly-cost",
+    "5",
+    "--successful-qps",
+    "10000",
+    "--output",
+    "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab8-local-office-20261009\\invalid\\fractional-reserve-capacity.json",
+    "--failures",
+    "1.5"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "usage: __main__.py capacity [-h] --target-qps TARGET_QPS --qps-per-gpu\n                            QPS_PER_GPU [--headroom HEADROOM]\n                            [--failures FAILURES] --gpu-hourly-cost\n                            GPU_HOURLY_COST\n                            [--other-hourly-cost OTHER_HOURLY_COST]\n                            --successful-qps SUCCESSFUL_QPS [--output OUTPUT]\n__main__.py capacity: error: argument --failures: invalid int value: '1.5'\n",
+  "report_created": false
+}

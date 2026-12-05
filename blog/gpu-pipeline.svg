@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="836" viewBox="0 0 1200 836" role="img" aria-labelledby="title desc">
+  <title id="title">Ad platform: real-time decision path and offline learning loop</title>
+  <desc id="desc">The upper lane is conceptual production architecture, not an integrated path executed by this lab. Candidate retrieval, ranking and auctions lead to a possible ad selection. The lower lane maps historical click replay, data preparation and training to the measured labs. Dashed model-update arrows are conceptual: automatic retraining, rollout and live ad delivery were not executed. Separate model-serving, worker-failure and local planning experiments complete the eight labs.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#7d8996"/></marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#172131}
+      .heading{font-size:23px;font-weight:700}.node{font-size:20px;font-weight:700}
+      .body{font-size:17px}.note{font-size:16px;fill:#4b5969}.badge{font-size:15px;fill:#514581}
+      .arrow{fill:none;stroke:#7d8996;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="836" fill="#fff"/>
+  <rect x="1" y="1" width="1198" height="355" rx="12" fill="#f6f8fb" stroke="#dce2e9"/>
+  <text class="heading" x="24" y="38">REAL-TIME DECISION PATH</text>
+  <text class="note" x="24" y="65">Conceptual production context - not the benchmark's integrated HTTP request path</text>
+  <g class="step" text-anchor="middle">
+    <rect x="24" y="94" width="212" height="143" rx="9" fill="#e8ebf0" stroke="#cdd4dd"/>
+    <text class="node" x="130" y="128">Ad opportunity</text>
+    <text class="body" x="130" y="164">Placement + context</text>
+    <text class="body" x="130" y="191">Permitted signals</text>
+    <text class="note" x="130" y="216">No live traffic here</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="259" y="94" width="212" height="143" rx="9" fill="#d3efed" stroke="#afe0dd"/>
+    <text class="node" x="365" y="128">Retrieve candidates</text>
+    <text class="body" x="365" y="164">Learned representations</text>
+    <text class="body" x="365" y="191">Nearest-neighbor search</text>
+    <text class="note" x="365" y="216">Lab 2: row proxies</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="494" y="94" width="212" height="143" rx="9" fill="#d5e6fc" stroke="#afcff9"/>
+    <text class="node" x="600" y="128">Predict + rank</text>
+    <text class="body" x="600" y="164">Click probability x bid</text>
+    <text class="body" x="600" y="191">Build the shortlist</text>
+    <text class="note" x="600" y="216">Lab 3: simulated bids</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="729" y="94" width="212" height="143" rx="9" fill="#e3dbfa" stroke="#cbbef1"/>
+    <text class="node" x="835" y="128">Eligibility + auction</text>
+    <text class="body" x="835" y="164">Policy + budget checks</text>
+    <text class="body" x="835" y="191">Quality + clearing price</text>
+    <text class="note" x="835" y="216">Lab 4: CPU rules</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="964" y="94" width="212" height="143" rx="9" fill="#fbe9d2" stroke="#ecd5b4"/>
+    <text class="node" x="1070" y="128">Select an ad</text>
+    <text class="body" x="1070" y="164">Winner or no fill</text>
+    <text class="body" x="1070" y="191">Delivery is conceptual</text>
+    <text class="note" x="1070" y="216">No live ad was shown</text>
+  </g>
+  <path class="arrow" d="M237 166 H254"/>
+  <path class="arrow" d="M472 166 H489"/>
+  <path class="arrow" d="M707 166 H724"/>
+  <path class="arrow" d="M942 166 H959"/>
+  <rect x="266" y="251" width="198" height="31" rx="10" fill="#e3dbfa"/>
+  <rect x="501" y="251" width="198" height="31" rx="10" fill="#e3dbfa"/>
+  <text class="badge" x="365" y="272" text-anchor="middle">GPU where beneficial</text>
+  <text class="badge" x="600" y="272" text-anchor="middle">GPU where beneficial</text>
+  <path d="M25 300 V307 Q25 315 34 315 H1167 Q1175 315 1175 307 V300" fill="none" stroke="#abb4bf" stroke-width="1.5"/>
+  <text class="note" x="600" y="340" text-anchor="middle">Many candidates to a shortlist to one eligible winner - or an explicit no-fill</text>
+  <rect x="1" y="389" width="1198" height="329" rx="12" fill="#f6f8fb" stroke="#dce2e9"/>
+  <text class="heading" x="24" y="426">LEARNING LOOP - OUTSIDE THE REQUEST DEADLINE</text>
+  <text class="note" x="24" y="453">Measured lab steps below; the dashed update path is conceptual, not automated</text>
+  <g class="step" text-anchor="middle">
+    <rect x="24" y="485" width="352" height="128" rx="9" fill="#e3dbfa" stroke="#cbbef1"/>
+    <text class="node" x="200" y="520">Train + validate</text>
+    <text class="body" x="200" y="552">Lab 1: logistic, MLP and DLRM</text>
+    <text class="body" x="200" y="581">CPU / CUDA comparison</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="424" y="485" width="352" height="128" rx="9" fill="#d9f1e8" stroke="#bae4d5"/>
+    <text class="node" x="600" y="520">Prepare training data</text>
+    <text class="body" x="600" y="552">Lab 1: 100K real Criteo rows</text>
+    <text class="body" x="600" y="581">80K training / 20K holdout</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="824" y="485" width="352" height="128" rx="9" fill="#f9dfd6" stroke="#edc4b5"/>
+    <text class="node" x="1000" y="520">Replay outcomes</text>
+    <text class="body" x="1000" y="552">Lab 6: historical clicks in SQLite</text>
+    <text class="body" x="1000" y="581">Not outcomes of our toy auction</text>
+  </g>
+  <path class="arrow" d="M823 549 H781"/>
+  <path class="arrow" d="M423 549 H381"/>
+  <path class="arrow" d="M1070 238 V378 H1000 V479" stroke-dasharray="6 6"/>
+  <path class="arrow" d="M24 549 H12 V82 H365 V89" stroke-dasharray="6 6"/>
+  <text class="note" x="600" y="651" text-anchor="middle">A production loop would build new labels, retrain, validate and roll out updated models.</text>
+  <text class="note" x="600" y="678" text-anchor="middle">This lab does not connect click replay to automatic retraining or deployment.</text>
+  <rect x="24" y="741" width="352" height="68" rx="9" fill="#d5e6fc" stroke="#afcff9"/>
+  <rect x="424" y="741" width="352" height="68" rx="9" fill="#e8ebf0" stroke="#cdd4dd"/>
+  <rect x="824" y="741" width="352" height="68" rx="9" fill="#fbe9d2" stroke="#ecd5b4"/>
+  <text class="body" x="200" y="769" text-anchor="middle" font-weight="700">Lab 5: model + HTTP benchmarks</text>
+  <text class="note" x="200" y="793" text-anchor="middle">Measured separately from the auction</text>
+  <text class="body" x="600" y="769" text-anchor="middle" font-weight="700">Lab 7: slow / overloaded / killed</text>
+  <text class="note" x="600" y="793" text-anchor="middle">Owned workers on one shared host</text>
+  <text class="body" x="1000" y="769" text-anchor="middle" font-weight="700">Lab 8: capacity + cost worksheet</text>
+  <text class="note" x="1000" y="793" text-anchor="middle">Local arithmetic, no cloud deployment</text>
+</svg>

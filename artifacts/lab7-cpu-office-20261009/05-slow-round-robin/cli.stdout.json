@@ -1,0 +1,33 @@
+{
+  "report": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab7-cpu-office-20261009\\05-slow-round-robin\\distributed.json",
+  "outcomes": {
+    "ok": 1002,
+    "http_504": 309,
+    "timeout": 656,
+    "http_429": 33
+  },
+  "success_latency": {
+    "samples": 1002,
+    "mean_ms": 15.106034933583823,
+    "p50_ms": 11.489800177514553,
+    "p95_ms": 28.38819993194192,
+    "p99_ms": 38.11831595841797
+  },
+  "slo_goodput_requests_per_second": 48.78072885601826,
+  "workers": [
+    {
+      "url": "http://127.0.0.1:8628",
+      "sent": 1000,
+      "succeeded": 2,
+      "failed": 998,
+      "circuit_opens": 0
+    },
+    {
+      "url": "http://127.0.0.1:8629",
+      "sent": 1000,
+      "succeeded": 1000,
+      "failed": 0,
+      "circuit_opens": 0
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "url": "http://127.0.0.1:8622",
+    "valid_monitor_samples": 204,
+    "monitor_errors": 0,
+    "first_monitor_error_sample_started_seconds": null,
+    "sampled_peak_queue_depth": 0,
+    "largest_reported_lifetime_queue_peak": 1,
+    "largest_reported_deadline_timeouts": 0,
+    "largest_reported_queue_rejections": 0,
+    "ready_after_load": true,
+    "final_snapshot": {
+      "pid": 97204,
+      "ready": true,
+      "device": "cpu",
+      "model_version": "ctr_mlp_cpu.pt",
+      "received_requests": 999,
+      "completed_inferences": 999,
+      "inference_errors": 0,
+      "queue_rejections": 0,
+      "deadline_timeouts": 0,
+      "queue_depth": 0,
+      "queue_capacity": 32,
+      "lifetime_max_queue_depth": 1,
+      "inflight": 0
+    },
+    "peak_boundary": "Final cumulative peak for this fresh worker; not just sampled depth"
+  },
+  {
+    "url": "http://127.0.0.1:8623",
+    "valid_monitor_samples": 204,
+    "monitor_errors": 0,
+    "first_monitor_error_sample_started_seconds": null,
+    "sampled_peak_queue_depth": 0,
+    "largest_reported_lifetime_queue_peak": 2,
+    "largest_reported_deadline_timeouts": 0,
+    "largest_reported_queue_rejections": 0,
+    "ready_after_load": true,
+    "final_snapshot": {
+      "pid": 150460,
+      "ready": true,
+      "device": "cpu",
+      "model_version": "ctr_mlp_cpu.pt",
+      "received_requests": 1001,
+      "completed_inferences": 1001,
+      "inference_errors": 0,
+      "queue_rejections": 0,
+      "deadline_timeouts": 0,
+      "queue_depth": 0,
+      "queue_capacity": 32,
+      "lifetime_max_queue_depth": 2,
+      "inflight": 0
+    },
+    "peak_boundary": "Final cumulative peak for this fresh worker; not just sampled depth"
+  }
+]

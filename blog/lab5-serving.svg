@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="622" viewBox="0 0 1200 622" role="img" aria-labelledby="title desc">
+  <title id="title">Lab 5: three different inference timing boundaries</title>
+  <desc id="desc">The same logistic checkpoint is compared across CPU and CUDA. PyTorch resident timing starts with preprocessed tensors already on the selected device. ONNX Runtime uses host input and output arrays, including copies for CUDA. HTTP uses raw records and a PyTorch worker, including validation, preprocessing, queueing and client scheduling. These are separate experiments, not sequential processing stages.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#7d8996"/></marker>
+    <style>text{font-family:'Segoe UI',Arial,sans-serif;fill:#172131}.heading{font-size:23px;font-weight:700}.node{font-size:20px;font-weight:700}.body{font-size:17px}.note{font-size:16px;fill:#4b5969}.arrow{fill:none;stroke:#7d8996;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="620" rx="12" fill="#f6f8fb" stroke="#dce2e9"/>
+  <text class="heading" x="24" y="38">LAB 5 - THREE STOPWATCHES, THREE DIFFERENT QUESTIONS</text>
+  <text class="note" x="24" y="65">Parallel measurement boundaries below - HTTP does not call the ONNX benchmark</text>
+  <text class="body" x="24" y="126" font-weight="700">PyTorch resident</text>
+  <text class="note" x="24" y="151">Model-forward timing</text>
+  <g class="step" text-anchor="middle">
+    <rect x="230" y="94" width="280" height="96" rx="9" fill="#e8ebf0" stroke="#cdd4dd"/>
+    <text class="node" x="370" y="129">Resident tensors</text>
+    <text class="body" x="370" y="160">Preprocessed, on device</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="550" y="94" width="280" height="96" rx="9" fill="#e3dbfa" stroke="#cbbef1"/>
+    <text class="node" x="690" y="129">PyTorch forward</text>
+    <text class="body" x="690" y="160">CPU or synchronized CUDA</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="870" y="94" width="280" height="96" rx="9" fill="#d9f1e8" stroke="#bae4d5"/>
+    <text class="node" x="1010" y="129">Probabilities + timing</text>
+    <text class="body" x="1010" y="160">No parsing, copies or HTTP</text>
+  </g>
+  <path class="arrow" d="M511 142 H544"/>
+  <path class="arrow" d="M831 142 H864"/>
+  <text class="note" x="230" y="215">The larger-batch follow-up adds MLP / DLRM inference up to 4,096 rows at this resident boundary.</text>
+  <text class="body" x="24" y="280" font-weight="700">ONNX host I/O</text>
+  <text class="note" x="24" y="305">Runtime + copies</text>
+  <g class="step" text-anchor="middle">
+    <rect x="230" y="248" width="280" height="96" rx="9" fill="#e8ebf0" stroke="#cdd4dd"/>
+    <text class="node" x="370" y="283">Host NumPy arrays</text>
+    <text class="body" x="370" y="314">Already preprocessed</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="550" y="248" width="280" height="96" rx="9" fill="#d5e6fc" stroke="#afcff9"/>
+    <text class="node" x="690" y="283">ONNX Runtime</text>
+    <text class="body" x="690" y="314">CPU or CUDA provider</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="870" y="248" width="280" height="96" rx="9" fill="#d9f1e8" stroke="#bae4d5"/>
+    <text class="node" x="1010" y="283">Host outputs + timing</text>
+    <text class="body" x="1010" y="314">Includes CUDA I/O copies</text>
+  </g>
+  <path class="arrow" d="M511 296 H544"/>
+  <path class="arrow" d="M831 296 H864"/>
+  <text class="note" x="230" y="369">Numerical parity is checked; a separate provider audit proves CUDA node execution outside timed calls.</text>
+  <text class="body" x="24" y="434" font-weight="700">Loopback HTTP</text>
+  <text class="note" x="24" y="459">End-to-end request</text>
+  <g class="step" text-anchor="middle">
+    <rect x="230" y="402" width="280" height="96" rx="9" fill="#e8ebf0" stroke="#cdd4dd"/>
+    <text class="node" x="370" y="437">Raw JSON records</text>
+    <text class="body" x="370" y="468">Scheduled client arrivals</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="550" y="402" width="280" height="96" rx="9" fill="#d3efed" stroke="#afe0dd"/>
+    <text class="node" x="690" y="437">PyTorch web worker</text>
+    <text class="body" x="690" y="468">Validate, queue, transform, infer</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="870" y="402" width="280" height="96" rx="9" fill="#fbe9d2" stroke="#ecd5b4"/>
+    <text class="node" x="1010" y="437">Validated response</text>
+    <text class="body" x="1010" y="468">Latency + errors + timely work</text>
+  </g>
+  <path class="arrow" d="M511 450 H544"/>
+  <path class="arrow" d="M831 450 H864"/>
+  <text class="note" x="230" y="523">HTTP batches stay at 1 / 8 / 32 / 64; the added MLP load sweep uses batches 1 / 64.</text>
+  <rect x="20" y="550" width="1160" height="51" rx="9" fill="#fff" stroke="#dce2e9"/>
+  <text class="body" x="42" y="582">Faster model execution need not mean faster HTTP. No TensorRT engine or Triton server was run.</text>
+</svg>

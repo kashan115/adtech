@@ -1,0 +1,71 @@
+{
+  "user_id": "user-000000",
+  "candidate_count": 100,
+  "feature_seed": 314159,
+  "feature_source": "synthetic per-candidate records, independent of Lab 2 embeddings",
+  "conversion_value_usd": 50.0,
+  "ctr_checkpoint": "artifacts\\lab1-cpu-office-20261009\\first\\ctr_logistic_cpu.pt",
+  "cvr_checkpoint": "artifacts\\lab3-cpu-office-20261009\\cvr\\cvr_logistic_cpu.pt",
+  "candidate": {
+    "retrieval_position": 1,
+    "ad": {
+      "ad_id": "ad-078834",
+      "bid_usd": 2.778881529842299,
+      "billing": "cpc",
+      "quality": 0.65688440155953,
+      "countries": [
+        "US"
+      ],
+      "active": true,
+      "remaining_budget_usd": 100.0,
+      "frequency_cap": 5,
+      "user_impressions": 3
+    },
+    "features": {
+      "dense": [
+        1.304176654150144,
+        6.702104778976122,
+        2.08907920026522,
+        6.321628027422992,
+        15.504413790126758,
+        3.094119251328861,
+        1.0771300688400716,
+        0.4545164358524607,
+        6.199755540868285,
+        0.7761971654617658,
+        5.6783423131415836,
+        4.656716769276101,
+        1.2526054603453969
+      ],
+      "categorical": [
+        "1b",
+        "5b",
+        "b",
+        "1b",
+        "41",
+        "2f",
+        "5a",
+        "45",
+        "30",
+        "4c",
+        "7",
+        "52",
+        "3d",
+        "17",
+        "22",
+        "16",
+        "29",
+        "1a",
+        "21",
+        "3f",
+        "50",
+        "56",
+        "27",
+        "7",
+        "26",
+        "28"
+      ]
+    }
+  },
+  "note": "One complete record from the 100-candidate request, not a 100-row batch"
+}

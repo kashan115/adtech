@@ -1,0 +1,188 @@
+{
+  "scope": "Local arithmetic; GPU rates and USD prices are deliberately hypothetical",
+  "baseline_parameters": {
+    "target_qps": 10000,
+    "qps_per_gpu": 2000,
+    "headroom": 0.7,
+    "failures": 1,
+    "gpu_hourly_cost": 3,
+    "other_hourly_cost": 5,
+    "successful_qps": 10000
+  },
+  "latency_budget": [
+    {
+      "stage": "Ingress, authentication, eligibility",
+      "budget_ms": 10
+    },
+    {
+      "stage": "Retrieval",
+      "budget_ms": 15
+    },
+    {
+      "stage": "Online features",
+      "budget_ms": 10
+    },
+    {
+      "stage": "Complete ranking work",
+      "budget_ms": 30
+    },
+    {
+      "stage": "Bid policy and response construction",
+      "budget_ms": 5
+    },
+    {
+      "stage": "Network and serialization",
+      "budget_ms": 10
+    },
+    {
+      "stage": "Queue allowance",
+      "budget_ms": 10
+    },
+    {
+      "stage": "Safety margin",
+      "budget_ms": 10
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "01-baseline",
+      "label": "Baseline",
+      "parameters": {
+        "target_qps": 10000,
+        "qps_per_gpu": 2000,
+        "headroom": 0.7,
+        "failures": 1,
+        "gpu_hourly_cost": 3,
+        "other_hourly_cost": 5,
+        "successful_qps": 10000
+      },
+      "hypothetical_on_time_qps_for_cost": 10000
+    },
+    {
+      "scenario": "02-no-reserve",
+      "label": "No failure reserve",
+      "parameters": {
+        "target_qps": 10000,
+        "qps_per_gpu": 2000,
+        "headroom": 0.7,
+        "failures": 0,
+        "gpu_hourly_cost": 3,
+        "other_hourly_cost": 5,
+        "successful_qps": 10000
+      },
+      "hypothetical_on_time_qps_for_cost": 10000
+    },
+    {
+      "scenario": "03-full-use",
+      "label": "Use 100% of measured capacity",
+      "parameters": {
+        "target_qps": 10000,
+        "qps_per_gpu": 2000,
+        "headroom": 1.0,
+        "failures": 1,
+        "gpu_hourly_cost": 3,
+        "other_hourly_cost": 5,
+        "successful_qps": 10000
+      },
+      "hypothetical_on_time_qps_for_cost": 10000
+    },
+    {
+      "scenario": "04-more-headroom",
+      "label": "Use only 50% of measured capacity",
+      "parameters": {
+        "target_qps": 10000,
+        "qps_per_gpu": 2000,
+        "headroom": 0.5,
+        "failures": 1,
+        "gpu_hourly_cost": 3,
+        "other_hourly_cost": 5,
+        "successful_qps": 10000
+      },
+      "hypothetical_on_time_qps_for_cost": 10000
+    },
+    {
+      "scenario": "05-double-peak",
+      "label": "Double peak; same average delivery",
+      "parameters": {
+        "target_qps": 20000,
+        "qps_per_gpu": 2000,
+        "headroom": 0.7,
+        "failures": 1,
+        "gpu_hourly_cost": 3,
+        "other_hourly_cost": 5,
+        "successful_qps": 10000
+      },
+      "hypothetical_on_time_qps_for_cost": 10000
+    },
+    {
+      "scenario": "06-quiet-average",
+      "label": "One tenth average delivery",
+      "parameters": {
+        "target_qps": 10000,
+        "qps_per_gpu": 2000,
+        "headroom": 0.7,
+        "failures": 1,
+        "gpu_hourly_cost": 3,
+        "other_hourly_cost": 5,
+        "successful_qps": 1000
+      },
+      "hypothetical_on_time_qps_for_cost": 1000
+    },
+    {
+      "scenario": "07-late-delivery",
+      "label": "Failed and late delivery",
+      "parameters": {
+        "target_qps": 10000,
+        "qps_per_gpu": 2000,
+        "headroom": 0.7,
+        "failures": 1,
+        "gpu_hourly_cost": 3,
+        "other_hourly_cost": 5,
+        "successful_qps": 8000
+      },
+      "hypothetical_on_time_qps_for_cost": 7500
+    },
+    {
+      "scenario": "08-faster-hypothesis",
+      "label": "Hypothetical double per-GPU throughput",
+      "parameters": {
+        "target_qps": 10000,
+        "qps_per_gpu": 4000,
+        "headroom": 0.7,
+        "failures": 1,
+        "gpu_hourly_cost": 3,
+        "other_hourly_cost": 5,
+        "successful_qps": 10000
+      },
+      "hypothetical_on_time_qps_for_cost": 10000
+    },
+    {
+      "scenario": "09-four-gpu-node",
+      "label": "Reserve a four-GPU node",
+      "parameters": {
+        "target_qps": 10000,
+        "qps_per_gpu": 2000,
+        "headroom": 0.7,
+        "failures": 4,
+        "gpu_hourly_cost": 3,
+        "other_hourly_cost": 5,
+        "successful_qps": 10000
+      },
+      "hypothetical_on_time_qps_for_cost": 10000
+    },
+    {
+      "scenario": "10-correct-request-unit",
+      "label": "2,000 candidate pairs/s, not opportunities/s",
+      "parameters": {
+        "target_qps": 10000,
+        "qps_per_gpu": 20,
+        "headroom": 0.7,
+        "failures": 1,
+        "gpu_hourly_cost": 3,
+        "other_hourly_cost": 5,
+        "successful_qps": 10000
+      },
+      "hypothetical_on_time_qps_for_cost": 10000
+    }
+  ]
+}

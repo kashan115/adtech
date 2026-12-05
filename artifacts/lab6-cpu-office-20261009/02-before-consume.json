@@ -1,0 +1,14 @@
+{
+  "transport": "sqlite",
+  "features": {
+    "found": false,
+    "user_id": "user-0",
+    "ad_id": "ad-035871",
+    "impressions": 0,
+    "clicks": 0,
+    "conversions": 0,
+    "smoothed_ctr": 0.1,
+    "prior": "Beta(1,9), explicit cold-start prior",
+    "event_age_seconds": null
+  }
+}

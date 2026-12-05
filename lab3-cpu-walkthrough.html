@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CPU ranking workshop: score Lab 2's 100 candidates with trained CTR and conditional CVR models, trace actual inputs and outputs, and understand expected value, bid units, and ranking versus auctions.">
+  <title>Lab 3: Your CPU Ranking and Expected Value Workshop</title>
+  <style>
+    :root { color-scheme: light; --ink: #17304a; --muted: #4f657b; --paper: #fff; --canvas: #edf3f8; --line: #d6e2ed; --accent: #6550a5; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font: 16px/1.65 system-ui, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+    a { color: #554294; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible, pre:focus-visible, .table-wrap:focus-visible { outline: 3px solid #c16a00; outline-offset: 4px; }
+    header { background: #26304f; color: white; padding: 48px max(24px, calc((100vw - 1080px) / 2)); }
+    header p { max-width: 890px; color: #e2e7f6; }
+    header a { color: #ded0ff; }
+    h1 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.13; max-width: 920px; margin: 12px 0 22px; }
+    h2 { font-size: 1.8rem; line-height: 1.25; margin: 8px 0 18px; }
+    h3 { font-size: 1.2rem; margin: 26px 0 10px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 750; }
+    .tags, .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tag { border: 1px solid #657197; border-radius: 99px; padding: 4px 12px; font-size: .85rem; }
+    nav { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid var(--line); }
+    nav .links { display: flex; gap: 18px; max-width: 1130px; margin: auto; padding: 15px 24px; overflow-x: auto; }
+    nav a { flex: 0 0 auto; font-size: .9rem; font-weight: 700; text-decoration: none; }
+    main { max-width: 1128px; margin: auto; padding: 26px 24px 60px; min-width: 0; }
+    section { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 4vw, 38px); margin-bottom: 24px; min-width: 0; }
+    section > :last-child { margin-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 20px; background: #f5f8fb; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+    .card h3 { margin-top: 0; }
+    .callout { border-left: 4px solid var(--accent); background: #f0ecfb; padding: 16px 20px; margin: 20px 0; }
+    .warning { border-color: #ac6500; background: #fff5e6; }
+    .muted { color: var(--muted); font-size: .92rem; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .93rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: #edf0f8; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tr.highlight { background: #f2effc; }
+    code { font: .89em/1.5 Consolas, "Courier New", monospace; background: #edf3f7; border-radius: 4px; padding: 2px 5px; }
+    pre { background: #19263d; color: #e6f1f8; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: .9rem; }
+    pre code { background: none; padding: 0; color: inherit; }
+    li { margin: 7px 0; }
+    .flow { margin: 20px 0; }
+    .flow span { padding: 10px 14px; border-radius: 8px; background: #efedf8; font-weight: 650; }
+    .flow b { color: var(--accent); }
+    details { border: 1px solid var(--line); border-radius: 10px; padding: 15px 18px; margin: 12px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { text-align: center; padding: 5px 24px 35px; color: var(--muted); }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } main { padding: 18px 12px; } header { padding: 35px 22px; } h2 { font-size: 1.5rem; } }
+    @media print { body { background: white; font-size: 10pt; } nav { display: none; } header { padding: 18px; background: white; color: black; } header p, header a { color: black; } main { max-width: none; padding: 0; } section { border: 0; padding: 15px 0; } h2, h3 { break-after: avoid; } tr, .callout { break-inside: avoid; } pre { white-space: pre-wrap; background: #f4f4f4; color: black; } table { min-width: 0; } .table-wrap { overflow: visible; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Lab 03 / CPU office desktop / measured 9 October 2026</div>
+    <h1>Turn 100 candidates<br>into an explained ranking.</h1>
+    <p>Reuse the CTR model from Lab 1, add a separately trained conversion model, and score the exact shortlist saved by Lab 2. Follow one ad from its raw features to its probabilities, expected value, and new position.</p>
+    <div class="tags"><span class="tag">100 saved candidates</span><span class="tag">2 trained logistic models</span><span class="tag">Actual input/output examples</span><span class="tag">CPU only</span></div>
+    <p><a href="lab2-cpu-walkthrough.html">Previous: CPU Lab 2</a> &middot; <a href="lab1-cpu-walkthrough.html">CTR training recap</a> &middot; <a href="README.md">Project overview</a> &middot; <a href="labs/03-ranking/README.md">Lab 3 reference notes</a></p>
+  </header>
+  <nav aria-label="Ranking workshop sections"><div class="links">
+    <a href="#start">Start here</a><a href="#input">Input</a><a href="#models">Two models</a><a href="#math">Value math</a><a href="#run">Run it</a><a href="#output">Output</a><a href="#objectives">Compare orders</a><a href="#speed">CPU timing</a><a href="#artifacts">Your files</a><a href="#practice">Practice</a><a href="#next">Next lab</a>
+  </div></nav>
+  <main>
+    <div class="callout"><strong>New real-data track:</strong> <a href="real-data-labs-walkthrough.html#lab3">Rank the exact Criteo rows returned by retrieval using the real-trained CTR model</a>. Bids and CVR remain simulated. This page preserves the original synthetic recording.</div>
+    <section id="start">
+      <div class="eyebrow">The question this lab answers</div>
+      <h2>Which candidate ranks highest for which objective?</h2>
+      <div class="flow" aria-label="Ranking flow"><span>Lab 2: 100 IDs</span><b aria-hidden="true">&rarr;</b><span>Features + bids</span><b aria-hidden="true">&rarr;</b><span>CTR + CVR models</span><b aria-hidden="true">&rarr;</b><span>Value + ordered candidates</span></div>
+      <div class="grid">
+        <div class="card"><h3>Completed here</h3><p>Reused the trained logistic CTR checkpoint. Trained a separate logistic CVR model on 20,000 synthetic clicked examples. Scored all 100 candidates, compared four orders, saved every input and output, and measured the CPU ranking path.</p></div>
+        <div class="card"><h3>Not claimed</h3><p>No real ad outcomes, Criteo conversions, learned retrieval-to-ranking feature mapping, GPU execution, production-quality bidding, auction winner, or realized revenue. The two models are trained, but their training data and candidate attributes are synthetic.</p></div>
+      </div>
+      <div class="callout"><strong>Start with one ad:</strong> <code>ad-078834</code> was first in Lab 2's similarity order. It is <strong>63rd by CTR, 22nd by expected seller revenue, and 47th by advertiser gross value</strong>. The candidate did not change; the scoring objective did.</div>
+      <p>Read <strong>Input &rarr; Two models &rarr; Value math &rarr; Output</strong> first. Then use the saved-input command to reproduce the actual top-ranked IDs.</p>
+    </section>
+
+    <section id="input">
+      <div class="eyebrow">01 / what goes into ranking?</div>
+      <h2>Candidate IDs are only the beginning</h2>
+      <p>We use the 100 IDs for <code>user-000000</code> from Lab 2's <code>analysis.json</code>: the saved HNSW <strong>efSearch 512</strong> shortlist. Lab 3 scores this one user's candidates, not all 10,000 Lab 2 users. It neither retrieves another shortlist nor restores the two exact neighbors that this shortlist missed.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Ranking input shapes"><table>
+        <thead><tr><th scope="col">Input</th><th scope="col">Actual shape or value</th><th scope="col">Purpose</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Candidates</th><td>100 unique ad IDs</td><td>Retain identity while scores and positions change.</td></tr>
+          <tr><th scope="row">Numeric features</th><td><code>(100, 13)</code></td><td>13 raw numeric values per candidate, transformed separately by each checkpoint.</td></tr>
+          <tr><th scope="row">Categorical features</th><td><code>(100, 26)</code></td><td>26 strings per candidate, hashed to field-specific bucket indices.</td></tr>
+          <tr><th scope="row">Ad metadata</th><td>Bid, CPC billing, quality, country, budget, frequency state</td><td>Bid supplies the revenue calculation. Eligibility and quality are for the later auction.</td></tr>
+          <tr><th scope="row">Value assumption</th><td>USD 50 per conversion for every ad</td><td>Compute illustrative advertiser gross value, not profit.</td></tr>
+          <tr><th scope="row">Models</th><td>One CTR checkpoint + one conditional-CVR checkpoint</td><td>Produce two different probabilities per candidate: 200 scores total.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warning"><strong>The 64-dimensional retrieval vector is not the ranker's input.</strong> A real system fetches compatible user/ad/context features. This workshop generates 13 numeric and 26 categorical values using seed 314159, independently of the retrieval embeddings. Reusing an ad ID does not turn those values into real advertiser features.</div>
+      <h3>Actual input preview: the first retrieved ad</h3>
+      <p>Only three numeric values and three category strings are shown here, rounded for reading. <code>sample-input.json</code> contains this ad's full 13 + 26 fields; <code>ranking-input.json</code> contains all 100 complete records.</p>
+      <pre tabindex="0"><code>{
+  "user_id": "user-000000",
+  "candidate_count": 100,
+  "candidate_preview": {
+    "ad_id": "ad-078834",
+    "dense_fields": 13,
+    "dense_first_3": [1.304177, 6.702105, 2.089079],
+    "categorical_fields": 26,
+    "categorical_first_3": ["1b", "5b", "b"],
+    "billing": "cpc",
+    "bid_usd": 2.778882
+  }
+}</code></pre>
+      <p>The strings are synthetic category values, not secret business labels. We do not invent meanings for Criteo's undisclosed fields. The bid and quality factor are not fed into these two logistic models; they have separate downstream roles.</p>
+      <details open><summary>Keep each feature record attached to its ad ID</summary><p>The generator assigns features in shortlist order. Save the paired ad and feature record; do not shuffle IDs and then attach features by a different row order. The saved request preserves each pairing. In production, use versioned keys, point-in-time joins, and explicit feature contracts.</p></details>
+    </section>
+
+    <section id="models">
+      <div class="eyebrow">02 / two probabilities, two meanings</div>
+      <h2>A click model is not a conversion model</h2>
+      <div class="grid">
+        <div class="card"><h3>CTR: will the impression get a click?</h3><p><code>pCTR = P(click | impression, context)</code></p><p>Reused <code>ctr_logistic_cpu.pt</code> from Lab 1. Its synthetic labels describe clicks on impressions. We did not retrain it for this lesson.</p></div>
+        <div class="card"><h3>Conditional CVR: will a click convert?</h3><p><code>pCVR = P(conversion | click, context)</code></p><p>Trained <code>cvr_logistic_cpu.pt</code> separately. Its 20,000 synthetic rows represent clicked examples with simulated conversion labels, not a filtered export of real click events.</p></div>
+      </div>
+      <p>Both use a logistic architecture with <strong>26,638 parameters each</strong>, but have different weights, targets, and fitted preprocessing. Each training run uses 16,000 training rows and 4,000 held-out rows, with five epochs. CTR uses seed 42; CVR uses seed 43. The split is first 80% / final 20%, not an inferred real-world time split.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Trained model holdout measurements"><table>
+        <thead><tr><th scope="col">Model / own holdout</th><th scope="col">Positive rate</th><th scope="col">ROC AUC</th><th scope="col">Log loss</th><th scope="col">10-bin ECE</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reused CTR</th><td>17.10%</td><td>0.6674</td><td>0.4301</td><td>0.0194</td></tr>
+          <tr><th scope="row">New conditional CVR</th><td>10.25%</td><td>0.5938</td><td>0.3261</td><td>0.0090</td></tr>
+        </tbody>
+      </table></div>
+      <p>These are measurements on <strong>different targets and populations</strong>, not a head-to-head CTR-versus-CVR contest. CVR has modest discrimination: AUC 0.5938 is above the constant baseline's 0.5, but this is not a production-ready model. The 100 candidates being ranked have no observed click or conversion labels.</p>
+      <details open><summary>What was the new CVR model trained to predict?</summary><p>The synthetic training set contains 1,697 conversions among 16,000 clicked examples; the holdout contains 410 among 4,000. Reloading the checkpoint reproduced its holdout metrics. A constant prediction using the training conversion rate, 10.6063%, has holdout log loss 0.3306; the trained model has 0.3261.</p><p>The constant baseline also has lower ECE, 0.0036 versus 0.0090, despite having no ranking discrimination. <strong>Low calibration error alone does not prove a useful ranker.</strong> Check discrimination, calibration, population slices, and downstream outcomes together.</p></details>
+      <h3>Each model must reuse its own preprocessing</h3>
+      <p>Numeric fields follow <code>log1p(max(raw, 0))</code>, then subtract that checkpoint's training mean and divide by its training scale. Categories use the saved hashing contract with 1,024 buckets per field. Do not refit statistics on the 100 candidates.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Actual feature preprocessing example"><table>
+        <thead><tr><th scope="col">First numeric field</th><th scope="col">CTR path</th><th scope="col">CVR path</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Same raw input</th><td>1.304177</td><td>1.304177</td></tr>
+          <tr><th scope="row">Saved mean of log-transformed feature</th><td>1.405340</td><td>1.408450</td></tr>
+          <tr><th scope="row">Saved scale</th><td>0.707286</td><td>0.712925</td></tr>
+          <tr><th scope="row">Standardized model input</th><td>-0.806768</td><td>-0.804751</td></tr>
+        </tbody>
+      </table></div>
+      <p>The first three category indices are <code>[705, 569, 234]</code> in both models because their hashing settings match. Their numeric statistics do not match. Each model emits logits shaped <code>(100, 1)</code>; sigmoid and flattening produce a probability array shaped <code>(100,)</code>.</p>
+      <div class="callout warning"><strong>Target guard:</strong> the trained ranking command checks that the CTR checkpoint has target <code>ctr</code> and the CVR checkpoint has target <code>cvr</code>. Passing the CTR checkpoint twice is rejected. Criteo click labels are not conversion labels.</div>
+    </section>
+
+    <section id="math">
+      <div class="eyebrow">03 / translate probabilities into comparable values</div>
+      <h2>Name the objective and keep the units</h2>
+      <p>For click-attributed conversions, the probability chain rule gives:</p>
+      <pre tabindex="0"><code>pConversionPerImpression = pCTR * pCVRgivenClick
+
+Advertiser gross value / impression
+  = pCTR * pCVRgivenClick * conversionValueUSD
+
+CPC expected CPM = 1000 * pCTR * bidUSDPerClick
+CPA expected CPM = 1000 * pCTR * pCVRgivenClick * bidUSDPerConversion
+CPM expected CPM = bidUSDPerThousandImpressions</code></pre>
+      <p>Conditional CVR already means &ldquo;given a click,&rdquo; so this multiplication does not assume click and conversion are independent. View-through conversions are outside this definition. If a model instead predicts conversion <strong>per impression</strong>, do not multiply its output by CTR again.</p>
+      <div class="grid">
+        <div class="card"><h3>Seller objective used by the CLI</h3><p>Sort by expected seller revenue <strong>at the bid</strong>, in USD per 1,000 impressions, before quality and auction pricing. Every generated ad uses CPC, so the score depends on CTR and bid, not CVR.</p></div>
+        <div class="card"><h3>Advertiser objective shown alongside it</h3><p>Estimate gross conversion value per impression using both probabilities and the illustrative USD 50 conversion value. Gross value is not profit: auction payment, inference cost, and other costs have not been subtracted.</p></div>
+      </div>
+      <h3>Actual calculation for ad-078834</h3>
+      <pre tabindex="0"><code>Predicted click probability            = 0.1428375840  (~14.2838%)
+Predicted conversion probability/click = 0.1250834167  (~12.5083%)
+Predicted conversion / impression      = 0.0178666130  (~1.7867%)
+
+CPC bid                               = $2.7788815298 / click
+Expected seller value / impression    ~ $0.396929
+Expected CPM                          ~ $396.929 / 1,000 impressions
+
+Assumed advertiser conversion value   = $50
+Advertiser gross value / impression   ~ $0.893331</code></pre>
+      <p>Calculations use saved full-precision values; displayed values are rounded. The library's advertiser-value multiplication includes float32 rounding. These deliberately synthetic rates and bids are not realistic market forecasts.</p>
+      <div class="callout warning"><strong>Expected CPM is a ranking score, not the clearing price.</strong> No impression has been served, no conversion has been observed, and no money has been collected. Quality, eligibility, and the auction rule can change the eventual allocation and price.</div>
+      <details open><summary>A separate, simple bid-unit example</summary><p>For CTR 10% and conditional CVR 20%, a USD 2 CPC bid gives USD 200 expected CPM; a USD 20 CPA bid gives USD 400 expected CPM; a USD 8 CPM bid gives USD 8 expected CPM. The input bid numbers cannot be compared directly because their units differ.</p></details>
+      <p><a href="labs/03-ranking/README.md">Review the expected-value ranking examples and exercises</a>.</p>
+    </section>
+
+    <section id="run">
+      <div class="eyebrow">04 / use the existing environment</div>
+      <h2>Read the saved run, then reproduce it</h2>
+      <h3 id="environment">No additional installation was needed</h3>
+      <p>The existing <code>.venv</code> already contains Python 3.12.10, PyTorch 2.14.1+cpu, and NumPy 1.26.3. The experiment used four PyTorch threads. No CUDA, GPU driver, cloud deployment, or global Python change was required.</p>
+      <pre tabindex="0"><code>Set-Location C:\Users\kkashanjat\ADTECH
+$env:OMP_NUM_THREADS = '4'
+$env:MKL_NUM_THREADS = '4'
+$env:OPENBLAS_NUM_THREADS = '4'
+
+$run = '.\artifacts\lab3-cpu-office-20261009'
+$report = Get-Content "$run\ranking.json" -Raw | ConvertFrom-Json
+$report.prediction_source.kind
+$report.candidate_count</code></pre>
+      <p>The saved report identifies <code>trained_checkpoints_on_synthetic_candidate_features</code> and 100 candidates. Omitting both checkpoints uses an <code>analytical_synthetic_demo_not_trained</code> instead; supplying only one checkpoint is an error.</p>
+      <h3>Train another CVR checkpoint and rank into a new folder</h3>
+      <p>These commands keep the recorded run intact. They require the Lab 1 CTR checkpoint and Lab 2 handoff already saved on this desktop. There is no need to rerun the 100K-ad retrieval benchmark.</p>
+      <pre tabindex="0"><code>$rerun = ".\artifacts\lab3-rerun-$(Get-Date -Format yyyyMMdd-HHmmss)"
+$ctr = '.\artifacts\lab1-cpu-office-20261009\first\ctr_logistic_cpu.pt'
+$retrieval = '.\artifacts\lab2-cpu-office-20261009\analysis.json'
+
+.\.venv\Scripts\adlab.exe train --synthetic --target cvr --rows 20000 --models logistic --devices cpu --buckets 1024 --epochs 5 --batch-size 256 --threads 4 --iterations 1000 --warmup 100 --seed 43 --output "$rerun\cvr"
+.\.venv\Scripts\adlab.exe rank --candidates 100 --seed 314159 --retrieval-report $retrieval --ctr-checkpoint $ctr --cvr-checkpoint "$rerun\cvr\cvr_logistic_cpu.pt" --output "$rerun\ranking.json"</code></pre>
+      <p>Seed 314159 generates the candidate features and catalog; it is different from the models' training seeds. This is a reproducible synthetic scoring exercise, not a measured production relevance improvement.</p>
+      <details><summary>Replay the original analysis and timing evidence</summary><p>The following script reloads both models, checks all 100 outputs, compares objectives, runs the counterfactuals, and repeats the timings. It replaces the original run's derived analysis, CSV, samples, and evidence, but does not retrain or replace its checkpoints or <code>ranking.json</code>. Copy the run folder first if you need to preserve the exact timing snapshot. This HTML does not refresh automatically.</p><pre tabindex="0"><code>.\.venv\Scripts\python.exe .\artifacts\lab3-cpu-office-20261009\analyze_ranking.py</code></pre></details>
+    </section>
+
+    <section id="output">
+      <div class="eyebrow">05 / what comes out?</div>
+      <h2>100 scored records, not a single winning ad</h2>
+      <p><code>ranking.json</code> contains 100 complete ad records, their CTR/CVR probabilities, expected CPM, and advertiser gross value, ordered by descending expected CPM. Exact score ties use ascending ad ID. The separate analysis records retrieval, CTR, seller-value, and advertiser-value positions.</p>
+      <h3>Actual output preview for the same input ad</h3>
+      <pre tabindex="0"><code>{
+  "user_id": "user-000000",
+  "ranking_population": 100,
+  "ad_id": "ad-078834",
+  "p_ctr": 0.142838,
+  "p_cvr_given_click": 0.125083,
+  "p_conversion_per_impression": 0.017867,
+  "expected_cpm_usd": 396.928724,
+  "advertiser_value_per_impression_usd": 0.893331,
+  "rank_retrieval": 1,
+  "rank_ctr": 63,
+  "rank_seller": 22,
+  "rank_advertiser": 47,
+  "auction_run": false
+}</code></pre>
+      <h3>Actual top ten by bid-based expected seller revenue</h3>
+      <p>All values below are from the trained-model run, before filtering and quality adjustments. &ldquo;Pass&rdquo; means the simple US eligibility checks pass before any auction floor; it does not mean an ad wins.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Top ten ranked candidates"><table>
+        <thead><tr><th scope="col">Rank</th><th scope="col">Ad ID</th><th scope="col">CTR %</th><th scope="col">CVR/click %</th><th scope="col">CPC bid USD</th><th scope="col">Expected CPM USD</th><th scope="col">US check</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td>1</td><th scope="row">ad-069166</th><td>49.0713</td><td>11.7632</td><td>1.929036</td><td>946.602</td><td>Frequency cap</td></tr>
+          <tr><td>2</td><th scope="row">ad-035871</th><td>32.2497</td><td>7.1891</td><td>2.905667</td><td>937.070</td><td>Pass</td></tr>
+          <tr><td>3</td><th scope="row">ad-080581</th><td>39.2407</td><td>12.7414</td><td>1.945345</td><td>763.367</td><td>Pass</td></tr>
+          <tr><td>4</td><th scope="row">ad-071736</th><td>27.3116</td><td>8.3271</td><td>2.498543</td><td>682.393</td><td>Frequency cap</td></tr>
+          <tr><td>5</td><th scope="row">ad-077383</th><td>24.2649</td><td>13.1091</td><td>2.680023</td><td>650.306</td><td>Frequency cap</td></tr>
+          <tr><td>6</td><th scope="row">ad-007032</th><td>37.0623</td><td>10.6690</td><td>1.718262</td><td>636.827</td><td>Pass</td></tr>
+          <tr><td>7</td><th scope="row">ad-016356</th><td>18.8667</td><td>9.6429</td><td>2.885507</td><td>544.401</td><td>Country</td></tr>
+          <tr><td>8</td><th scope="row">ad-000899</th><td>23.0237</td><td>14.8213</td><td>2.321416</td><td>534.476</td><td>Pass</td></tr>
+          <tr><td>9</td><th scope="row">ad-013520</th><td>27.9276</td><td>13.0074</td><td>1.898143</td><td>530.105</td><td>Pass</td></tr>
+          <tr><td>10</td><th scope="row">ad-016720</th><td>35.8681</td><td>10.7048</td><td>1.468248</td><td>526.633</td><td>Pass</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warning"><strong>Rank 1 is frequency-capped.</strong> <code>ad-069166</code> is not an auction winner and must not be served merely because it has the highest score. Of these 100 candidates, 64 pass the starter's US eligibility checks before a floor; 36 have at least one rejection reason. Lab 4 will apply eligibility, quality, and pricing.</div>
+      <h3>Run the full saved request through both models yourself</h3>
+      <p>This command loads all 100 full records, not the shortened HTML previews. Run it from <code>C:\Users\kkashanjat\ADTECH</code>.</p>
+      <pre tabindex="0"><code>@'
+import json
+from pathlib import Path
+import torch
+from adtech_lab.auction import Ad
+from adtech_lab.data import Record
+from adtech_lab.models import Predictor
+from adtech_lab.ranking import rank_candidates
+
+torch.set_num_threads(4)
+root = Path(r"artifacts\lab3-cpu-office-20261009")
+payload = json.loads((root / "ranking-input.json").read_text())
+ctr = Predictor(payload["ctr_checkpoint"])
+cvr = Predictor(payload["cvr_checkpoint"])
+if (ctr.target, cvr.target) != ("ctr", "cvr"):
+    raise ValueError("Expected separate CTR and conditional CVR models")
+ads = [Ad(**row["ad"]) for row in payload["candidates"]]
+records = [Record(**row["features"]) for row in payload["candidates"]]
+p_ctr, p_cvr = ctr.predict(records), cvr.predict(records)
+ranked = rank_candidates(ads, p_ctr, p_cvr, payload["conversion_value_usd"])
+print("Inputs:", len(records), "records; probability shapes:", p_ctr.shape, p_cvr.shape)
+for position, item in enumerate(ranked[:3], 1):
+    print(f"{position}: {item.ad.ad_id}; CTR={item.p_ctr:.6f}; "
+          f"CVR={item.p_cvr_given_click:.6f}; eCPM=${item.expected_cpm_usd:.3f}")
+'@ | .\.venv\Scripts\python.exe -</code></pre>
+      <pre tabindex="0"><code>Inputs: 100 records; probability shapes: (100,) (100,)
+1: ad-069166; CTR=0.490713; CVR=0.117632; eCPM=$946.602
+2: ad-035871; CTR=0.322497; CVR=0.071891; eCPM=$937.070
+3: ad-080581; CTR=0.392407; CVR=0.127414; eCPM=$763.367</code></pre>
+    </section>
+
+    <section id="objectives">
+      <div class="eyebrow">06 / the same candidates, different orders</div>
+      <h2>Highest CTR is not the definition of best value</h2>
+      <p>CTR, seller value, and advertiser gross value happen to share the same first candidate in this run. <strong>Their complete orders still differ.</strong> We did not change the seed to force different winners.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of candidate orderings"><table>
+        <thead><tr><th scope="col">Ordering objective</th><th scope="col">First candidate</th><th scope="col">Top-ten overlap with seller order</th><th scope="col">Positions different from seller order</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Retrieval similarity</th><td>ad-078834</td><td>1 / 10</td><td>100 / 100</td></tr>
+          <tr><th scope="row">CTR probability</th><td>ad-069166</td><td>5 / 10</td><td>98 / 100</td></tr>
+          <tr><th scope="row">Seller expected CPM</th><td>ad-069166</td><td>10 / 10</td><td>0 / 100</td></tr>
+          <tr><th scope="row">Advertiser gross value</th><td>ad-069166</td><td>5 / 10</td><td>97 / 100</td></tr>
+        </tbody>
+      </table></div>
+      <p>These overlaps describe different objectives on independent synthetic features. They are <strong>not relevance accuracy, Recall@K against a relevance label, or measured revenue lift</strong>. Since every conversion is assigned the same USD 50 value here, advertiser-value order is also conversion-probability order.</p>
+      <h3>A real rank reversal within the saved top three</h3>
+      <p><code>ad-035871</code> has lower CTR than <code>ad-080581</code> (32.2497% versus 39.2407%), but a larger CPC bid (USD 2.905667 versus 1.945345). It therefore ranks higher on seller value: <strong>USD 937.070 versus 763.367 expected CPM</strong>. Advertiser gross value prefers the other ad: approximately USD 1.159238 versus 2.499906 per impression.</p>
+      <h3>Controlled changes to the first retrieved ad</h3>
+      <p>The analysis changed only <code>ad-078834</code>, held all other candidates fixed, and recomputed the ranking. These are arithmetic counterfactuals, not observed advertiser behavior or calibrated model improvements.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Bid and CVR counterfactuals"><table>
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Seller rank</th><th scope="col">Expected CPM USD</th><th scope="col">Advertiser gross USD / impression</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Original</th><td>22</td><td>396.929</td><td>0.893331</td></tr>
+          <tr><th scope="row">Double this ad's CPC bid</th><td>3</td><td>793.857</td><td>0.893331</td></tr>
+          <tr><th scope="row">Double this ad's conditional CVR</th><td>22</td><td>396.929</td><td>1.786661</td></tr>
+        </tbody>
+      </table></div>
+      <p>The CVR experiment caps probabilities at 1, although the cap is not reached here. Increasing CVR changes advertiser gross value but <strong>does not change any CPC seller ranking</strong>. Increasing a bid can improve position while making advertiser profit worse; gross conversion value alone does not account for the payment.</p>
+    </section>
+
+    <section id="speed">
+      <div class="eyebrow">07 / measure the boundary you actually mean</div>
+      <h2>Two model forwards are not the entire ranking path</h2>
+      <p>Each timing sample ranks the same 100-candidate request with both models. Each path has 20 untimed warmups and 500 serial timed repetitions, using four PyTorch threads. Both paths return identical rankings.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="CPU ranking timing measurements"><table>
+        <thead><tr><th scope="col">Measured boundary</th><th scope="col">Mean ms / request</th><th scope="col">p99 ms / request</th><th scope="col">Rank requests / second</th><th scope="col">Candidate pairs / second</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Raw features: two preprocessors + models + value + sort</th><td>9.838</td><td>15.340</td><td>101.63</td><td>10,163.48</td></tr>
+          <tr><th scope="row">Already-encoded tensors: models + value + sort</th><td>1.667</td><td>2.658</td><td>599.77</td><td>59,976.83</td></tr>
+        </tbody>
+      </table></div>
+      <p>One <strong>rank request</strong> contains 100 candidate pairs, each receiving two model predictions. The raw-feature path repeats hashing, numeric transforms, and tensor construction for each model. The pre-encoded path moves that work outside the timer; it is a different measurement boundary, not a deployed end-to-end optimization.</p>
+      <div class="callout"><strong>Profile before buying more GPU compute.</strong> Feature preparation and Python orchestration can cost more than these small model forwards. A real system must measure its own feature lookup, preprocessing, model execution, sorting, network, and queueing stages.</div>
+      <p class="muted">The passes exclude retrieval, feature generation or remote lookup, file/model loading, request queues, HTTP, and output serialization. They repeat one already-resident request and are not production QPS, an SLO, or evidence about diverse traffic. Do not subtract separately measured percentiles to estimate a stage's p99, or add Lab 2 p99 to this p99 and call it end-to-end p99.</p>
+      <h3>Small model size is not total process memory</h3>
+      <p>Each model has 106,552 parameter bytes; together they use 213,104 bytes, about <strong>208.11 KiB</strong>, for parameters. Each checkpoint file is 116,289 bytes and also stores metadata. These counts exclude Python, PyTorch, inputs, outputs, allocator retention, and any feature store. Peak memory was not measured.</p>
+    </section>
+
+    <section id="artifacts">
+      <div class="eyebrow">08 / your evidence stays on disk</div>
+      <h2>Inspect the complete inputs, not just screenshots</h2>
+      <pre tabindex="0"><code>C:\Users\kkashanjat\ADTECH\artifacts\lab3-cpu-office-20261009
+  cvr\cvr_logistic_cpu.pt
+  cvr\comparison.json
+  ranking.json
+  ranking-input.json
+  ranking.csv
+  sample-input.json
+  sample-output.json
+  analysis.json
+  ranking-evidence.npz
+  analyze_ranking.py</code></pre>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Saved ranking artifacts"><table>
+        <thead><tr><th scope="col">File</th><th scope="col">What it contains</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">cvr\cvr_logistic_cpu.pt</th><td>The newly trained conditional-CVR model with its own target and preprocessing.</td></tr>
+          <tr><th scope="row">cvr\comparison.json</th><td>CVR training losses, held-out quality, training duration, and separate model-forward benchmarks.</td></tr>
+          <tr><th scope="row">ranking.json</th><td>All 100 ranked ad records, model provenance, probabilities, and values. This is the input for Lab 4.</td></tr>
+          <tr><th scope="row">ranking-input.json</th><td>All 100 full feature records paired with ad metadata and source checkpoint paths.</td></tr>
+          <tr><th scope="row">ranking.csv</th><td>All 100 results in seller order, with alternative positions and US eligibility reasons. Open in Excel for inspection.</td></tr>
+          <tr><th scope="row">sample-input.json / sample-output.json</th><td>One complete input/output example for ad-078834 within the 100-candidate request.</td></tr>
+          <tr><th scope="row">analysis.json</th><td>Objective orders, counterfactuals, preprocessing trace, model summaries, CVR audit, raw timings, and source/checkpoint fingerprints.</td></tr>
+          <tr><th scope="row">ranking-evidence.npz</th><td>All candidate IDs, both encoded input matrices, both probability arrays, CVR holdout labels/predictions, and raw timing arrays.</td></tr>
+          <tr><th scope="row">analyze_ranking.py</th><td>The persistent replay and evidence-generation script, not a required web server.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The reused CTR checkpoint remains at <code>artifacts\lab1-cpu-office-20261009\first\ctr_logistic_cpu.pt</code>. The shortlist remains in <code>artifacts\lab2-cpu-office-20261009\analysis.json</code>. They were not replaced.</p>
+      <pre tabindex="0"><code>Import-Csv .\artifacts\lab3-cpu-office-20261009\ranking.csv |
+  Select-Object -First 10 ad_id, rank_ctr, rank_seller, expected_cpm_usd
+
+Start-Process .\artifacts\lab3-cpu-office-20261009\ranking.csv</code></pre>
+      <p class="muted">The HTML is a static, offline snapshot. It reads without generated artifacts, but running its examples requires the saved files and installed environment. Copy artifacts separately when moving machines; recreate rather than copy <code>.venv</code>.</p>
+    </section>
+
+    <section id="practice">
+      <div class="eyebrow">09 / explain it without memorizing a formula</div>
+      <h2>Five checks for understanding</h2>
+      <ol>
+        <li><strong>Trace the sample:</strong> explain why retrieval score 0.615230, CTR 0.142838, and conditional CVR 0.125083 are three different quantities for the same ad.</li>
+        <li><strong>Keep the denominator:</strong> convert 14.2838% CTR and 12.5083% CVR per click into approximately 1.7867% conversions per impression.</li>
+        <li><strong>Choose the objective:</strong> explain why ad-035871 outranks ad-080581 for seller value despite its lower CTR, and why advertiser value can prefer the opposite order.</li>
+        <li><strong>Predict a change:</strong> explain the recorded rank 22 &rarr; 3 movement after doubling the first ad's bid, and why doubling its CVR leaves its CPC seller position at 22.</li>
+        <li><strong>Challenge a tempting conclusion:</strong> explain why the top score, low calibration error, or the fastest pre-encoded timing is not enough to approve a real deployment.</li>
+      </ol>
+      <details open><summary>Why train CVR if CPC seller ranking does not use it?</summary><p>Conditional CVR supports advertiser-value analysis, conversion-oriented objectives and CPA normalization. It is not mathematically required for the simple CPC seller score. A production architecture may use different objectives or guardrails, but must state them rather than silently mixing incompatible scores.</p></details>
+      <details open><summary>Can a higher offline AUC make business results worse?</summary><p>Yes. Poor calibration can distort expected value; added latency can miss auction deadlines; higher costs or a different objective can outweigh model improvements. This experiment does not measure those business effects. Production evaluation needs valid labels, attribution windows, live-traffic guardrails, and on-time outcomes.</p></details>
+      <details open><summary>When is a missing conversion label really negative?</summary><p>Not necessarily immediately after a click. Define the attribution window, wait for label maturity, handle delayed events and censoring, and build point-in-time features. This workshop simulates labels and has no real attribution pipeline.</p></details>
+    </section>
+
+    <section id="next">
+      <div class="eyebrow">10 / ranking hands off to the auction</div>
+      <h2>Lab 4 must choose an eligible winner and a price</h2>
+      <p><strong>The next CPU experiment is now available:</strong> open the <a href="lab4-cpu-walkthrough.html">Lab 4 auction input/output walkthrough</a> to see these exact candidates filtered, quality-adjusted, and priced under both auction rules, including the actual rejection of the frequency-capped leader.</p>
+      <p>Use the saved <code>ranking.json</code> as the next lab's input. It retains all 100 candidates, including ineligible ones. The auction will apply country, activity, remaining-budget and frequency checks, a floor, a quality factor, and the configured pricing rule.</p>
+      <p>This scaffold demonstrates checks after ranking. Real systems commonly filter earlier and recheck mutable constraints at allocation time. Quality must be applied once, not accidentally multiplied into both ranking and the auction. The current top score is not a promise that the ad will serve.</p>
+      <div class="callout"><strong>You have finished this lesson when you can explain:</strong> the two targets, both preprocessing paths, the complete input/output shapes, each bid unit, seller value versus advertiser gross value, the actual rank changes, and why the frequency-capped top candidate cannot simply win.</div>
+      <p><a href="labs/03-ranking/README.md">Review the Lab 3 notes and exercises</a> &middot; <a href="lab4-cpu-walkthrough.html">Read Lab 4: auctions and eligibility</a></p>
+      <p class="muted">Implementation references: <a href="src/adtech_lab/ranking.py">ranking and value math</a>, <a href="src/adtech_lab/models.py">model/checkpoint inference</a>, <a href="src/adtech_lab/data.py">synthetic data and preprocessing</a>, and <a href="src/adtech_lab/auction.py">eligibility and auction rules</a>. Performance and sample values on this page come from the saved local run.</p>
+    </section>
+  </main>
+  <footer>CPU-first ranking with saved inputs, trained models, explicit units, and actual results. No external scripts, fonts, telemetry, or runtime network dependency.</footer>
+</body>
+</html>

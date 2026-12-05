@@ -1,0 +1,251 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "logical_cpus": 16,
+    "numpy": "1.26.3",
+    "process_rss_bytes": 214401024,
+    "process_rss_status": "measured current process RSS, not peak RSS",
+    "torch": "2.14.1+cpu",
+    "torch_threads": 4
+  },
+  "data_source": "synthetic_ctr",
+  "target": "ctr",
+  "split": {
+    "method": "first 80% train, final 20% holdout; no timestamps inferred",
+    "train_rows": 3276,
+    "holdout_rows": 820
+  },
+  "seed": 42,
+  "runs": [
+    {
+      "model": "logistic",
+      "device": "cpu",
+      "device_name": "CPU",
+      "cuda_runtime": null,
+      "checkpoint": "artifacts\\lab1-cpu-synthetic\\ctr_logistic_cpu.pt",
+      "parameters": 26638,
+      "parameter_bytes": 106552,
+      "training_seconds": 0.15463729994371533,
+      "training_examples_per_second": 42370.113823668595,
+      "training_boundary": "epochs, transfers, loss, optimizer; excludes parsing",
+      "epoch_log_losses": [
+        0.695000513496562,
+        0.6176209732144161
+      ],
+      "holdout": {
+        "examples": 820,
+        "positive_rate": 0.174390243902439,
+        "log_loss": 0.5837249902408557,
+        "roc_auc": 0.5825680966005929,
+        "auc_note": null,
+        "brier_score": 0.19787469468164473,
+        "ece_10_bins": 0.2179039786138186
+      },
+      "inference": [
+        {
+          "batch_size": 1,
+          "samples": 50,
+          "mean_ms": 0.41078798472881317,
+          "p50_ms": 0.38004969246685505,
+          "p95_ms": 0.4908098839223385,
+          "p99_ms": 0.6242011347785587,
+          "batches_per_second": 2431.055310184077,
+          "examples_per_second": 2431.055310184077,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 50,
+          "mean_ms": 0.5526519846171141,
+          "p50_ms": 0.5121498834341764,
+          "p95_ms": 0.740749994292855,
+          "p99_ms": 1.168636116199194,
+          "batches_per_second": 1807.4031426111105,
+          "examples_per_second": 14459.225140888884,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 50,
+          "mean_ms": 0.5375479813665152,
+          "p50_ms": 0.480499817058444,
+          "p95_ms": 0.7226249668747186,
+          "p99_ms": 0.9352058777585619,
+          "batches_per_second": 1858.6807865280337,
+          "examples_per_second": 59477.78516889708,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 50,
+          "mean_ms": 0.5121239926666021,
+          "p50_ms": 0.4853499121963978,
+          "p95_ms": 0.5907498067244885,
+          "p99_ms": 0.6290791882202029,
+          "batches_per_second": 1950.8160314240474,
+          "examples_per_second": 124852.22601113904,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ],
+      "process_rss_bytes_after_run": 287379456
+    },
+    {
+      "model": "mlp",
+      "device": "cpu",
+      "device_name": "CPU",
+      "cuda_runtime": null,
+      "checkpoint": "artifacts\\lab1-cpu-synthetic\\ctr_mlp_cpu.pt",
+      "parameters": 489345,
+      "parameter_bytes": 1957380,
+      "training_seconds": 0.23965050000697374,
+      "training_examples_per_second": 27339.813602764607,
+      "training_boundary": "epochs, transfers, loss, optimizer; excludes parsing",
+      "epoch_log_losses": [
+        0.536243736088931,
+        0.4455798970619546
+      ],
+      "holdout": {
+        "examples": 820,
+        "positive_rate": 0.174390243902439,
+        "log_loss": 0.4671949942409127,
+        "roc_auc": 0.5229674313869291,
+        "auc_note": null,
+        "brier_score": 0.14494813027969466,
+        "ece_10_bins": 0.03911287401144097
+      },
+      "inference": [
+        {
+          "batch_size": 1,
+          "samples": 50,
+          "mean_ms": 0.45100800693035126,
+          "p50_ms": 0.3599503543227911,
+          "p95_ms": 0.8993297349661586,
+          "p99_ms": 1.2613748759031294,
+          "batches_per_second": 2214.908108719141,
+          "examples_per_second": 2214.908108719141,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 50,
+          "mean_ms": 0.6626700144261122,
+          "p50_ms": 0.5403999239206314,
+          "p95_ms": 1.0751650668680666,
+          "p99_ms": 1.3475629407912488,
+          "batches_per_second": 1507.6589009461331,
+          "examples_per_second": 12061.271207569065,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 50,
+          "mean_ms": 0.6150699779391289,
+          "p50_ms": 0.5650497041642666,
+          "p95_ms": 0.9849948342889545,
+          "p99_ms": 1.2911091046407817,
+          "batches_per_second": 1624.5475689457187,
+          "examples_per_second": 51985.522206263,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 50,
+          "mean_ms": 0.6947560515254736,
+          "p50_ms": 0.6323999259620905,
+          "p95_ms": 1.0786348953843108,
+          "p99_ms": 1.4347250107675782,
+          "batches_per_second": 1438.157791762515,
+          "examples_per_second": 92042.09867280096,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ],
+      "process_rss_bytes_after_run": 291532800
+    },
+    {
+      "model": "dlrm",
+      "device": "cpu",
+      "device_name": "CPU",
+      "cuda_runtime": null,
+      "checkpoint": "artifacts\\lab1-cpu-synthetic\\ctr_dlrm_cpu.pt",
+      "parameters": 483345,
+      "parameter_bytes": 1933380,
+      "training_seconds": 0.2867331998422742,
+      "training_examples_per_second": 22850.51052199088,
+      "training_boundary": "epochs, transfers, loss, optimizer; excludes parsing",
+      "epoch_log_losses": [
+        0.5184511379299,
+        0.4242397824777643
+      ],
+      "holdout": {
+        "examples": 820,
+        "positive_rate": 0.174390243902439,
+        "log_loss": 0.4689733078550277,
+        "roc_auc": 0.5237421367406596,
+        "auc_note": null,
+        "brier_score": 0.14619299333815988,
+        "ece_10_bins": 0.028059530412641972
+      },
+      "inference": [
+        {
+          "batch_size": 1,
+          "samples": 50,
+          "mean_ms": 0.651606060564518,
+          "p50_ms": 0.6135001312941313,
+          "p95_ms": 1.0580300353467464,
+          "p99_ms": 1.1119221942499278,
+          "batches_per_second": 1533.1826721494886,
+          "examples_per_second": 1533.1826721494886,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 50,
+          "mean_ms": 0.8307620510458946,
+          "p50_ms": 0.7166501600295305,
+          "p95_ms": 1.4997902559116476,
+          "p99_ms": 1.8321400880813594,
+          "batches_per_second": 1202.781786894233,
+          "examples_per_second": 9622.254295153863,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 50,
+          "mean_ms": 0.8162540104240179,
+          "p50_ms": 0.8494998328387737,
+          "p95_ms": 0.9958299109712243,
+          "p99_ms": 1.0546412831172345,
+          "batches_per_second": 1224.2299475137413,
+          "examples_per_second": 39175.35832043972,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 50,
+          "mean_ms": 0.9991080220788717,
+          "p50_ms": 0.867749797180295,
+          "p95_ms": 1.53286000713706,
+          "p99_ms": 2.2504210844635963,
+          "batches_per_second": 1000.2300560619359,
+          "examples_per_second": 64014.7235879639,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ],
+      "process_rss_bytes_after_run": 293355520
+    }
+  ]
+}

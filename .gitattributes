@@ -1,0 +1,9 @@
+# Preserve recorded checksums across Windows and Linux checkouts.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.bin binary
+*.faiss binary
+*.npy binary
+*.npz binary
+*.onnx binary
+*.pt binary
+*.sqlite binary

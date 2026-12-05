@@ -1,0 +1,21 @@
+{
+  "transport": "sqlite",
+  "consumer": {
+    "read": 23,
+    "applied": 23,
+    "offset": 35,
+    "backlog": 0
+  },
+  "features": {
+    "user_id": "lab6-replay-user-20261009",
+    "ad_id": "lab6-replay-ad-20261009",
+    "impressions": 30,
+    "clicks": 5,
+    "conversions": 0,
+    "latest_event_time": "2026-10-10T04:27:25.466710+00:00",
+    "materialized_at": "2026-10-10T04:27:27.819963+00:00",
+    "found": true,
+    "smoothed_ctr": 0.15,
+    "event_age_seconds": 2.364523
+  }
+}

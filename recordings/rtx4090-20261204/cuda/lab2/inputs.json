@@ -1,0 +1,16 @@
+{
+  "embedding_device": "cuda",
+  "search_device": "cpu",
+  "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+  "dataset": {
+    "ads": 100000,
+    "users": 10000,
+    "dimensions": 64,
+    "seed": 42
+  },
+  "k": 100,
+  "embedding_source": "L2-normalized 64-D MLP hidden activations of real Criteo feature rows; query proxies add seeded N(0,0.2) noise. Not an ad/user two-tower or relevance model.",
+  "query_anchor_source_row": 8926,
+  "local_full_input": "artifacts\\rtx4090-20261204\\cuda\\lab2\\flat",
+  "boundary": "Full vectors/indexes stay local, not included in this specification."
+}

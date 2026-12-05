@@ -1,0 +1,49 @@
+{
+  "data": "data\\criteo-rtx4090-20261204\\train.txt",
+  "data_sha256": "60f36a031bfe6f8ed9d9afeb5fdb4421091e98f3e1df236f38f18808d0493802",
+  "source_rows_1_based": [
+    80001,
+    84096
+  ],
+  "records_are_repeated": false,
+  "checkpoint_sha256": {
+    "logistic": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+    "mlp": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+    "dlrm": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a"
+  },
+  "batches": [
+    1,
+    8,
+    32,
+    64,
+    256,
+    1024,
+    4096
+  ],
+  "devices": [
+    "cpu",
+    "cuda"
+  ],
+  "models": [
+    "logistic",
+    "mlp",
+    "dlrm"
+  ],
+  "repeats": 3,
+  "iterations": 100,
+  "warmup": 20,
+  "cpu_threads": 4,
+  "precision": "float32",
+  "http_model": "mlp",
+  "http_batches": [
+    1,
+    64
+  ],
+  "http_rates_requests_per_second": [
+    40,
+    160,
+    640
+  ],
+  "http_trial_seconds": 6,
+  "http_boundary": "PyTorch raw records, preprocessing, queue, loopback and client scheduling"
+}

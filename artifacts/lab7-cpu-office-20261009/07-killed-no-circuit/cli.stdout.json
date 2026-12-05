@@ -1,0 +1,32 @@
+{
+  "report": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab7-cpu-office-20261009\\07-killed-no-circuit\\distributed.json",
+  "outcomes": {
+    "ok": 1400,
+    "transport_error": 1,
+    "timeout": 599
+  },
+  "success_latency": {
+    "samples": 1400,
+    "mean_ms": 13.624898022639432,
+    "p50_ms": 10.587000055238605,
+    "p95_ms": 25.85669523105025,
+    "p99_ms": 46.401393227279144
+  },
+  "slo_goodput_requests_per_second": 68.09072068118394,
+  "workers": [
+    {
+      "url": "http://127.0.0.1:8632",
+      "sent": 1000,
+      "succeeded": 400,
+      "failed": 600,
+      "circuit_opens": 0
+    },
+    {
+      "url": "http://127.0.0.1:8633",
+      "sent": 1000,
+      "succeeded": 1000,
+      "failed": 0,
+      "circuit_opens": 0
+    }
+  ]
+}

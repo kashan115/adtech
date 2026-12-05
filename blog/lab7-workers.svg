@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="384" viewBox="0 0 1200 384" role="img" aria-labelledby="title desc">
+  <title id="title">Lab 7: measure useful responses when workers slow down or fail</title>
+  <desc id="desc">Send a fixed held-out record to one or two owned local workers using the same logistic checkpoint. Run healthy, overload, injected slow-worker and actual killed-worker scenarios, comparing routing and circuit-breaker behavior. Count every offered request, including rejected work, and verify process cleanup. Two CUDA workers share one physical GPU on one host.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#7d8996"/></marker>
+    <style>text{font-family:'Segoe UI',Arial,sans-serif;fill:#172131}.heading{font-size:23px;font-weight:700}.node{font-size:21px;font-weight:700}.body{font-size:18px}.note{font-size:17px;fill:#4b5969}.badge{font-size:15px;fill:#514581}.arrow{fill:none;stroke:#7d8996;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="382" rx="12" fill="#f6f8fb" stroke="#dce2e9"/>
+  <text class="heading" x="24" y="38">LAB 7 - COUNT THE CUSTOMERS SERVED BEFORE THEIR DEADLINE</text>
+  <g class="step" text-anchor="middle">
+    <rect x="20" y="84" width="260" height="143" rx="9" fill="#e8ebf0" stroke="#cdd4dd"/>
+    <text class="node" x="150" y="123">Fixed real request</text>
+    <text class="body" x="150" y="159">One held-out Criteo record</text>
+    <text class="body" x="150" y="188">Same logistic checkpoint</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="320" y="84" width="260" height="143" rx="9" fill="#d5e6fc" stroke="#afcff9"/>
+    <text class="node" x="450" y="123">Owned workers</text>
+    <text class="body" x="450" y="159">One / two local processes</text>
+    <text class="body" x="450" y="188">Verify readiness + identity</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="620" y="84" width="260" height="143" rx="9" fill="#f9dfd6" stroke="#edc4b5"/>
+    <text class="node" x="750" y="123">Bounded scenarios</text>
+    <text class="body" x="750" y="159">Healthy / overload / slow / kill</text>
+    <text class="body" x="750" y="188">Routing + circuit breakers</text>
+  </g>
+  <g class="step" text-anchor="middle">
+    <rect x="920" y="84" width="260" height="143" rx="9" fill="#d9f1e8" stroke="#bae4d5"/>
+    <text class="node" x="1050" y="123">Timely results</text>
+    <text class="body" x="1050" y="159">Outcomes + p99 + goodput</text>
+    <text class="body" x="1050" y="188">Stop only owned processes</text>
+  </g>
+  <path class="arrow" d="M281 155 H314"/>
+  <path class="arrow" d="M581 155 H614"/>
+  <path class="arrow" d="M881 155 H914"/>
+  <rect x="320" y="240" width="260" height="31" rx="10" fill="#e3dbfa"/>
+  <text class="badge" x="450" y="261" text-anchor="middle">Two CUDA workers share one GPU</text>
+  <text class="note" x="950" y="261" text-anchor="middle">Timely = within 100 ms</text>
+  <rect x="20" y="294" width="1160" height="69" rx="9" fill="#fff" stroke="#dce2e9"/>
+  <text class="body" x="42" y="322" font-weight="700">A low p99 for the few successes can hide many rejected requests.</text>
+  <text class="note" x="42" y="348">Read timely fraction and goodput beside latency. One shared host is not multi-node resilience or peak capacity proof.</text>
+</svg>

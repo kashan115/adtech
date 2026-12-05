@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lab 8: an offline Azure architecture and economics workshop with ten executed local capacity scenarios, complete inputs and outputs, GPU/node/zone reserves, request units, feedback, training, networking, monitoring, and deployment approval gates.">
+  <title>Lab 8: Your Azure Architecture and Economics Workshop</title>
+  <style>
+    :root { color-scheme: light; --ink: #17364d; --muted: #476575; --paper: #fff; --canvas: #edf3f8; --line: #d0e0ed; --accent: #126bb1; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font: 16px/1.65 system-ui, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+    a { color: #095b9a; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible, pre:focus-visible, .table-wrap:focus-visible { outline: 3px solid #b27103; outline-offset: 4px; }
+    header { background: #173b59; color: white; padding: 48px max(24px, calc((100vw - 1080px) / 2)); }
+    header p { max-width: 910px; color: #e0eef8; }
+    header a { color: #bfe2ff; }
+    h1 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.13; max-width: 960px; margin: 12px 0 22px; }
+    h2 { font-size: 1.8rem; line-height: 1.25; margin: 8px 0 18px; }
+    h3 { font-size: 1.2rem; margin: 26px 0 10px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 750; }
+    .tags, .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tag { border: 1px solid #719bbd; border-radius: 99px; padding: 4px 12px; font-size: .85rem; }
+    nav { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid var(--line); }
+    nav .links { display: flex; gap: 18px; max-width: 1130px; margin: auto; padding: 15px 24px; overflow-x: auto; }
+    nav a { flex: 0 0 auto; font-size: .9rem; font-weight: 700; text-decoration: none; }
+    main { max-width: 1128px; margin: auto; padding: 26px 24px 60px; min-width: 0; }
+    section { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 4vw, 38px); margin-bottom: 24px; min-width: 0; }
+    section > :last-child { margin-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 20px; background: #f2f7fb; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+    .card h3 { margin-top: 0; }
+    .callout { border-left: 4px solid var(--accent); background: #e8f3fb; padding: 16px 20px; margin: 20px 0; }
+    .warning { border-color: #ac6500; background: #fff5e6; }
+    .muted { color: var(--muted); font-size: .92rem; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; min-width: 650px; font-size: .93rem; }
+    .wide { min-width: 1080px; }
+    caption { padding: 12px 14px; text-align: left; font-weight: 700; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: #e9f2f9; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tr.highlight { background: #edf6fd; }
+    code { font: .89em/1.5 Consolas, "Courier New", monospace; background: #edf3f8; border-radius: 4px; padding: 2px 5px; }
+    pre { background: #172f43; color: #e6f1fa; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: .9rem; }
+    pre code { background: none; padding: 0; color: inherit; }
+    li { margin: 7px 0; }
+    .flow { margin: 20px 0; }
+    .flow span { padding: 10px 14px; border-radius: 8px; background: #e8f2fa; font-weight: 650; }
+    .flow b { color: var(--accent); }
+    details { border: 1px solid var(--line); border-radius: 10px; padding: 15px 18px; margin: 12px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { text-align: center; padding: 5px 24px 35px; color: var(--muted); }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } main { padding: 18px 12px; } header { padding: 35px 22px; } h2 { font-size: 1.5rem; } }
+    @media print {
+      body { background: white; font-size: 10pt; }
+      nav { display: none; }
+      header { padding: 18px; background: white; color: black; }
+      header p, header a { color: black; }
+      main { max-width: none; padding: 0; }
+      section { border: 0; padding: 15px 0; }
+      h2, h3 { break-after: avoid; }
+      tr, .callout { break-inside: avoid; }
+      pre { white-space: pre-wrap; background: #f4f4f4; color: black; }
+      table, .wide { min-width: 0; font-size: 8pt; }
+      th, td { padding: 6px; }
+      .table-wrap { overflow: visible; }
+      details::details-content { content-visibility: visible; display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Lab 08 / local design workshop / saved run 20261009</div>
+    <h1>From your desktop<br>to an Azure design.</h1>
+    <p>Place each responsibility on the right service, keep the deadline intact, reserve for the failure that can actually happen, and calculate the cost of useful work. Learn the cloud design without buying a GPU or creating a cloud resource.</p>
+    <div class="tags"><span class="tag">10 capacity scenarios</span><span class="tag">6 rejected invalid inputs</span><span class="tag">6 failure-domain cases</span><span class="tag">Zero Azure resources created</span></div>
+    <p><a href="lab7-cpu-walkthrough.html">Previous: CPU Lab 7</a> &middot; <a href="README.md">Project overview</a> &middot; <a href="labs/08-azure/README.md">Lab 8 reference notes</a></p>
+  </header>
+  <nav aria-label="Azure design workshop sections"><div class="links">
+    <a href="#start">Start here</a><a href="#architecture">Azure map</a><a href="#network">Network</a><a href="#input">Input</a><a href="#output">Output</a><a href="#results">Capacity</a><a href="#units">Units</a><a href="#resilience">Failures</a><a href="#economics">Cost</a><a href="#feedback">Feedback</a><a href="#training">Training</a><a href="#observability">Observe</a><a href="#evidence">CPU evidence</a><a href="#run">Run it</a><a href="#deployment">Go-live gates</a><a href="#practice">Practice</a><a href="#artifacts">Your files</a><a href="#references">Sources</a>
+  </div></nav>
+  <main>
+    <div class="callout"><strong>New real-data track:</strong> <a href="real-data-labs-walkthrough.html#lab8">A local worksheet referencing actual CPU goodput and the Criteo sample click rate</a>. Prices/scaling remain assumptions. No Azure resource operations are performed; this page preserves the original design exercise.</div>
+    <section id="start">
+      <div class="eyebrow">The question this lab answers</div>
+      <h2>What would it take to operate this platform beyond one desktop?</h2>
+      <div class="grid">
+        <div class="card"><h3>What actually ran</h3><p>The existing <code>adlab capacity</code> calculator executed ten parameter sets. Six deliberately invalid inputs were rejected. A local runner saved full inputs, CLI outputs, a CSV, node/zone survivor arithmetic, request/event sizing, and references to unchanged Lab 7 evidence.</p></div>
+        <div class="card"><h3>What did not run</h3><p><strong>Azure deployment NOT RUN. GPU benchmark NOT RUN.</strong> No cloud login, subscription query, quota check, pricing quote, IaC deployment, Event Hubs connection, model training, or new inference server. The rates and prices below are hypothetical design inputs, not measurements.</p></div>
+      </div>
+      <div class="callout"><strong>The baseline calculation:</strong> at an assumed 2,000 complete ranking requests/s per GPU, 70% usable capacity, and 10,000 peak requests/s, you need <strong>8 active GPU equivalents + 1 GPU reserve = 9</strong>. At the illustrative rates, that is <strong>$32/hour</strong>, or <strong>$0.8889 per million successful requests</strong> when delivery averages 10,000/s. This is arithmetic, <strong>not an Azure purchase recommendation</strong>.</div>
+      <p>Read in this order: <strong>map the system &rarr; understand the inputs &rarr; inspect the output &rarr; challenge units, failures and costs &rarr; define deployment gates</strong>. All explanations and saved examples are included in this file. Tables scroll independently; use Tab and arrow keys. Press Enter or Space on a question to reveal its answer. Printing expands the explanations.</p>
+      <p class="muted">Recorded locally on 2026-10-10 at 03:56:33&ndash;03:56:41 UTC, October 9 at 20:56 at UTC-07:00. Reused Windows 11, Python 3.12.10 and NumPy 2.5.3. No dependency installation was needed. The calculation run's elapsed time is not an inference-latency benchmark.</p>
+    </section>
+
+    <section id="architecture">
+      <div class="eyebrow">01 / three connected paths</div>
+      <h2>Serve now. Learn from events. Promote deliberately.</h2>
+      <pre tabindex="0" aria-label="Conceptual Azure ad-platform paths"><code>EXTERNAL MARKETPLACE -- not implemented by these labs
+User -> Publisher -> SSP -> Exchange
+                              |
+                              v
+ONE DSP-LIKE SERVING PATH -- conceptual Azure placement
+Regional ingress / authenticated gateway (CPU)
+    -> Eligibility and policy
+    -> Retrieval: FAISS snapshot in CPU/RAM workers
+    -> Online feature read: Azure Managed Redis
+    -> Ranking: complete CTR + conditional CVR work (CPU or GPU)
+    -> Bid response -> Exchange auction -> Winner -> User
+                                                   |
+                                                   v
+FEEDBACK PATH                                Events / clicks
+                                                   |
+                                                Event Hubs
+                                      +------------+------------+
+                                      |                         |
+                                Materializer                 ADLS Gen2
+                                      |                         |
+                          Durable dedup / aggregates    Point-in-time data
+                                      |                         |
+                          Versioned online features       Azure ML training
+                                      |                         |
+                              Azure Managed Redis        Versioned model
+                                      |                         |
+                                      |              Evaluate -> approve
+                                      |                         |
+                                      +----> Inference <--- canary / rollback
+
+ACR holds container images. Blob/ADLS holds model and index artifacts.
+Workload identities, private networking and monitoring support every path.</code></pre>
+      <p><strong>The online path has a deadline.</strong> Training, lake scans, index construction and full event replay stay outside that request. <strong>The feedback path updates knowledge.</strong> It does not automatically replace model weights. <strong>The release path changes behavior.</strong> It needs versioning, evaluation and rollback.</p>
+      <p>The local auction is a teaching module. In the reference marketplace, an independent exchange chooses among competing DSP bids; the gateway, DSP policy and exchange auction are not necessarily owned by one company or deployed in one cluster.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Local components mapped to Azure responsibilities"><table id="service-map">
+        <caption>Design candidates, not deployed resources or selected SKUs</caption>
+        <thead><tr><th scope="col">Responsibility / local link</th><th scope="col">Azure placement</th><th scope="col">What must be designed, not assumed</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="lab4-cpu-walkthrough.html">Eligibility, bidding and auction policy</a></th><td>CPU services on AKS; Container Apps is an alternative for suitable services.</td><td>Consent, eligibility, deadlines, admission and atomic budget accounting. Lab 4's budget snapshots are not reservations or a production ledger.</td></tr>
+          <tr><th scope="row"><a href="lab2-cpu-walkthrough.html">Candidate retrieval</a></th><td>Memory/CPU workers on AKS or VMs; versioned FAISS files in Blob/ADLS.</td><td>Working-set RAM, ANN quality, index refresh, shards/replicas and rollback. Do not load the index from object storage on every request.</td></tr>
+          <tr><th scope="row"><a href="lab3-cpu-walkthrough.html">CTR/CVR ranking</a></th><td>CPU first when it meets the goal; supported GPU AKS pools for appropriate GPU workloads.</td><td>Measure the complete candidate/model work at its deadline. A GPU is a performance/economics choice, not a required box on the diagram.</td></tr>
+          <tr><th scope="row"><a href="lab5-cpu-walkthrough.html">Model serving</a></th><td>PyTorch or Triton containers on AKS; Azure ML managed online endpoints are an alternative.</td><td>CPU/GPU image compatibility, preprocessing, batching, queues, authentication and endpoint integration. The local FastAPI service is not a ready-made Azure ML deployment.</td></tr>
+          <tr><th scope="row"><a href="lab7-cpu-walkthrough.html">Replica routing and failure handling</a></th><td>Regional ingress plus replicated services distributed across actual node/zone domains.</td><td>Readiness versus latency health, bounded retries, shedding, topology placement, disruption and recovery. A service load balancer is not the Lab 7 least-loaded algorithm.</td></tr>
+          <tr><th scope="row"><a href="lab6-cpu-walkthrough.html">Feedback stream</a></th><td>Event Hubs Kafka-compatible endpoint; separate materializer and historical consumers.</td><td>Supported tier/features, TLS/auth, ordering, partition keys, replay and poison-event policy. SQLite is not a substitute for these distributed contracts.</td></tr>
+          <tr><th scope="row">Online features</th><td>Azure Managed Redis; Cosmos DB is one possible durable aggregate/dedup store.</td><td>Freshness, TTL, versions, hot keys, consistency, transactions and recovery. Caching alone does not create a feature platform.</td></tr>
+          <tr><th scope="row">History, models and indexes</th><td>Blob Storage; ADLS Gen2 capabilities for hierarchical lake organization.</td><td>Retention, access, deletion, dataset lineage, immutable versions and tested restores.</td></tr>
+          <tr><th scope="row"><a href="lab1-cpu-walkthrough.html">Training and evaluation</a></th><td>Azure Machine Learning jobs and separate compute; workspace model versions and, if needed, cross-workspace registries.</td><td>Real labels, time-correct features, reproducibility, calibration, business guardrails and promotion. Registration is not deployment.</td></tr>
+          <tr><th scope="row">Images and secrets</th><td>Azure Container Registry, Microsoft Entra workload/managed identities, Key Vault where secrets remain necessary.</td><td>Least privilege, token renewal, image digests and compatible runtimes. Do not put credentials in examples, images or reports.</td></tr>
+          <tr><th scope="row">Observability</th><td>Azure Monitor, Application Insights, Log Analytics, managed Prometheus and Grafana.</td><td>Instrument application outcomes and stage timing; platform monitoring cannot infer feature correctness or business value.</td></tr>
+        </tbody>
+      </table></div>
+      <details><summary>AKS, Container Apps, or Azure ML: which should I start with?</summary><p>Evaluate the simpler managed option when it supports your networking, serving contract, hardware and latency needs. Azure ML managed online endpoints reduce model-endpoint infrastructure work; Container Apps can suit CPU gateways and consumers. AKS is useful when Kubernetes control, specialized scheduling and a shared service topology are necessary. Evaluate AKS Automatic before choosing Standard for a concrete unsupported customization. This lab selects <strong>no AKS mode, VM SKU, region, tier or node image</strong>.</p></details>
+      <div class="callout warning"><strong>Check feature maturity:</strong> the reviewed <a href="https://learn.microsoft.com/en-us/azure/aks/aks-managed-gpu-nodes">AKS-managed GPU node-pool page</a> marks that managed GPU stack as <strong>preview</strong>. Its preview conditions matter even though the overview recommends it. Production planning must follow your preview policy and current support status; use a supported non-preview approach when required. Do not install a second driver/device-plugin stack over an AKS-managed one.</div>
+    </section>
+
+    <section id="network">
+      <div class="eyebrow">02 / network and trust boundaries</div>
+      <h2>Keep hot calls nearby; keep management separate</h2>
+      <div class="grid">
+        <div class="card"><h3>Data plane</h3><p>The authorized marketplace calls a controlled regional ingress. Retrieval, online features and inference use private paths where supported, with explicit authentication and encryption. The diagram does not authorize exposing the local unauthenticated <code>adlab serve</code> endpoint.</p></div>
+        <div class="card"><h3>Management plane</h3><p>Cluster/API administration, model promotion, registry writes and secret access have separate identities and permissions. A private AKS API endpoint controls management reachability; it does not automatically make workload ingress private.</p></div>
+      </div>
+      <ol>
+        <li><strong>Choose region and failure domains from requirements.</strong> Keep synchronous dependencies regionally close; measure cross-zone latency and cost. Avoid an accidental cross-region feature read on every bid.</li>
+        <li><strong>Plan IPs before deployment.</strong> Account for nodes, pods, endpoints, load balancers, peak scale and upgrade surge. Azure CNI Overlay and VNet-routable pod networking have different reachability and address requirements.</li>
+        <li><strong>Design private endpoints and DNS together.</strong> A private endpoint supplies a private address for a supported service; clients still need correct DNS, routing, TLS and data-plane authorization. Verify the chosen service tier supports the intended network features.</li>
+        <li><strong>Control ingress and egress.</strong> Choose the needed regional L4/L7 entry point and WAF policy. Permit required identity, registry, storage and monitoring traffic through controlled egress; do not discover blocked dependencies during recovery.</li>
+        <li><strong>Separate workload permissions.</strong> An inference identity reads approved model artifacts; a producer sends events; a materializer reads its stream and writes its feature state. Training and promotion identities have different write privileges. Pod-to-Azure workload identity is not automatically client-to-inference authentication.</li>
+      </ol>
+      <p>For network choices and foundations, see the reviewed <a href="https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks">AKS baseline</a> and <a href="https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview">Microsoft Entra Workload ID guidance</a>. No VNet, CIDR range, subnet, endpoint, firewall or identity was created here.</p>
+      <details><summary>Does a private endpoint replace application authorization?</summary><p>No. Network reachability and permission to read/write data are separate checks. Validate private DNS and routes, then the caller's identity, data-plane role and scope. Also design token renewal and the behavior when identity or DNS dependencies are unavailable.</p></details>
+    </section>
+
+    <section id="input">
+      <div class="eyebrow">03 / complete calculator input</div>
+      <h2>Seven numbers, with a precise meaning</h2>
+      <p>For this worksheet, a <strong>ranking request means one complete 100-candidate opportunity, including the required CTR/CVR work</strong>. All baseline QPS values use that unit. It is not one scalar prediction or necessarily one HTTP call. The actual application and hardware would have to be benchmarked with this full work unit.</p>
+      <pre tabindex="0"><code id="capacity-input-example">{
+  "target_qps": 10000,
+  "qps_per_gpu": 2000,
+  "headroom": 0.7,
+  "failures": 1,
+  "gpu_hourly_cost": 3,
+  "other_hourly_cost": 5,
+  "successful_qps": 10000
+}</code></pre>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Meaning and provenance of calculator inputs"><table id="capacity-inputs">
+        <thead><tr><th scope="col">Input</th><th scope="col">This scenario</th><th scope="col">Meaning / important boundary</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>target_qps</code></th><td>10,000</td><td>Peak complete ranking requests/s to size for; not an observed office load.</td></tr>
+          <tr><th scope="row"><code>qps_per_gpu</code></th><td>2,000</td><td>Hypothetical per-GPU SLO-compliant capacity in the same complete-request unit. No GPU measurement supplied this number.</td></tr>
+          <tr><th scope="row"><code>headroom</code></th><td>0.7</td><td>Use 70% of the input capacity; retain 30% operating slack. It does not mean 70% free capacity or measured GPU utilization.</td></tr>
+          <tr><th scope="row"><code>failures</code></th><td>1</td><td>Additional GPU equivalents reserved for simultaneous GPU loss. It does not mean one node, zone or region.</td></tr>
+          <tr><th scope="row"><code>gpu_hourly_cost</code></th><td>$3</td><td>Illustrative normalized cost per provisioned GPU-hour. Actual Azure GPU compute is bought in VM/service units.</td></tr>
+          <tr><th scope="row"><code>other_hourly_cost</code></th><td>$5</td><td>Illustrative fixed hourly allowance. It is not a calculated price for this entire service map.</td></tr>
+          <tr><th scope="row"><code>successful_qps</code></th><td>10,000</td><td>Assumed average successful request rate over the cost interval. It can differ from peak demand and include late successes.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warning"><strong>The input contract asks for measurements; this exercise supplies hypotheses.</strong> The JSON output field is named <code>measured_slo_compliant_qps_per_gpu</code> because that is what a real sizing decision requires. The value 2,000 here is deliberately hypothetical. The calculator cannot tell whether a number is measured, current, or in the correct unit.</div>
+    </section>
+
+    <section id="output">
+      <div class="eyebrow">04 / complete recorded output</div>
+      <h2>Read every line of the result</h2>
+      <p>This is the full baseline CLI JSON, including the actual saved report path. The file <code>capacity.json</code> contains the same object without the CLI-only <code>report</code> field.</p>
+      <pre tabindex="0"><code id="capacity-output-example">{
+  "report": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab8-local-office-20261009\\01-baseline\\capacity.json",
+  "inputs": {
+    "target_qps": 10000.0,
+    "measured_slo_compliant_qps_per_gpu": 2000.0,
+    "usable_capacity_fraction": 0.7,
+    "tolerated_gpu_failures": 1,
+    "gpu_hourly_cost_usd": 3.0,
+    "other_hourly_cost_usd": 5.0,
+    "successful_request_qps_for_cost": 10000.0
+  },
+  "active_gpus_needed": 8,
+  "provisioned_gpus": 9,
+  "hourly_total_usd": 32.0,
+  "usd_per_million_successful_requests": 0.8888888888888888,
+  "assumptions": [
+    "User-supplied measurements/prices; not Azure pricing or a hardware benchmark",
+    "Identical independent replicas; linear scaling must be verified under load",
+    "QPS units and request batch/candidate counts must match throughout",
+    "Node-level failures may remove multiple GPUs; reserve accordingly"
+  ]
+}</code></pre>
+      <pre tabindex="0"><code>usable capacity per GPU = 2,000 * 0.7 = 1,400 requests/s
+active GPUs = ceil(10,000 / 1,400) = ceil(7.142857...) = 8
+provisioned GPUs = 8 active + 1 reserve = 9
+hourly cost = 9 * $3 + $5 = $32
+successful requests/hour = 10,000 * 3,600 = 36,000,000
+cost per million successes = $32 / 36 = $0.888888...</code></pre>
+      <p><strong>Why round up?</strong> Seven usable GPU equivalents supply only 9,800 requests/s, below 10,000. Eight supply 11,200. The ninth provides the specified GPU-loss reserve. A reserve can be a warm member of a load-sharing fleet; it need not sit completely idle, but survivor capacity must remain available after the fault.</p>
+      <details><summary>Does this result prove a 100 ms SLO?</summary><p>No. The calculator contains no latency model or load generator. It assumes you supplied a valid SLO-qualified rate, then performs arithmetic. Real capacity needs realistic payloads, steady-state repeats, correct precision/batching, a separate load generator, all-offered outcome accounting and failure-survivor measurements. Queues, dependencies and shared bottlenecks can invalidate linear scaling.</p></details>
+    </section>
+
+    <section id="results">
+      <div class="eyebrow">05 / ten executed parameter scenarios</div>
+      <h2>Change an assumption; watch the answer move</h2>
+      <p>All rows were produced by the local calculator. <strong>None is a GPU or Azure benchmark.</strong> Prices remain $3 per GPU-hour plus $5/hour elsewhere. &ldquo;Success / timely&rdquo; are assumed cost-denominator rates; the runner calculates the timely-cost column separately because the existing CLI only reports cost per successful request. Complete parameters are in <a href="artifacts/lab8-local-office-20261009/design-inputs.json">design-inputs.json</a>.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Ten saved illustrative capacity and cost scenarios"><table id="capacity-results" class="wide">
+        <caption>Hypothetical inputs; executed arithmetic. USD values per million are rounded to four decimals.</caption>
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Peak QPS</th><th scope="col">Usable QPS/GPU</th><th scope="col">Active + reserve = total</th><th scope="col">Success / timely QPS</th><th scope="col">USD/hour</th><th scope="col">USD/M successes</th><th scope="col">USD/M timely</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><th scope="row">Baseline</th><td>10,000</td><td>1,400</td><td>8 + 1 = 9</td><td>10,000 / 10,000</td><td>32.00</td><td>0.8889</td><td>0.8889</td></tr>
+          <tr><th scope="row">No failure reserve</th><td>10,000</td><td>1,400</td><td>8 + 0 = 8</td><td>10,000 / 10,000</td><td>29.00</td><td>0.8056</td><td>0.8056</td></tr>
+          <tr><th scope="row">Use 100% of measured capacity</th><td>10,000</td><td>2,000</td><td>5 + 1 = 6</td><td>10,000 / 10,000</td><td>23.00</td><td>0.6389</td><td>0.6389</td></tr>
+          <tr><th scope="row">Use only 50% of measured capacity</th><td>10,000</td><td>1,000</td><td>10 + 1 = 11</td><td>10,000 / 10,000</td><td>38.00</td><td>1.0556</td><td>1.0556</td></tr>
+          <tr><th scope="row">Double peak; same average delivery</th><td>20,000</td><td>1,400</td><td>15 + 1 = 16</td><td>10,000 / 10,000</td><td>53.00</td><td>1.4722</td><td>1.4722</td></tr>
+          <tr><th scope="row">One tenth average delivery</th><td>10,000</td><td>1,400</td><td>8 + 1 = 9</td><td>1,000 / 1,000</td><td>32.00</td><td>8.8889</td><td>8.8889</td></tr>
+          <tr><th scope="row">Failed and late delivery</th><td>10,000</td><td>1,400</td><td>8 + 1 = 9</td><td>8,000 / 7,500</td><td>32.00</td><td>1.1111</td><td>1.1852</td></tr>
+          <tr><th scope="row">Hypothetical double per-GPU throughput</th><td>10,000</td><td>2,800</td><td>4 + 1 = 5</td><td>10,000 / 10,000</td><td>20.00</td><td>0.5556</td><td>0.5556</td></tr>
+          <tr><th scope="row">Reserve a four-GPU node</th><td>10,000</td><td>1,400</td><td>8 + 4 = 12</td><td>10,000 / 10,000</td><td>41.00</td><td>1.1389</td><td>1.1389</td></tr>
+          <tr><th scope="row">2,000 candidate pairs/s, not opportunities/s</th><td>10,000</td><td>14</td><td>715 + 1 = 716</td><td>10,000 / 10,000</td><td>2,153.00</td><td>59.8056</td><td>59.8056</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Interpretation:</strong> removing reserve or using 100% of capacity makes the spreadsheet cheaper, not automatically reliable. Doubling an unmeasured throughput input makes the answer smaller, not the model faster. Lower average traffic makes each delivered request more expensive when the provisioned fleet stays constant. The last row demonstrates a <strong>unit mistake</strong>, not a recommendation to buy 716 GPUs.</p>
+    </section>
+
+    <section id="units">
+      <div class="eyebrow">06 / the easiest way to be wrong by 100 times</div>
+      <h2>Opportunity, candidate score, and HTTP call are different units</h2>
+      <p>Assume 10,000 opportunities/s, 100 candidates per opportunity, separate CTR and CVR models, and at most 64 records per model call. The following counts are workload arithmetic, not timings:</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Calculated ranking workload units"><table id="ranking-units">
+        <thead><tr><th scope="col">Quantity</th><th scope="col">Calculated value</th><th scope="col">Derivation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Complete opportunities/s</th><td>10,000</td><td>Offered design workload.</td></tr>
+          <tr><th scope="row">Candidate CTR/CVR pairs/s</th><td>1,000,000</td><td>10,000 opportunities &times; 100 candidates.</td></tr>
+          <tr><th scope="row">Scalar model scores/s</th><td>2,000,000</td><td>1,000,000 candidates &times; 2 separate models.</td></tr>
+          <tr><th scope="row">Model HTTP calls/opportunity</th><td>4</td><td>2 models &times; ceil(100 / 64), if each opportunity is batched separately.</td></tr>
+          <tr><th scope="row">Model HTTP calls/s</th><td>40,000</td><td>10,000 opportunities &times; 4 calls.</td></tr>
+          <tr><th scope="row">Corrected per-GPU opportunity QPS in the unit trap</th><td>20</td><td>2,000 complete candidate pairs/s &divide; 100 candidates/opportunity.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Each model would receive a 64-record call and a 36-record call. Do not assume they have identical cost, or that a throughput number measured at batch 64 applies linearly to the partial batch. Cross-opportunity batching or a fused multi-task model changes the call count; queuing for a fuller batch can consume the bid deadline.</p>
+      <details><summary>Can I insert Lab 5's batch-64 examples/second into this calculator?</summary><p>Not without converting and validating the full workload. Lab 5's microbenchmark excludes HTTP, feature lookup and other stages, and uses a particular MLP. It is not measured complete 100-candidate CTR/CVR opportunity capacity. A rough unit conversion can expose an error, but it does not replace an end-to-end benchmark.</p></details>
+      <details><summary>Why not skip retrieval and score all 100,000 or 10 million ads?</summary><p>The expensive stage scales with candidates scored, not just users arriving. Retrieval cheaply reduces the search space while preserving useful candidates; eligibility can remove invalid work. Expensive ranking then spends compute on a small shortlist. Compare recall/relevance loss with latency and economic gain rather than maximizing the number of scores.</p></details>
+    </section>
+
+    <section id="resilience">
+      <div class="eyebrow">07 / reserve for the correlated loss</div>
+      <h2>One spare GPU is not one spare node or zone</h2>
+      <p>With 1,400 usable requests/s per GPU equivalent, the 10,000 request/s target needs eight survivors. The table removes the <strong>largest listed failure domain</strong>, not just any single card. Each row is an independent conceptual placement.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Six calculated failure-domain survivor cases"><table id="failure-results">
+        <thead><tr><th scope="col">Case</th><th scope="col">Ready GPUs</th><th scope="col">Largest loss</th><th scope="col">Survivors</th><th scope="col">Usable survivor QPS</th><th scope="col">Meets 10,000?</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One GPU lost from nine</th><td>9</td><td>1</td><td>8</td><td>11,200</td><td>Yes</td></tr>
+          <tr><th scope="row">Four colocated GPUs lost from nine</th><td>9</td><td>4</td><td>5</td><td>7,000</td><td>No</td></tr>
+          <tr><th scope="row">One four-GPU node lost from twelve</th><td>12</td><td>4</td><td>8</td><td>11,200</td><td>Yes</td></tr>
+          <tr><th scope="row">One of three zones lost from nine</th><td>9</td><td>3</td><td>6</td><td>8,400</td><td>No</td></tr>
+          <tr><th scope="row">One of three zones lost from twelve</th><td>12</td><td>4</td><td>8</td><td>11,200</td><td>Yes</td></tr>
+          <tr><th scope="row">Only region lost</th><td>12</td><td>12</td><td>0</td><td>0</td><td>No</td></tr>
+        </tbody>
+      </table></div>
+      <pre tabindex="0"><code>Whole four-GPU nodes, tolerating one node loss:
+  active GPU equivalents = 8
+  provisioned nodes = ceil(8 / 4) + 1 = 3
+  provisioned GPUs = 3 * 4 = 12
+  surviving GPUs = (3 - 1) * 4 = 8
+
+Balanced placement across 3 zones, tolerating 1 zone loss:
+  require (N - ceil(N / 3)) * 1,400 &gt;= 10,000
+  N = 11: (11 - 4) * 1,400 = 9,800 -> insufficient
+  N = 12: (12 - 4) * 1,400 = 11,200 -> sufficient</code></pre>
+      <p>The 4/4/1 row counts <strong>ready GPU workloads</strong>, not the billable size of three fully occupied four-GPU VMs. If three four-GPU VMs are provisioned, you pay for all twelve GPUs even if only nine are serving this model. Round to whole VM units and include GPUs that are idle or unavailable for immediate failover.</p>
+      <div class="callout warning"><strong>Survivor arithmetic is not recovery evidence.</strong> These cases assume independent identical capacity, reachable healthy replicas and surviving dependencies. Detection, routing changes, quotas, IP availability, model loading, cache warming and resharding take time. No Azure placement, failover, slow-node diagnosis or RTO was measured here.</div>
+      <details><summary>What did the two processes in Lab 7 protect against?</summary><p>One owned serving-process failure, under the tested conditions. Both processes shared a desktop, so loss of that host could remove both. In Azure, count physical/VM/node/zone dependencies and critical data services, not just pod replicas. A PodDisruptionBudget helps with voluntary disruption; it does not prevent hardware or zone loss.</p></details>
+      <details><summary>What if a GPU node becomes slow but remains ready?</summary><p>Use observed latency, queueing and useful-delivery signals in addition to liveness. Shed or reduce traffic to an unhealthy endpoint with bounded retries and the original deadline. Keep spare capacity so moving traffic does not overload survivors. Lab 7 demonstrated the routing problem with an injected delay; it did not diagnose a GPU, network or thermal fault.</p></details>
+      <details><summary>Can autoscaling replace the warm reserve?</summary><p>Only if the business can tolerate the measured detection and provisioning delay. New nodes need capacity, quota, network addresses, images, drivers, model downloads and warmup. A strict latency service often needs a warm minimum plus scale-out for sustained demand. Define and test the allowed outage/degradation interval instead of assuming instant scaling.</p></details>
+    </section>
+
+    <section id="economics">
+      <div class="eyebrow">08 / useful work is the denominator</div>
+      <h2>Capacity follows peak. Unit cost follows actual delivery.</h2>
+      <pre tabindex="0"><code>cost per million successful requests
+  = total cost in the interval * 1,000,000 / successful requests in that interval
+
+cost per million on-time requests
+  = total cost in the interval * 1,000,000 / on-time successful requests
+
+For a constant $32/hour:
+  10,000 successes/s -> $0.8889 per million successes
+   1,000 successes/s -> $8.8889 per million successes
+   8,000 successes/s -> $1.1111 per million successes
+   7,500 timely/s    -> $1.1852 per million timely requests</code></pre>
+      <p>In the late-delivery scenario, 8,000/s succeed but only 7,500/s are timely. The two cost denominators intentionally differ. Sizing for a 20,000/s peak while averaging 10,000 successes/s is also valid: provisioned capacity and average consumption are not the same number.</p>
+      <p>For a real bill, aggregate <strong>total cost divided by total delivered work over matching intervals</strong>. Do not average per-minute cost-per-million ratios without appropriate weighting. If no request succeeds, cost per success has no finite value. The CLI rejects a zero successful-QPS denominator rather than returning $0 or a misleading JSON infinity.</p>
+      <div class="grid">
+        <div class="card"><h3>Count the whole boundary</h3><p>GPU VMs or managed endpoints, CPU/system workers, warm spare capacity, online storage, stream ingestion/consumption, disks, historical storage, network/egress, monitoring and allocated training costs. Include idle and recovery periods when they belong to the service cost.</p></div>
+        <div class="card"><h3>Avoid double counting</h3><p>If a hypothetical four-GPU VM costs $12/hour, normalizing it to $3/GPU-hour already includes that VM's bundled host resources. Do not add the same host again under &ldquo;other.&rdquo; Conversely, do not pay for only nine used GPUs when three four-GPU VMs are provisioned.</p></div>
+      </div>
+      <p><strong>The $5/hour allowance is only a placeholder.</strong> It was not derived from the event volume, storage footprint, monitoring retention or chosen Azure products. To estimate a deployment, use current region/SKU/tier quantities and your applicable commercial terms in the <a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/pricing-calculator">Azure pricing calculator process</a>. A local 4090's purchase or power cost is a different accounting model from an Azure VM rate.</p>
+      <details><summary>Does the &ldquo;faster hypothesis&rdquo; prove a smaller model is economically better?</summary><p>No. The row merely doubles the hypothetical per-GPU rate and recalculates fleet cost. A smaller model can win through latency, memory and operating cost, but it can also hurt calibration or business outcomes. Measure incremental value, eligibility/no-fill effects, user experience and reliability along with serving cost. A better offline ML metric alone does not prove better economics.</p></details>
+      <details><summary>Is 70% usable capacity always the right headroom?</summary><p>No. It is an explicit teaching assumption. Choose an operating point from measured demand variation, queue growth, latency/error behavior, recovery time and failure-survivor load. Do not apply another safety reduction blindly if the measured rate already includes the same margin; document each distinct reserve and avoid both double-discounting and missing a failure reserve.</p></details>
+    </section>
+
+    <section id="feedback">
+      <div class="eyebrow">09 / make events become safe, fresh features</div>
+      <h2>The local transaction does not span cloud services</h2>
+      <p>Lab 6 atomically handled its event state, aggregates and offset in one SQLite database. Event Hubs, Cosmos DB and Redis are separate systems. Moving the same conceptual steps into three services does <strong>not</strong> preserve that single transaction.</p>
+      <ol>
+        <li><strong>Ingest a stable event identity.</strong> Carry event time, schema/version, the required business keys and a deduplication identity. Minimize personal data and honor consent and retention rules.</li>
+        <li><strong>Partition intentionally.</strong> Choose a key consistent with the aggregate/order you need, then test hot keys, consumer rebalancing and late events. Ordering is not global across partitions.</li>
+        <li><strong>Commit durable state before acknowledging progress.</strong> Deduplicate and update aggregates atomically within the chosen store's supported transaction boundary. Design concurrency control and the replay horizon explicitly.</li>
+        <li><strong>Publish versioned feature snapshots safely.</strong> Use a durable outbox or equivalent repairable design for cache updates. Retry idempotently; avoid replaying unguarded increments into Redis. Keep feature versions from moving backward.</li>
+        <li><strong>Maintain the read contract.</strong> Online requests check schema, age and missing-value policy. Replay/rebuild can restore the feature cache from durable state without blocking every bid on a historical scan.</li>
+      </ol>
+      <p><a href="https://learn.microsoft.com/en-us/azure/cosmos-db/transactional-batch">Cosmos DB transactional batches</a> operate within one logical partition key in a container. They do not atomically commit an Event Hubs checkpoint or a Redis write. If an aggregate/dedup/outbox design spans partitions, its consistency and repair strategy needs additional design; &ldquo;exactly once&rdquo; is not an automatic cloud property.</p>
+      <h3>Size the stream from event counts and bytes</h3>
+      <p>This separate hypothetical workload assumes 10,000 impressions/s, 2% clicks, 10% conversions given click, a 500-byte average event payload and continuous rates. Real win/no-fill rates can make impressions lower than offered opportunities.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Calculated event stream and retention payload"><table id="stream-results">
+        <thead><tr><th scope="col">Quantity</th><th scope="col">Calculated value</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Impressions/s</th><td>10,000</td><td>Illustrative input, not Lab 6's measured count.</td></tr>
+          <tr><th scope="row">Clicks/s</th><td>200</td><td>10,000 &times; 0.02.</td></tr>
+          <tr><th scope="row">Conversions/s</th><td>20</td><td>200 &times; 0.1; conditional on click.</td></tr>
+          <tr><th scope="row">Total events/s</th><td>10,220</td><td>Impressions + clicks + conversions.</td></tr>
+          <tr><th scope="row">Raw payload MB/s</th><td>5.11</td><td>10,220 &times; 500 bytes, divided by 1,000,000.</td></tr>
+          <tr><th scope="row">Raw payload GB/day</th><td>441.504</td><td>Continuous 86,400-second day; decimal GB.</td></tr>
+          <tr><th scope="row">Seven-day raw payload GB</th><td>3,090.528</td><td>Before compression, metadata, replication or storage overhead.</td></tr>
+          <tr><th scope="row">Two full consumer groups: aggregate payload MB/s</th><td>10.22</td><td>Each group independently reads the whole stream; not a network bill quotation.</td></tr>
+        </tbody>
+      </table></div>
+      <p>These counts do not select an Event Hubs throughput unit, processing unit, partition count or tier. Check ingress and egress limits, bursts, event size, replay, retention and hot partitions. Include actual protocol overhead and compression support. Likewise, a feature-store memory plan needs entity count, serialized state, indexing/allocator overhead, replicas and failure/rebuild margin.</p>
+      <div class="callout warning"><strong>Kafka compatibility has boundaries.</strong> The reviewed <a href="https://learn.microsoft.com/en-us/azure/event-hubs/azure-event-hubs-apache-kafka-overview">Event Hubs documentation</a> lists Standard, Premium and Dedicated support, not Basic, and requires TLS. Specific Kafka features depend on tier and maturity; its Kafka Streams/transactions sections were marked preview for Premium/Dedicated. The local plaintext Kafka settings are not an Azure configuration. No Kafka or Event Hubs consumer was run in Lab 8.</div>
+      <details><summary>Can the request use a stale feature if Redis is slow?</summary><p>Only under an explicit tested policy appropriate to that feature. A bounded-age model feature may permit a trained default or a smaller fallback model. Consent, legal eligibility and authoritative budget controls must not silently become permissive because a store is unavailable. Track the fallback rate and resulting business/reliability effects.</p></details>
+      <details><summary>Why keep the lake if the online features already exist?</summary><p>The online store serves compact, fresh values quickly. The lake keeps governed history for point-in-time training, audit and reproducible rebuilds. Latest counters alone cannot reconstruct what a model knew at the time of an impression. ADLS Gen2 is built on Blob Storage with hierarchical-namespace capabilities, not an unrelated second storage engine.</p></details>
+    </section>
+
+    <section id="training">
+      <div class="eyebrow">10 / today's click, tomorrow's candidate model</div>
+      <h2>Update features quickly; promote weights deliberately</h2>
+      <div class="flow" aria-label="Proposed model improvement lifecycle"><span>Governed events</span><b>&rarr;</b><span>Time-correct data</span><b>&rarr;</b><span>Train</span><b>&rarr;</b><span>Evaluate</span><b>&rarr;</b><span>Version</span><b>&rarr;</b><span>Canary</span><b>&rarr;</b><span>Promote or roll back</span></div>
+      <p>An impression creates a prediction context; a click or conversion may arrive later. Build labels with an explicit observation/maturity window. Join features as they were available at prediction time, not the latest counters containing the outcome. Otherwise the training dataset leaks future information and offline performance becomes misleading.</p>
+      <p><strong>Azure ML jobs</strong> can package the training script, environment, data references and compute. <strong>Workspace model versions</strong> track registered artifacts; a separate <strong>Azure ML registry</strong> can share versioned assets across workspaces when that operational boundary is needed. Neither registration nor storing a newer file switches live traffic automatically.</p>
+      <div class="grid">
+        <div class="card"><h3>Separate inference resources</h3><p>Protect request deadlines with a warm minimum, bounded queues, memory budgets, tested fallbacks and safe rolling changes. Readiness should require the expected model/schema and a successful warmup, not just an open port.</p></div>
+        <div class="card"><h3>Separate training resources</h3><p>Protect progress with resumable checkpoints, validated restores, durable inputs and enough storage/network throughput. Distributed training may need collectives and supported high-speed networking. A slow rank can stall a job even if every node is alive.</p></div>
+      </div>
+      <p>Use separate pools or stronger isolation as required; do not let an opportunistic training job evict or exhaust latency-critical inference. Spot capacity is only a candidate for appropriately interruptible work with tested recovery, not an assumed source for the minimum online survivor fleet.</p>
+      <h3>Promote a compatible release, not just a filename</h3>
+      <p>A release should identify model content, preprocessing, feature schema, index snapshot, runtime/image digest and evaluation evidence. Lab 7's <code>model_version</code> is only a filename. Its saved MLP checksum identifies the bytes, but the local app is not already integrated with a cloud registry, feature store or promotion controller.</p>
+      <p>Canary with controlled traffic and watch quality, calibration, all-offered timely delivery, resource pressure and business guardrails. Retain the previous compatible bundle and test rollback. Feature schema and preprocessing changes can make an old model incompatible, so &ldquo;just roll back the weights&rdquo; may not be safe.</p>
+      <details><summary>Did these labs prove an end-to-end learning system?</summary><p>No. The local labs exercised individual components and selected links. The trained models used synthetic data; Lab 6 feedback was not automatically consumed by model training, and Lab 7 serving did not read Lab 6 online features. This section is the missing integration design, not a claim that it has been implemented or deployed.</p></details>
+      <details><summary>Can Azure turn the office CPU checkpoint into a fast GPU deployment automatically?</summary><p>No. Select a supported GPU runtime/image, validate device-specific execution and preprocessing parity, measure representative request batches and deadlines, and qualify the driver/CUDA/framework stack. TensorRT engines and other compiled artifacts can have hardware/runtime compatibility constraints. The CPU wheel, checkpoint file and an Azure service name are not a deployment pipeline.</p></details>
+    </section>
+
+    <section id="observability">
+      <div class="eyebrow">11 / prove useful delivery across every stage</div>
+      <h2>Write the deadline and failure budget before choosing the fleet</h2>
+      <p>This illustrative <strong>100 ms DSP-ingress-to-bid-response budget</strong> is wider than Lab 7's model-serving HTTP measurement. It excludes upstream publisher/exchange time and the exchange's later auction. The allocations below add to 100 ms; they are design limits, not measured p99 values.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Illustrative DSP deadline allocation"><table id="latency-budget">
+        <thead><tr><th scope="col">Stage / allowance</th><th scope="col">Budget, ms</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ingress, authentication, eligibility</th><td>10</td></tr>
+          <tr><th scope="row">Retrieval</th><td>15</td></tr>
+          <tr><th scope="row">Online features</th><td>10</td></tr>
+          <tr><th scope="row">Complete ranking work</th><td>30</td></tr>
+          <tr><th scope="row">Bid policy and response construction</th><td>5</td></tr>
+          <tr><th scope="row">Network and serialization</th><td>10</td></tr>
+          <tr><th scope="row">Queue allowance</th><td>10</td></tr>
+          <tr><th scope="row">Safety margin</th><td>10</td></tr>
+        </tbody>
+      </table></div>
+      <p>Carry the original deadline through the request and bound each remaining stage, retry and queue wait by the remaining time. Do not give every downstream call a fresh 100 ms. <strong>Adding stage p99s does not calculate the end-to-end p99</strong>; measure the joint request path and use correlated traces to explain it.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Operational signals and proposed Azure monitoring destinations"><table id="monitoring-map">
+        <thead><tr><th scope="col">Question</th><th scope="col">Signals to collect</th><th scope="col">Candidate destination / action</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Are offered requests finishing usefully?</th><td>Offered, admitted, dropped, failed, late and timely counts; successful p50/p95/p99; goodput; no-fill reason.</td><td>Application Insights traces plus application metrics. Alert on all-offered SLO failure/burn, not only successful latency.</td></tr>
+          <tr><th scope="row">Where is time being lost?</th><td>Per-stage spans, client scheduling lag, queue depth/peaks, active work, dependency timeouts and batching wait.</td><td>Correlated traces and Prometheus/Grafana views. Avoid request/user IDs as high-cardinality metric labels.</td></tr>
+          <tr><th scope="row">Is GPU/host pressure reducing delivery?</th><td>GPU memory, utilization, bandwidth/health signals where available; CPU/RAM, node conditions, network and storage stalls.</td><td>Supported GPU exporter plus node/pod metrics. Diagnose the layer instead of restarting everything.</td></tr>
+          <tr><th scope="row">Are features and labels trustworthy?</th><td>Event/consumer lag, feature age, stale/missing fraction, dedup/replay outcomes, schema versions and delayed labels.</td><td>Materializer and feature-service metrics/logs. Cloud resource health alone cannot establish feature freshness.</td></tr>
+          <tr><th scope="row">Can training make progress and recover?</th><td>Data throughput, step time, rank skew, checkpoint duration/age, restore outcomes and time to a validated model.</td><td>Azure ML job evidence plus workload telemetry. Samples/s without usable checkpoints is incomplete.</td></tr>
+          <tr><th scope="row">Is the release worth running?</th><td>Calibration and business guardrails, model/schema/index versions, serving cost and cost per timely million.</td><td>Release dashboards and scoped cost exports. Include rollback and stopping criteria before canarying.</td></tr>
+        </tbody>
+      </table></div>
+      <p><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/containers/kubernetes-monitoring-enable">AKS monitoring guidance</a> separates an Azure Monitor workspace for managed Prometheus from a Log Analytics workspace for container/control-plane logs. Application request instrumentation is another responsibility. Choose retention, sampling and access deliberately; never log raw advertising identifiers or full feature payloads by default.</p>
+    </section>
+
+    <section id="evidence">
+      <div class="eyebrow">12 / bring evidence, not invented GPU capacity</div>
+      <h2>What Lab 7 already tells the Azure designer</h2>
+      <p>These are copied from the unchanged <strong>previous CPU batch-1 recording</strong>, not rerun in Lab 8. &ldquo;Timely&rdquo; means successful within 100 ms of scheduled arrival. The load generator and workers shared one desktop.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Previous Lab 7 CPU evidence and its limits"><table id="prior-cpu-results">
+        <thead><tr><th scope="col">Prior CPU scenario</th><th scope="col">Offered requests</th><th scope="col">Timely requests</th><th scope="col">Timely % of offered</th><th scope="col">Successful p99, ms</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One healthy / 100</th><td>2,000</td><td>1,997</td><td>99.85</td><td>29.26</td></tr>
+          <tr><th scope="row">Two healthy / 100</th><td>2,000</td><td>2,000</td><td>100.00</td><td>28.01</td></tr>
+          <tr><th scope="row">One healthy / 600</th><td>12,000</td><td>2</td><td>0.0167</td><td>2,722.85</td></tr>
+          <tr><th scope="row">Two healthy / 600</th><td>12,000</td><td>0</td><td>0.00</td><td>2,425.14</td></tr>
+          <tr><th scope="row">Slow / round-robin</th><td>2,000</td><td>999</td><td>49.95</td><td>38.12</td></tr>
+          <tr><th scope="row">Slow / least-loaded</th><td>2,000</td><td>1,893</td><td>94.65</td><td>427.69</td></tr>
+          <tr><th scope="row">Killed / no circuit</th><td>2,000</td><td>1,396</td><td>69.80</td><td>46.40</td></tr>
+          <tr><th scope="row">Killed / circuit</th><td>2,000</td><td>1,883</td><td>94.15</td><td>34.73</td></tr>
+        </tbody>
+      </table></div>
+      <p>Only the healthy 100/s cases met the chosen 99% on-time target. Offering 600/s did not prove 600/s capacity; most arrivals were dropped at client admission and almost all successes were late. Least-loaded routing improved useful delivery despite a worse successful-only p99. A breaker helped process termination but did not make recovery perfect.</p>
+      <div class="callout"><strong>Transfer the lessons, not the hardware numbers.</strong> These results justify tracking dropped work, queue growth and slow-but-alive workers. They do not establish maximum CPU capacity, a GPU speedup, linear scale-out, node-loss tolerance, or capacity for the complete 100-candidate request in this worksheet.</div>
+    </section>
+
+    <section id="run">
+      <div class="eyebrow">13 / run the local worksheet yourself</div>
+      <h2>No Azure account, Docker, or GPU is needed</h2>
+      <p>Use the existing virtual environment from this folder. The commands below create a new uniquely named practice directory, so they do not overwrite the recorded scenarios. They calculate numbers only; they do not send traffic or create infrastructure.</p>
+      <pre tabindex="0"><code id="practice-setup">Set-Location 'C:\Users\kkashanjat\ADTECH'
+$practice = Join-Path 'artifacts' ('lab8-practice-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $practice | Out-Null
+$baselinePath = Join-Path $practice 'baseline.json'
+$quietPath = Join-Path $practice 'quiet.json'
+$nodePath = Join-Path $practice 'node-reserve.json'</code></pre>
+      <h3>1. Repeat the baseline</h3>
+      <pre tabindex="0"><code id="baseline-command">.\.venv\Scripts\adlab.exe capacity --target-qps 10000 --qps-per-gpu 2000 --headroom 0.7 --failures 1 --gpu-hourly-cost 3 --other-hourly-cost 5 --successful-qps 10000 --output $baselinePath</code></pre>
+      <p>Expect 8 active, 9 provisioned, $32/hour, and about $0.8889 per million successful complete requests. The report path is your new practice file, not the baseline path printed earlier.</p>
+      <h3>2. Keep peak demand, reduce average delivery</h3>
+      <pre tabindex="0"><code id="quiet-command">.\.venv\Scripts\adlab.exe capacity --target-qps 10000 --qps-per-gpu 2000 --headroom 0.7 --failures 1 --gpu-hourly-cost 3 --other-hourly-cost 5 --successful-qps 1000 --output $quietPath</code></pre>
+      <p>Expect the same nine GPU equivalents and $32/hour, but about $8.8889 per million successes. The calculator does not automatically autoscale the fleet based on the average cost denominator.</p>
+      <h3>3. Reserve four GPU equivalents for one four-GPU node loss</h3>
+      <pre tabindex="0"><code id="node-command">.\.venv\Scripts\adlab.exe capacity --target-qps 10000 --qps-per-gpu 2000 --headroom 0.7 --failures 4 --gpu-hourly-cost 3 --other-hourly-cost 5 --successful-qps 10000 --output $nodePath</code></pre>
+      <p>Expect twelve GPU equivalents and $41/hour. The CLI still understands GPU count, not node topology; the separate failure-domain worksheet demonstrates the placement and whole-node assumptions.</p>
+      <h3>4. Inspect saved values</h3>
+      <pre tabindex="0"><code id="inspect-command">$baseline = Get-Content -LiteralPath $baselinePath -Raw | ConvertFrom-Json
+$baseline.inputs | Format-List
+$baseline | Select-Object active_gpus_needed, provisioned_gpus, hourly_total_usd, usd_per_million_successful_requests | Format-List
+Import-Csv '.\artifacts\lab8-local-office-20261009\summary.csv' | Select-Object label, provisioned_gpus, hourly_usd, usd_per_million_on_time_requests | Format-List</code></pre>
+      <h3>5. Repeat all ten scenarios and six rejection cases</h3>
+      <pre tabindex="0"><code id="repeat-command">$repeat = Join-Path 'artifacts' ('lab8-repeat-' + [guid]::NewGuid().ToString('N'))
+.\.venv\Scripts\python.exe .\artifacts\lab8-local-office-20261009\run_capacity_design.py --output $repeat</code></pre>
+      <p>The runner saves inputs/outputs and recomputes the workload/failure worksheets, while confirming prior evidence was unchanged. It refuses a populated output directory. Calling it without a fresh output after the recorded run intentionally raises <code>FileExistsError: Refusing to overwrite recorded results</code>.</p>
+      <details><summary>What invalid inputs were actually rejected?</summary><p>Zero per-GPU capacity, zero successful QPS, a usable fraction above one, a negative reserve, a non-finite GPU price, and a fractional GPU reserve. Each exited with code 2, reported an error, and created no capacity result. You can reproduce the zero-capacity case in your practice folder:</p>
+        <pre tabindex="0"><code id="invalid-setup">$invalidPath = Join-Path $practice 'invalid-capacity.json'</code></pre>
+        <pre tabindex="0"><code id="invalid-command">.\.venv\Scripts\adlab.exe capacity --target-qps 10000 --qps-per-gpu 0 --headroom 0.7 --failures 1 --gpu-hourly-cost 3 --other-hourly-cost 5 --successful-qps 10000 --output $invalidPath</code></pre>
+        <pre tabindex="0"><code id="invalid-check-command">$LASTEXITCODE
+Test-Path -LiteralPath $invalidPath</code></pre>
+        <p>Expect <code>Error: qps_per_gpu must be finite and positive</code>, exit code <code>2</code>, and <code>False</code> for the report-file check. This failure is intentional. Complete arguments and stderr for all six cases are saved in the <code>invalid</code> files.</p>
+      </details>
+      <details><summary>Can I change the script and reuse the original recording?</summary><p>Keep the original evidence. Edit a working copy or deliberately version the runner, then write the new run to a fresh directory and identify the new source hashes. These reports capture the implementation and assumptions used at their recording time; they do not promise that all future source files must remain frozen forever.</p></details>
+    </section>
+
+    <section id="deployment">
+      <div class="eyebrow">14 / approval before spend or exposure</div>
+      <h2>What remains before a real Azure deployment</h2>
+      <p>This workshop completes the <strong>local architecture and economics lab</strong>. It does not complete a cloud deployment. The following are gates for a separate, explicitly approved preparation and deployment task, not commands already executed.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Gates before an actual Azure deployment"><table id="deployment-gates">
+        <thead><tr><th scope="col">Gate</th><th scope="col">Evidence needed</th><th scope="col">Lab 8 status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Authorized scope and spend</th><td>Approved subscription/resource scope, owners, budget, region/residency and cleanup/retention plan.</td><td>Not selected; zero Azure resources created.</td></tr>
+          <tr><th scope="row">Measured demand and capacity</th><td>Actual payloads and candidate counts, complete-request latency/error SLO, supported hardware and sustained load/fault results.</td><td>Only prior local CPU evidence; GPU inputs hypothetical.</td></tr>
+          <tr><th scope="row">Supply and commercial terms</th><td>Regional service/SKU support, GPU/vCPU quotas, current capacity and applicable VM/service pricing.</td><td>No subscription query, quota check or price quote.</td></tr>
+          <tr><th scope="row">Network, identity and data protection</th><td>DNS/routing/egress, supported private paths, ingress auth/TLS, least privilege, consent, deletion and logging policy.</td><td>Conceptual design only.</td></tr>
+          <tr><th scope="row">Deployment artifacts and validation</th><td>Reviewed IaC, pinned images/runtimes, model entry point, probes/resources, schema/version contracts and preflight validation.</td><td>No Azure IaC generated or deployment validation claimed.</td></tr>
+          <tr><th scope="row">Reliability and data recovery</th><td>Ready survivor capacity, topology placement, dependency failover, RTO/RPO, replay, checkpoint restore and bounded retry tests.</td><td>Survivor arithmetic only; no node/zone/region failover.</td></tr>
+          <tr><th scope="row">Safe release and operations</th><td>Canary/rollback evidence, business guardrails, on-call runbooks, dashboards and approval to deploy.</td><td>Design checklist; no release or deployment approval.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Quota is a permission limit, not a promise that physical capacity is available. Three named zones are not automatically supported for every chosen SKU/service. A control-plane SLA is not an application deadline guarantee. A secondary region without ready compute, usable data, reachable dependencies and tested traffic switching is not a complete disaster-recovery plan.</p>
+    </section>
+
+    <section id="practice">
+      <div class="eyebrow">15 / explain it back without looking</div>
+      <h2>Mastery checks</h2>
+      <details><summary>Why is the baseline nine GPU equivalents rather than eight?</summary><p>Eight meet the assumed 10,000/s target at 1,400 usable requests/s each. One additional GPU equivalent provides the specified single-GPU loss reserve. No actual GPU count has been recommended for Azure without a measured workload and hardware configuration.</p></details>
+      <details><summary>Nine GPU workloads are placed 4/4/1. What happens when the largest node group disappears?</summary><p>Five remain, supplying 7,000 assumed usable requests/s. That misses 10,000. A complete three-node, four-GPU-per-node design has twelve physical GPUs, leaving eight after one node fails, but still needs routing, dependency and recovery testing.</p></details>
+      <details><summary>Why does lower traffic make each request more expensive in the quiet scenario?</summary><p>The same provisioned fleet costs $32/hour, but the successful denominator falls from 36 million to 3.6 million per hour. Cost per million rises tenfold. Autoscaling, minimum reserves and traffic variability must be planned rather than assumed by a division formula.</p></details>
+      <details><summary>A benchmark says 2,000 candidate pairs/s. Can I call that 2,000 ad opportunities/s?</summary><p>No. At 100 candidates per opportunity it corresponds to only 20 opportunities/s before the extra operating margin, even under a simple linear-work assumption. Actual batching, two-model execution and deadlines still require measurement.</p></details>
+      <details><summary>Why does a &ldquo;healthy&rdquo; HTTP p99 not establish platform reliability?</summary><p>Successful-only p99 ignores failed and dropped work. Model HTTP latency also excludes other DSP stages. Track all-offered timely fraction, useful throughput, feature age, business policy and the complete request deadline.</p></details>
+      <details><summary>Which Azure service turns clicks directly into a better model?</summary><p>No single service does that automatically. Events feed durable history and online materialization; a governed training workflow constructs time-correct labels/features, trains, evaluates and versions a candidate, then an approved canary may promote it.</p></details>
+      <details><summary>Does a Cosmos DB transaction make a Redis update and Event Hubs checkpoint atomic?</summary><p>No. The documented transactional batch boundary is one logical partition key in one container. Use a deliberate idempotency, checkpoint and repair/outbox design across external systems.</p></details>
+      <details><summary>What did completing Lab 8 authorize?</summary><p>Only the local design and arithmetic exercise. It did not authorize spend, a cloud login, data upload, public endpoints, quota changes or a deployment. Those require a separately approved scope and validation.</p></details>
+      <div class="callout"><strong>Key principle to remember:</strong> optimize end-to-end business value under latency, reliability, privacy and cost constraints. Retrieval, ranking, serving, feedback and training are one system; a higher utilization number or a larger model is not the objective.</div>
+      <p><a href="labs/08-azure/README.md">Review the Lab 8 notes and exercises</a> &middot; <a href="README.md">Review all eight labs</a></p>
+    </section>
+
+    <section id="artifacts">
+      <div class="eyebrow">16 / your saved work</div>
+      <h2>Files you can open without running anything</h2>
+      <p>Project folder: <code>C:\Users\kkashanjat\ADTECH</code><br>Recording folder: <code>artifacts\lab8-local-office-20261009</code></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Saved Lab 8 inputs outputs and reproduction files"><table id="artifact-files">
+        <thead><tr><th scope="col">File</th><th scope="col">What it contains</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="artifacts/lab8-local-office-20261009/analysis.json">analysis.json</a></th><td>Scope, timestamps, environment, all ten summaries and source/prior/output fingerprints.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab8-local-office-20261009/design-inputs.json">design-inputs.json</a></th><td>All calculator parameter sets, separate on-time assumptions and the 100 ms budget.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab8-local-office-20261009/summary.csv">summary.csv</a></th><td>Ten rows of editable-in-a-copy scenario results for spreadsheet reading.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab8-local-office-20261009/01-baseline/input.json">Baseline input</a> / <a href="artifacts/lab8-local-office-20261009/01-baseline/capacity.json">report</a> / <a href="artifacts/lab8-local-office-20261009/01-baseline/console.json">CLI output</a></th><td>Complete parameters, exact command arguments and the full example shown above. Each other numbered scenario has the same three-file layout.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab8-local-office-20261009/failure-domains.json">failure-domains.json</a></th><td>Six survivor cases, whole-node rounding and balanced-zone minimum.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab8-local-office-20261009/workload-and-stream.json">workload-and-stream.json</a></th><td>Complete request/candidate/model/call units plus event and raw-retention sizing inputs and outputs.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab8-local-office-20261009/prior-cpu-evidence.json">prior-cpu-evidence.json</a></th><td>The original Lab 7 summaries, explicitly identified as prior CPU measurements.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab8-local-office-20261009/invalid/zero-capacity.json">An invalid-input example</a></th><td>Exact arguments, exit code, empty stdout and error text; six rejection files are saved.</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab8-local-office-20261009/run_capacity_design.py">run_capacity_design.py</a></th><td>Reproduction driver using the existing CLI. No Azure SDK, credentials, resource creation or new serving stack.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The original Lab 7 artifacts and its selected Lab 5/6 inputs were byte-checked before and after the run. Their models, events and database were not rewritten. The existing <a href="src/adtech_lab/capacity.py">capacity calculator</a> and serving implementation were reused, not replaced. Source hashes describe the recording, not a restriction on future development.</p>
+    </section>
+
+    <section id="references">
+      <div class="eyebrow">17 / current service guidance, offline explanation</div>
+      <h2>Official references used for the design</h2>
+      <p>These Microsoft Learn pages were reviewed on <strong>2026-10-10 UTC</strong>. They explain product capabilities; they do not prove availability, quota, price, latency or deployment readiness in a particular subscription. The guide itself uses no remote assets or scripts; following these references requires internet access.</p>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks">AKS baseline architecture</a> &mdash; networking, identity, isolation and operational foundations.</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/aks/use-nvidia-gpu">GPU workloads on AKS</a> and <a href="https://learn.microsoft.com/en-us/azure/aks/aks-managed-gpu-nodes">AKS-managed GPU node pools</a> &mdash; supported approaches and the reviewed preview caveat.</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview">Microsoft Entra Workload ID on AKS</a> &mdash; pod-to-Azure identity, distinct from other authentication paths.</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-online?view=azureml-api-2">Azure ML online endpoints</a> &mdash; managed CPU/GPU inference as an alternative placement.</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/event-hubs/azure-event-hubs-apache-kafka-overview">Event Hubs Kafka protocol support</a> &mdash; tiers, feature boundaries and TLS/authentication.</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/redis/overview">Azure Managed Redis</a> &mdash; the low-latency in-memory store candidate.</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/cosmos-db/transactional-batch">Cosmos DB transactional batches</a> &mdash; same-logical-partition atomicity, not a cross-service transaction.</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction">Azure Data Lake Storage overview</a> &mdash; lake capabilities built on Blob Storage.</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-train-machine-learning-model?view=azureml-api-2">Azure ML training</a>, <a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-models?view=azureml-api-2">model registration</a>, and <a href="https://learn.microsoft.com/en-us/azure/machine-learning/concept-machine-learning-registries-mlops?view=azureml-api-2">cross-workspace registries</a> &mdash; distinct training, versioning and sharing responsibilities.</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/containers/kubernetes-monitoring-enable">AKS monitoring with Azure Monitor</a> &mdash; metrics, workspaces and container/control-plane logging.</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/pricing-calculator">Estimate costs with the Azure pricing calculator</a> &mdash; a process for a later scoped estimate, not the source of the illustrative $3/$5 rates.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>Design from measured work, explicit failure domains and useful delivery. A completed worksheet is not a deployed platform.</footer>
+</body>
+</html>

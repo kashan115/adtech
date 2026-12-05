@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A completed real-data CTR lab: 100,000 Criteo impressions, three CPU models, actual inputs and predictions, held-out quality, and reproducible commands.">
+  <title>Lab 1B: Real Ad Clicks, Real CPU Results</title>
+  <style>
+    :root { color-scheme: light; --ink: #163047; --muted: #4d6477; --canvas: #eef4f8; --line: #d4e1ea; --accent: #006f78; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font: 16px/1.65 system-ui, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+    a { color: #006575; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible, pre:focus-visible, .table-wrap:focus-visible { outline: 3px solid #ab6400; outline-offset: 4px; }
+    header { padding: 48px max(24px, calc((100vw - 1100px) / 2)); background: #143448; color: white; }
+    header p { max-width: 880px; color: #e0edf3; }
+    header a { color: #b5efe5; }
+    h1 { max-width: 950px; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.15; margin: 15px 0; }
+    h2 { font-size: 1.8rem; line-height: 1.25; }
+    h3 { font-size: 1.2rem; margin: 24px 0 10px; }
+    .eyebrow { text-transform: uppercase; font-size: .78rem; font-weight: 750; letter-spacing: .11em; }
+    .tags, .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tag { border: 1px solid #648399; border-radius: 50px; padding: 4px 12px; font-size: .88rem; }
+    nav { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid var(--line); }
+    nav div { max-width: 1160px; margin: auto; padding: 14px 24px; display: flex; gap: 20px; overflow-x: auto; }
+    nav a { flex: 0 0 auto; text-decoration: none; font-weight: 700; font-size: .9rem; }
+    main { max-width: 1150px; margin: auto; padding: 25px 24px 55px; min-width: 0; }
+    section { margin-bottom: 24px; padding: clamp(20px, 4vw, 36px); background: white; border: 1px solid var(--line); border-radius: 15px; min-width: 0; }
+    section > :first-child { margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { background: #f2f7fa; border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+    .card h3 { margin-top: 0; }
+    .callout { padding: 16px 20px; margin: 20px 0; background: #e7f6f2; border-left: 4px solid var(--accent); }
+    .warning { background: #fff5e6; border-color: #a96700; }
+    .muted, figcaption { color: var(--muted); font-size: .93rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; margin: 20px 0; }
+    table { border-collapse: collapse; width: 100%; min-width: 650px; font-size: .93rem; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: #eaf2f7; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    .best { background: #e9f8f0; }
+    code { font: .9em/1.5 Consolas, "Courier New", monospace; padding: 2px 5px; background: #edf3f7; border-radius: 4px; }
+    pre { overflow-x: auto; padding: 20px; background: #142d40; color: #e8f3fa; border-radius: 10px; }
+    pre code { padding: 0; background: none; color: inherit; }
+    .flow span { background: #eaf3f8; padding: 12px 15px; border-radius: 8px; font-weight: 650; }
+    .flow b { color: var(--accent); }
+    details { border: 1px solid var(--line); border-radius: 9px; padding: 15px 18px; margin: 12px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    li { margin: 7px 0; }
+    footer { text-align: center; padding: 0 24px 35px; color: var(--muted); }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } main { padding: 18px 12px; } header { padding: 35px 22px; } h2 { font-size: 1.5rem; } }
+    @media print { nav { display: none; } body { background: white; font-size: 10pt; } header { padding: 18px; background: white; color: black; } header p, header a { color: black; } main { max-width: none; padding: 0; } section { border: 0; padding: 15px 0; } h2, h3 { break-after: avoid; } tr, .callout { break-inside: avoid; } pre { white-space: pre-wrap; background: #f3f3f3; color: black; } table { min-width: 0; } .table-wrap { overflow: visible; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Lab 01B / real-data follow-up / measured 12 October 2026 UTC</div>
+    <h1>Real ad impressions.<br>Real click labels. Three trained models.</h1>
+    <p>The original workshop used artificial data. This follow-up downloaded a bounded slice of Criteo's real advertising dataset, trained all three models on CPU, and measured their predictions on records they did not train on.</p>
+    <div class="tags"><span class="tag">100,000 real records</span><span class="tag">80,000 train / 20,000 holdout</span><span class="tag">CPU only</span><span class="tag">No Azure resources</span></div>
+    <p><a href="README.md">Project overview</a> &middot; <a href="lab1-cpu-walkthrough.html">Original synthetic workshop</a> &middot; <a href="labs/01-ctr/README.md">Lab 1 notes</a></p>
+  </header>
+  <nav aria-label="Real-data workshop sections"><div>
+    <a href="#start">Start</a><a href="#source">Source</a><a href="#data">Data</a><a href="#process">Process</a><a href="#results">Results</a><a href="#example">Input / output</a><a href="#speed">CPU speed</a><a href="#memory">Memory</a><a href="#run">Run it</a><a href="#limits">Limits</a><a href="#files">Files</a>
+  </div></nav>
+  <main>
+    <div class="callout"><strong>GPU follow-up completed:</strong> <a href="blog/gpu-ad-platform.html">Read the fresh CPU/RTX 4090 training and eight-lab walkthrough</a>. This page preserves the October CPU results rather than relabeling them as GPU measurements.</div>
+    <div class="callout"><strong>Continue through all eight labs:</strong> The <a href="real-data-labs-walkthrough.html">connected real-data walkthrough</a> reuses these trained models and real feature rows for retrieval, ranking and serving, and observed clicks for feedback. Missing commercial fields are explicitly simulated. Azure remains design-only.</div>
+    <section id="start">
+      <h2>What did we actually prove?</h2>
+      <div class="grid">
+        <div class="card"><h3>Completed</h3><p>Real click-data acquisition, missing-value handling, hashing, training-only normalization, three model fits, held-out evaluation, saved-model reloads, example predictions, and CPU measurements at batches 1, 8, 32, and 64.</p></div>
+        <div class="card"><h3>Main result</h3><p><strong>Logistic regression generalized best in this fixed experiment:</strong> holdout AUC <strong>0.7708</strong> and log loss <strong>0.4564</strong>. The larger models fit the training set more closely but performed worse on the holdout.</p></div>
+      </div>
+      <div class="callout warning"><strong>Scope:</strong> this is the first 100,000 rows of a real dataset, not the complete dataset or an official Kaggle score. There was one fixed-seed run, no hyperparameter search, no GPU execution, and no production or revenue experiment. The earlier synthetic recordings and leadership deck have not been rewritten.</div>
+      <p><strong>The prediction question:</strong> given the anonymized features of an impression, estimate <code>P(click | features)</code>. A probability is neither an auction winner nor a guarantee that an individual user clicks.</p>
+    </section>
+
+    <section id="source">
+      <h2>Where the real data came from</h2>
+      <p><strong>Creator:</strong> Criteo. <strong>Dataset:</strong> the 2014 Display Advertising Challenge, archive version <code>dac-v1</code>. The archive's README identifies the Kaggle challenge, click-label schema, seven-day training collection, subsampling, and anonymized features.</p>
+      <p>The original Criteo download endpoint was unavailable during this run. We used the <a href="https://figshare.com/articles/dataset/5732310/1">public Figshare archive mirror</a>, not a synthetic generator and not the separate Criteo 1 TB dataset. See the <a href="https://ailab.criteo.com/kaggle-contest-dataset-now-available-academic-use/">original Criteo release and terms</a> and <a href="https://www.kaggle.com/c/criteo-display-ad-challenge/data">competition description</a>.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Data provenance"><table>
+        <thead><tr><th scope="col">Evidence</th><th scope="col">Recorded value / meaning</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Downloaded selection</th><td>Rows 1&ndash;100,000 of <code>train.txt</code>, preserving order. This is a consecutive prefix, not a random sample.</td></tr>
+          <tr><th scope="row">Local training file</th><td><code>data\criteo-kaggle-100k-20261012\train.txt</code>; 24,328,072 bytes, approximately 23.20 MiB.</td></tr>
+          <tr><th scope="row">Network boundary</th><td>Received approximately 516.1 MiB of a 4,576,820,670-byte archive. Its unlabeled <code>test.txt</code> comes before <code>train.txt</code>, so it was streamed past without being saved. A 1 GiB compressed-transfer cap prevents a full archive download.</td></tr>
+          <tr><th scope="row">Training-prefix SHA-256</th><td><code>60f36a031bfe6f8ed9d9afeb5fdb4421091e98f3e1df236f38f18808d0493802</code></td></tr>
+          <tr><th scope="row">Integrity limitation</th><td>The saved rows and received compressed prefix were hashed. The <strong>full archive MD5 and final gzip CRC were not verified</strong>, because the download intentionally stops early. A local hash is not an independent certificate of authenticity.</td></tr>
+          <tr><th scope="row">Complete receipt</th><td><a href="artifacts/lab1-real-criteo-cpu-20261012/source.json">source.json</a>: stable source URLs, mirror identity, byte counts, hashes, selection and license notes.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warning"><strong>License:</strong> Criteo's original release uses <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> (Attribution, NonCommercial, ShareAlike). Do not rely on the mirror's conflicting CC0 metadata. This is an educational experiment, not permission for commercial deployment. The attributed example rows and data-derived adaptations here remain under Criteo's original license; missing values were normalized and model predictions were added.</div>
+      <details><summary>Why your random_submission.csv could not train a model</summary><p>The file in your folder has only <code>Id,Predicted</code>. For example, ID <code>60000000</code> has the example prediction <code>0.361366158048</code>. Those are submission-format predictions, not observed click outcomes. It has neither the 39 training features nor the true click label. We left the file unchanged and did not use it for training or evaluation.</p></details>
+    </section>
+
+    <section id="data">
+      <h2>Understand a real training row</h2>
+      <pre tabindex="0"><code>label | I1 ... I13 | C1 ... C26
+  0   | 13 numeric values | 26 anonymized categorical values
+
+label = 1: a click was observed
+label = 0: no click was observed
+empty field: missing value, not a separate delimiter or a zero-length row</code></pre>
+      <p>There are <strong>40 tab-separated columns</strong>. The label is a target used during training and evaluation, never an input to the predictor. Criteo does not disclose the business meaning of the features: do not rename C1 &ldquo;advertiser&rdquo; or I2 &ldquo;user age.&rdquo; An impression row is not an ad-catalog entry.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Observed data split"><table>
+        <thead><tr><th scope="col">Split</th><th scope="col">Source rows</th><th scope="col">Clicks</th><th scope="col">No clicks</th><th scope="col">Observed CTR</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Training</th><td>1&ndash;80,000</td><td>17,958</td><td>62,042</td><td>22.4475%</td></tr>
+          <tr><th scope="row">Holdout</th><td>80,001&ndash;100,000</td><td>4,705</td><td>15,295</td><td>23.5250%</td></tr>
+        </tbody>
+      </table></div>
+      <p>The archive describes chronological ordering, but these rows contain no explicit timestamps or user-group identifiers. We preserved row order; we did <strong>not</strong> establish a day-separated or user-disjoint holdout. Positive and negative impressions were subsampled at different rates, so these CTRs are <strong>not Criteo's live traffic CTR</strong>.</p>
+      <h3>What real data exposed that the synthetic example hid</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Real feature-data issues"><table>
+        <thead><tr><th scope="col">Observed issue</th><th scope="col">Actual evidence</th><th scope="col">Why it matters</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Missing numeric values</th><td>I12 is missing in 77,180 of 100,000 rows.</td><td>We fill with zero. This simple policy loses the distinction between missing and genuine zero.</td></tr>
+          <tr><th scope="row">Negative numeric values</th><td>I2 is negative in 9,920 rows.</td><td>The existing teaching preprocessor clips negatives to zero before <code>log1p</code>. That can remove useful signal; it was not tuned here.</td></tr>
+          <tr><th scope="row">Missing categories</th><td>C22 is missing in 81,566 rows.</td><td>Missing categories map to reserved bucket 0.</td></tr>
+          <tr><th scope="row">High cardinality</th><td>C3 has 35,710 distinct nonmissing values in training, but only 4,095 nonmissing hash buckets.</td><td>Collisions are unavoidable. This bounded-memory setup is not a full vocabulary model.</td></tr>
+          <tr><th scope="row">New categories</th><td>8,441 of 19,198 nonmissing holdout C3 values were unseen in training: 43.97%.</td><td>Hashing accepts new values but does not learn their meaning; they may share a bucket with an unrelated seen value.</td></tr>
+          <tr><th scope="row">Repeated feature vectors</th><td>2 repeats within training; 0 holdout feature vectors exactly matched a training vector.</td><td>This checks exact feature duplication only, not user-level or semantic leakage.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="process">
+      <h2>The complete CPU learning process</h2>
+      <div class="flow" aria-label="Real-data learning process"><span>Real labeled TSV</span><b aria-hidden="true">&rarr;</b><span>Clean and hash</span><b aria-hidden="true">&rarr;</b><span>80K / 20K split</span><b aria-hidden="true">&rarr;</b><span>Train-only normalization</span><b aria-hidden="true">&rarr;</b><span>3 models</span><b aria-hidden="true">&rarr;</b><span>Holdout + reload + timings</span></div>
+      <ol>
+        <li><strong>Acquire and identify:</strong> read the dataset README, retain exactly the requested labeled prefix, and record its SHA-256.</li>
+        <li><strong>Prepare features:</strong> numeric missing values become zero; negatives are clipped to zero; apply <code>log1p</code>. Hash each categorical field independently using the same deterministic BLAKE2 rule as the original lab.</li>
+        <li><strong>Split before fitting statistics:</strong> fit numeric means and standard deviations on only the first 80,000 rows; reuse them for the holdout.</li>
+        <li><strong>Train:</strong> optimize binary cross-entropy with logits. Shuffle only the training rows within each epoch; all models receive the same rows and configuration.</li>
+        <li><strong>Evaluate:</strong> compute predictions for the 20,000 held-out labels and compare against a constant probability fitted only on training clicks.</li>
+        <li><strong>Save and reload:</strong> load each saved checkpoint, reproduce its holdout metrics, and compare raw-record predictions with encoded-array predictions.</li>
+        <li><strong>Measure separately:</strong> time CPU model-forward calls with already resident, preprocessed inputs. Do not call these end-to-end serving results.</li>
+      </ol>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Models and fixed configuration"><table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Computation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Logistic regression</th><td>13 normalized numeric features + one learned scalar per hashed category per field &rarr; logit &rarr; sigmoid.</td></tr>
+          <tr><th scope="row">MLP</th><td>13 numeric features + 26 embeddings of width 16 &rarr; hidden layers 128 and 64 &rarr; logit &rarr; sigmoid.</td></tr>
+          <tr><th scope="row">DLRM-style</th><td>Dense bottom network + 26 categorical embeddings &rarr; 351 pairwise dot products &rarr; top network &rarr; logit &rarr; sigmoid. This is the small local DLRM-inspired implementation.</td></tr>
+          <tr><th scope="row">Shared settings</th><td>4,096 buckets/field, embedding width 16 for neural models, Adam at 0.001, 5 epochs, training batch 512, FP32, seed 42, 4 CPU threads.</td></tr>
+          <tr><th scope="row">Recorded software</th><td>Python 3.12.10; PyTorch 2.14.1+cpu; NumPy 2.5.3; Windows; 16 visible logical CPUs. The original synthetic recording used an earlier NumPy version.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="results">
+      <h2>The actual held-out results</h2>
+      <p>All rows below use the same 20,000 held-out impressions. AUC evaluates ordering; log loss evaluates probability quality and penalizes confident mistakes. Neither measures revenue lift.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Real Criteo held-out metrics"><table id="quality-results">
+        <thead><tr><th scope="col">Model</th><th scope="col">ROC AUC &uarr;</th><th scope="col">Log loss &darr;</th><th scope="col">Brier score &darr;</th><th scope="col">10-bin ECE, percentage points &darr;</th></tr></thead>
+        <tbody>
+          <tr data-model="constant"><th scope="row">Constant training CTR</th><td>0.5000</td><td>0.5459</td><td>0.1800</td><td>1.0775</td></tr>
+          <tr class="best" data-model="logistic"><th scope="row">Logistic</th><td>0.7708</td><td>0.4564</td><td>0.1472</td><td>1.4104</td></tr>
+          <tr data-model="mlp"><th scope="row">MLP</th><td>0.7327</td><td>0.5045</td><td>0.1602</td><td>5.9798</td></tr>
+          <tr data-model="dlrm"><th scope="row">DLRM-style</th><td>0.7101</td><td>0.5484</td><td>0.1690</td><td>8.4299</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><strong>Baseline arithmetic:</strong> <code>17,958 / 80,000 = 0.224475</code>. The constant model predicts that same probability for every holdout row. Logistic reduced holdout log loss by <strong>16.38%</strong> relative to this baseline. That is a prediction-loss improvement, not a 16.38% CTR or revenue lift.</div>
+      <h3>Why the bigger models did not win this run</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Final training versus holdout metrics"><table id="generalization-results">
+        <thead><tr><th scope="col">Model</th><th scope="col">Final training AUC</th><th scope="col">Holdout AUC</th><th scope="col">Final training log loss</th><th scope="col">Holdout log loss</th></tr></thead>
+        <tbody>
+          <tr data-model="logistic"><th scope="row">Logistic</th><td>0.8322</td><td>0.7708</td><td>0.4070</td><td>0.4564</td></tr>
+          <tr data-model="mlp"><th scope="row">MLP</th><td>0.8936</td><td>0.7327</td><td>0.3295</td><td>0.5045</td></tr>
+          <tr data-model="dlrm"><th scope="row">DLRM-style</th><td>0.9432</td><td>0.7101</td><td>0.2630</td><td>0.5484</td></tr>
+        </tbody>
+      </table></div>
+      <p>The neural models' larger train/holdout gaps are consistent with overfitting in this small, hashed, untuned setup. They do not prove that logistic regression is universally better than neural recommendation models. More data, better feature handling, regularization, and validation-based early stopping are experiments to run next, not results already established.</p>
+      <details><summary>How can DLRM beat random ordering but lose to the constant model on log loss?</summary><p>Its AUC of 0.7101 indicates useful ordering, but its probability magnitudes are less reliable: log loss 0.5484 is slightly worse than the constant model's 0.5459. Confident errors can outweigh ranking improvements. Also, the constant predictor's low calibration error does not mean it discriminates: its AUC remains 0.5. Evaluate discrimination, probability accuracy, and calibration together.</p></details>
+      <p class="muted">Final training metrics evaluate the final saved weights. They are not the same as the loss averaged while weights changed during the last training epoch. No holdout-based tuning or repeated-seed confidence intervals were performed.</p>
+    </section>
+
+    <section id="example">
+      <h2>Follow an actual input into an actual prediction</h2>
+      <p>These are the first three held-out records. Their source row numbers are positions in <code>train.txt</code>, <strong>not ad IDs or user IDs</strong>.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Actual held-out prediction examples"><table id="example-results">
+        <thead><tr><th scope="col">Source row</th><th scope="col">Observed click</th><th scope="col">Logistic pCTR</th><th scope="col">MLP pCTR</th><th scope="col">DLRM-style pCTR</th></tr></thead>
+        <tbody>
+          <tr data-source-row="80001"><th scope="row">80,001</th><td>0</td><td>0.288708</td><td>0.110055</td><td>0.674587</td></tr>
+          <tr data-source-row="80002"><th scope="row">80,002</th><td>0</td><td>0.460978</td><td>0.456280</td><td>0.624955</td></tr>
+          <tr data-source-row="80003"><th scope="row">80,003</th><td>1</td><td>0.288952</td><td>0.123996</td><td>0.516918</td></tr>
+        </tbody>
+      </table></div>
+      <p>For row 80,001, logistic returned about a <strong>28.87% estimated click probability</strong>; the observed outcome was no click. One non-click does not make a probabilistic prediction incorrect. We assess all 20,000 held-out outcomes, not these three anecdotes.</p>
+      <details open><summary>Complete predictor input for row 80,001</summary><p>The original missing numeric values became zeros. The observed label is deliberately absent from this input.</p>
+        <pre tabindex="0"><code>{
+  "dense": [0, 3, 14, 16, 7744, 27, 17, 17, 150, 0, 6, 0, 16],
+  "categorical": [
+    "05db9164", "09e68b86", "55662c2a", "fdfa42c7", "25c83c98",
+    "7e0ccccf", "0dbf2675", "0b153874", "a73ee510", "753998f6",
+    "88196a93", "73ec8601", "1211c647", "07d13a8f", "36721ddc",
+    "30d956c5", "e5ba7672", "5aed7436", "cd11c728", "a458ea53",
+    "d2c76b5b", "c9d4222a", "32c7478e", "d6b4eb86", "9d93af03",
+    "7169cb16"
+  ]
+}</code></pre>
+      </details>
+      <h3>Two concrete preprocessing steps</h3>
+      <p><strong>Numeric I2:</strong> <code>3 &rarr; log1p(3) = 1.386294 &rarr; -0.349262</code> after normalization using training-only statistics. <strong>Categorical C1:</strong> <code>"05db9164" &rarr; bucket 3185</code> in its own 4,096-row table. The checkpoint stores the same preprocessing used during training.</p>
+      <p>See <a href="artifacts/lab1-real-criteo-cpu-20261012/examples.json">examples.json</a> for all raw missing-value markers, complete predictor records, observed labels, and full-precision outputs. These attributed data examples are under CC BY-NC-SA 4.0.</p>
+    </section>
+
+    <section id="speed">
+      <h2>CPU measurements: batch latency is not service capacity</h2>
+      <p>Each row below used <strong>100 warmups and 1,000 timed forward calls</strong> with resident, preprocessed tensors. The same selected input batch was reused. Parsing, hashing, normalization, network, queuing, and batch-formation wait are excluded; the timed model returns logits, before the final probability sigmoid.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="CPU model-forward benchmarks"><table id="speed-results">
+        <thead><tr><th scope="col">Model</th><th scope="col">Batch</th><th scope="col">p50 batch latency, ms</th><th scope="col">p99 batch latency, ms</th><th scope="col">Examples / second</th></tr></thead>
+        <tbody>
+          <tr data-model="logistic" data-batch="1"><th scope="row">Logistic</th><td>1</td><td>0.381</td><td>0.813</td><td>2,398</td></tr>
+          <tr data-model="logistic" data-batch="8"><th scope="row">Logistic</th><td>8</td><td>0.485</td><td>1.013</td><td>15,393</td></tr>
+          <tr data-model="logistic" data-batch="32"><th scope="row">Logistic</th><td>32</td><td>0.537</td><td>1.416</td><td>48,376</td></tr>
+          <tr data-model="logistic" data-batch="64"><th scope="row">Logistic</th><td>64</td><td>0.535</td><td>1.260</td><td>103,869</td></tr>
+          <tr data-model="mlp" data-batch="1"><th scope="row">MLP</th><td>1</td><td>0.348</td><td>0.760</td><td>2,609</td></tr>
+          <tr data-model="mlp" data-batch="8"><th scope="row">MLP</th><td>8</td><td>0.507</td><td>1.130</td><td>14,376</td></tr>
+          <tr data-model="mlp" data-batch="32"><th scope="row">MLP</th><td>32</td><td>0.737</td><td>2.433</td><td>38,244</td></tr>
+          <tr data-model="mlp" data-batch="64"><th scope="row">MLP</th><td>64</td><td>0.664</td><td>1.558</td><td>86,056</td></tr>
+          <tr data-model="dlrm" data-batch="1"><th scope="row">DLRM-style</th><td>1</td><td>0.435</td><td>0.880</td><td>2,070</td></tr>
+          <tr data-model="dlrm" data-batch="8"><th scope="row">DLRM-style</th><td>8</td><td>0.615</td><td>1.414</td><td>11,851</td></tr>
+          <tr data-model="dlrm" data-batch="32"><th scope="row">DLRM-style</th><td>32</td><td>0.897</td><td>2.112</td><td>32,750</td></tr>
+          <tr data-model="dlrm" data-batch="64"><th scope="row">DLRM-style</th><td>64</td><td>0.761</td><td>1.609</td><td>76,773</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Read the units:</strong> logistic's batch-64 result is approximately 103,869 <em>examples</em>/s, or 1,623 forward <em>batches</em>/s. It does not establish 103,869 HTTP requests/s. A real request may contain one example, 100 candidates, or another workload.</p>
+      <div class="callout warning"><strong>Do not overinterpret small timing differences:</strong> MLP was slightly faster than logistic at batch 1 in this particular recording. Python dispatch, CPU scheduling, kernel shape, and cache effects matter. These are repeated-input microbenchmarks on a shared desktop, not cold-cache measurements or statistically established speed rankings.</div>
+    </section>
+
+    <section id="memory">
+      <h2>More parameters, more memory, not automatically better predictions</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Model parameter memory and training time"><table id="memory-results">
+        <thead><tr><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">FP32 parameter MiB</th><th scope="col">In categorical tables</th><th scope="col">5-epoch training, seconds</th></tr></thead>
+        <tbody>
+          <tr data-model="logistic"><th scope="row">Logistic</th><td>106,510</td><td>0.406</td><td>99.99%</td><td>4.72</td></tr>
+          <tr data-model="mlp"><th scope="row">MLP</th><td>1,767,297</td><td>6.742</td><td>96.41%</td><td>9.86</td></tr>
+          <tr data-model="dlrm"><th scope="row">DLRM-style</th><td>1,761,297</td><td>6.719</td><td>96.74%</td><td>11.16</td></tr>
+        </tbody>
+      </table></div>
+      <p>The neural models' categorical tables alone use <code>26 &times; 4096 &times; 16 &times; 4 = 6,815,744 bytes</code>. Logistic uses one scalar per category rather than a 16-value embedding. Parameter memory excludes gradients, Adam state, activations, datasets, and allocator overhead; it is not total process memory. Training times exclude download and parsing.</p>
+    </section>
+
+    <section id="run">
+      <h2>Run the real-data lab yourself</h2>
+      <p>Use PowerShell from <code>C:\Users\kkashanjat\ADTECH</code>. The existing CPU environment is sufficient; no package installation, GPU, Kaggle credential, or Azure subscription is needed on this desktop.</p>
+      <h3>1. Reuse the data already downloaded</h3>
+      <pre tabindex="0"><code>$env:OMP_NUM_THREADS = "4"
+$env:MKL_NUM_THREADS = "4"
+$env:OPENBLAS_NUM_THREADS = "4"
+$run = ".\artifacts\lab1-real-criteo-repeat-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+.\.venv\Scripts\python.exe -m adtech_lab.criteo_experiment run --data .\data\criteo-kaggle-100k-20261012 --output $run --buckets 4096 --embedding-dim 16 --epochs 5 --batch-size 512 --threads 4 --iterations 1000 --warmup 100 --seed 42</code></pre>
+      <p>The runner checks the data hash and refuses to overwrite an existing output folder. Its numeric table is a new measurement; this HTML remains a dated snapshot.</p>
+      <h3>2. Load a saved model without training again</h3>
+      <p>This prints predictions for the three recorded holdout examples using the real-data logistic checkpoint. Only load your own trusted checkpoint files.</p>
+      <pre tabindex="0"><code>@'
+import json
+from pathlib import Path
+from adtech_lab.data import Record
+from adtech_lab.models import Predictor
+
+folder = Path(r"artifacts\lab1-real-criteo-cpu-20261012")
+examples = json.loads((folder / "examples.json").read_text())["examples"]
+records = [Record(**row["record"]) for row in examples]
+predictor = Predictor(folder / "ctr_logistic_cpu.pt")
+print(predictor.predict(records))
+'@ | .\.venv\Scripts\python.exe -</code></pre>
+      <p>Expected probabilities, rounded: <code>[0.288708, 0.460978, 0.288952]</code>. These are in-process predictions, not an HTTP response.</p>
+      <details><summary>3. Download on a different machine, only when needed</summary><p>First review the original Criteo license and configure the project's CPU ML environment. Use a new data directory. The public mirror may change or become unavailable; authentication is not bypassed and no synthetic fallback is used.</p>
+        <pre tabindex="0"><code>$data = ".\data\criteo-kaggle-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+.\.venv\Scripts\python.exe -m adtech_lab.criteo_experiment download --rows 100000 --output $data
+$run = ".\artifacts\criteo-new-machine-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+.\.venv\Scripts\python.exe -m adtech_lab.criteo_experiment run --data $data --output $run</code></pre>
+        <p>Expect roughly 516 MiB of transfer for this prefix because the gzip stream must pass the earlier test member. It keeps only about 23.2 MiB of training text plus a manifest. The 1 GiB download cap may prevent much larger requests from completing; this is intentionally not a full-dataset downloader.</p>
+      </details>
+    </section>
+
+    <section id="limits">
+      <h2>Know exactly what this lab does not establish</h2>
+      <ul>
+        <li><strong>Not a full benchmark:</strong> only an ordered 100K prefix; no evaluation against Kaggle's hidden test labels. The public test file has no labels.</li>
+        <li><strong>Not production calibration:</strong> Criteo sampled clicks and non-clicks differently. Population shift and calibration require separate evaluation.</li>
+        <li><strong>Not a tuned architecture contest:</strong> one seed, one hash budget, identical defaults, five epochs, and no held-out validation set for early stopping or tuning.</li>
+        <li><strong>Not a real-data end-to-end DSP:</strong> Labs 2&ndash;8 keep their original synthetic/local inputs. This dataset has no disclosed ad catalog, user identifiers, bids, budgets, or conversion labels for those stages.</li>
+        <li><strong>Not GPU or service capacity:</strong> no RTX 4090, TensorRT, Triton, HTTP load test, or cloud deployment was run for this follow-up.</li>
+      </ul>
+      <details><summary>Check your understanding: why not use the holdout repeatedly to choose better settings?</summary><p>Repeatedly selecting settings that improve the same holdout indirectly fits decisions to its labels. For the next experiment, reserve separate training, validation, and untouched test segments before tuning. Use validation for early stopping and model choices, then evaluate the test once.</p></details>
+      <details><summary>Check your understanding: is 0.7708 AUC &ldquo;77.08% accuracy&rdquo;?</summary><p>No. AUC summarizes how often a clicked example receives a higher score than a non-clicked example, with ties handled appropriately. It is not thresholded classification accuracy, predicted CTR, or business lift.</p></details>
+    </section>
+
+    <section id="files">
+      <h2>Your evidence and reusable code</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Real lab file index"><table>
+        <thead><tr><th scope="col">File</th><th scope="col">What it contains</th><th scope="col">Availability</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="artifacts/lab1-real-criteo-cpu-20261012/analysis.json">analysis.json</a></th><td>Actual metrics, feature profile, baseline, settings, source receipt, source-code and checkpoint hashes.</td><td>Published</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab1-real-criteo-cpu-20261012/comparison.json">comparison.json</a></th><td>Original trainer output, epoch losses, held-out results, and all forward timings.</td><td>Published</td></tr>
+          <tr><th scope="row"><a href="artifacts/lab1-real-criteo-cpu-20261012/source.json">source.json</a> / <a href="artifacts/lab1-real-criteo-cpu-20261012/examples.json">examples.json</a></th><td>Provenance and three attributed input/output examples.</td><td>Published</td></tr>
+          <tr><th scope="row"><a href="src/adtech_lab/criteo_experiment.py">criteo_experiment.py</a></th><td>Bounded downloader, profiling, experiment, baseline, and reload checks.</td><td>Published</td></tr>
+          <tr><th scope="row"><a href="tests/test_criteo_experiment.py">Focused tests</a></th><td>Extraction limits, malformed inputs, provenance integrity, missing data, and checkpoint-to-metric parity.</td><td>Published</td></tr>
+          <tr><th scope="row"><code>data\criteo-kaggle-100k-20261012\train.txt</code></th><td>The 100,000 labeled training rows.</td><td>Local only; not uploaded</td></tr>
+          <tr><th scope="row"><code>artifacts\lab1-real-criteo-cpu-20261012\ctr_*_cpu.pt</code></th><td>Three trained checkpoints, including preprocessing and weights.</td><td>Local only; recreate with the runner</td></tr>
+          <tr><th scope="row"><code>holdout-logistic.csv</code>, <code>holdout-mlp.csv</code>, <code>holdout-dlrm.csv</code></th><td>All 20,000 observed labels and predictions per model, in the same artifacts folder.</td><td>Local only; not uploaded</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Source attribution:</strong> Criteo Display Advertising Challenge, <code>dac-v1</code>. Original source and <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a> are linked above. Criteo does not endorse this learning lab. Raw records and trained weights remain local; only aggregate evidence and the three attributed examples accompany this guide.</p>
+    </section>
+  </main>
+  <footer>Real-data follow-up recorded 12 October 2026 UTC. Open this HTML locally for the full navigable guide.</footer>
+</body>
+</html>

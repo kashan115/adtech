@@ -1,0 +1,1405 @@
+{
+  "generated_at_utc": "2026-10-09T23:57:54.362550+00:00",
+  "scope": "CPU FAISS with synthetic vectors; no trained embeddings or real ad traffic.",
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "logical_cpus": 16,
+    "numpy": "1.26.3",
+    "process_rss_bytes": 201760768,
+    "process_rss_status": "measured current process RSS, not peak RSS",
+    "faiss": "1.15.1",
+    "faiss_threads": 4
+  },
+  "dataset": {
+    "ads": 100000,
+    "users": 10000,
+    "dimensions": 64,
+    "seed": 42
+  },
+  "config": {
+    "k": 100,
+    "queries": 10000,
+    "query_batch": 32,
+    "warmup_queries": 10,
+    "hnsw_neighbors": 32,
+    "hnsw_ef_construction": 200,
+    "tested_ef_search": [
+      128,
+      512,
+      1024
+    ]
+  },
+  "data_array_sha256": {
+    "ads_float32": "7e3042877514faa6f4944e9b56b9c4ec5bf964a0cf6079f92631d11420d05feb",
+    "users_float32": "938e5222ddd4e97bcc1f1023a454e13ccc0160323bf097b368e58d1014732a29"
+  },
+  "source_sha256": {
+    "src\\adtech_lab\\retrieval.py": "c61a6660372a394b31dd69773c5604bb0eb3a1bf7fef0315c3ad8f71cea6d290",
+    "src\\adtech_lab\\common.py": "8734b38e71e6e02a9d0a825b2092cecc2c756f846e365cadec136d3721766ad5",
+    "artifacts\\lab2-cpu-office-20261009\\analyze_saved_indexes.py": "b7ace81e008fee9253ceda8222614996333e74de372900d2da045eb996a98853"
+  },
+  "original_cli_runs": {
+    "flat": {
+      "environment": {
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "logical_cpus": 16,
+        "numpy": "1.26.3",
+        "process_rss_bytes": 127520768,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "backend": "faiss",
+      "backend_version": "1.15.1",
+      "index": "flat",
+      "faiss_threads": 4,
+      "numpy_thread_note": "NumPy BLAS threads are controlled externally, not by --threads",
+      "dataset": {
+        "ads": 100000,
+        "users": 10000,
+        "dimensions": 64,
+        "seed": 42
+      },
+      "embedding_source": "synthetic normalized vectors, not learned embeddings",
+      "evaluated_queries": 10000,
+      "k": 100,
+      "hnsw": null,
+      "recall_at_k": 0.999999,
+      "recall_definition": "set overlap with exhaustive cosine neighbors for evaluated users",
+      "index_build_seconds": 0.00537359993904829,
+      "single_query": {
+        "samples": 10000,
+        "mean_ms": 1.3782164805103094,
+        "p50_ms": 1.265399856492877,
+        "p95_ms": 2.045405423268676,
+        "p99_ms": 2.171004000119865,
+        "qps": 724.3261946546816
+      },
+      "batched_queries": {
+        "batch_size": 32,
+        "batch_latency": {
+          "samples": 313,
+          "mean_ms": 14.236931939023181,
+          "p50_ms": 14.181700069457293,
+          "p95_ms": 15.870779938995838,
+          "p99_ms": 16.579900309443474
+        },
+        "qps": 2243.7089765093633
+      },
+      "memory": {
+        "ad_embedding_bytes": 25600000,
+        "user_embedding_bytes": 2560000,
+        "serialized_index_bytes": 25600045,
+        "process_rss_bytes": 127520768,
+        "process_rss_delta_bytes": 88244224,
+        "process_rss_status": "measured current process RSS, not peak RSS",
+        "note": "RSS includes scratch; serialized size is not resident index RAM"
+      },
+      "first_user_candidates": [
+        78834,
+        12315,
+        39911,
+        94559,
+        62087,
+        50221,
+        61589,
+        31099,
+        13884,
+        35871,
+        58692,
+        5925,
+        8005,
+        70674,
+        13401,
+        79444,
+        15457,
+        67280,
+        87417,
+        81677,
+        68749,
+        80581,
+        88386,
+        65871,
+        62336,
+        16720,
+        62149,
+        76155,
+        69166,
+        77441,
+        51299,
+        7183,
+        42646,
+        22165,
+        47739,
+        92035,
+        6454,
+        59092,
+        77383,
+        70773,
+        93802,
+        19947,
+        13520,
+        66796,
+        5064,
+        22703,
+        26381,
+        88167,
+        95065,
+        10451,
+        60786,
+        16349,
+        12434,
+        62796,
+        85554,
+        86265,
+        21953,
+        8125,
+        98245,
+        66143,
+        40491,
+        7032,
+        40783,
+        51005,
+        71736,
+        3805,
+        6731,
+        5886,
+        61387,
+        39368,
+        16151,
+        56186,
+        16356,
+        55601,
+        41943,
+        45911,
+        98026,
+        43432,
+        47846,
+        65288,
+        23950,
+        73517,
+        31414,
+        78350,
+        27532,
+        99388,
+        16278,
+        30257,
+        899,
+        37490,
+        70569,
+        45158,
+        99692,
+        92872,
+        26347,
+        14812,
+        72438,
+        27489,
+        80496,
+        62991
+      ]
+    },
+    "hnsw": {
+      "environment": {
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "logical_cpus": 16,
+        "numpy": "1.26.3",
+        "process_rss_bytes": 155398144,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "backend": "faiss",
+      "backend_version": "1.15.1",
+      "index": "hnsw",
+      "faiss_threads": 4,
+      "numpy_thread_note": "NumPy BLAS threads are controlled externally, not by --threads",
+      "dataset": {
+        "ads": 100000,
+        "users": 10000,
+        "dimensions": 64,
+        "seed": 42
+      },
+      "embedding_source": "synthetic normalized vectors, not learned embeddings",
+      "evaluated_queries": 10000,
+      "k": 100,
+      "hnsw": {
+        "ef_search": 128,
+        "neighbors": 32
+      },
+      "recall_at_k": 0.804101,
+      "recall_definition": "set overlap with exhaustive cosine neighbors for evaluated users",
+      "index_build_seconds": 17.554241300094873,
+      "single_query": {
+        "samples": 10000,
+        "mean_ms": 0.5427278385031968,
+        "p50_ms": 0.5302997305989265,
+        "p95_ms": 0.6571047939360141,
+        "p99_ms": 0.8461100421845915,
+        "qps": 1837.7229950624571
+      },
+      "batched_queries": {
+        "batch_size": 32,
+        "batch_latency": {
+          "samples": 313,
+          "mean_ms": 4.306464521482158,
+          "p50_ms": 4.201800096780062,
+          "p95_ms": 5.232280120253563,
+          "p99_ms": 5.633251965045929
+        },
+        "qps": 7415.986879815828
+      },
+      "memory": {
+        "ad_embedding_bytes": 25600000,
+        "user_embedding_bytes": 2560000,
+        "serialized_index_bytes": 52820834,
+        "process_rss_bytes": 155398144,
+        "process_rss_delta_bytes": 116244480,
+        "process_rss_status": "measured current process RSS, not peak RSS",
+        "note": "RSS includes scratch; serialized size is not resident index RAM"
+      },
+      "first_user_candidates": [
+        78834,
+        12315,
+        39911,
+        94559,
+        62087,
+        50221,
+        61589,
+        31099,
+        13884,
+        35871,
+        58692,
+        5925,
+        8005,
+        13401,
+        79444,
+        15457,
+        67280,
+        87417,
+        81677,
+        68749,
+        80581,
+        65871,
+        62336,
+        16720,
+        76155,
+        69166,
+        77441,
+        51299,
+        22165,
+        47739,
+        92035,
+        6454,
+        59092,
+        77383,
+        70773,
+        93802,
+        19947,
+        13520,
+        5064,
+        88167,
+        95065,
+        10451,
+        60786,
+        12434,
+        62796,
+        86265,
+        21953,
+        8125,
+        98245,
+        66143,
+        7032,
+        51005,
+        71736,
+        3805,
+        6731,
+        5886,
+        61387,
+        39368,
+        16151,
+        16356,
+        45911,
+        98026,
+        43432,
+        65288,
+        23950,
+        78350,
+        27532,
+        99388,
+        16278,
+        30257,
+        899,
+        70569,
+        45158,
+        99692,
+        92872,
+        26347,
+        14812,
+        27489,
+        80496,
+        62991,
+        71977,
+        56665,
+        25984,
+        73220,
+        86952,
+        38121,
+        69091,
+        66402,
+        29261,
+        82545,
+        58383,
+        40537,
+        17653,
+        72756,
+        22484,
+        49126,
+        33386,
+        80466,
+        97475,
+        48837
+      ]
+    }
+  },
+  "controlled_comparison": [
+    {
+      "recall_at_100": 0.999999,
+      "queries_at_or_above_95_hits": 10000,
+      "minimum_hits": 99,
+      "median_hits": 100.0,
+      "first_user_hits": 100,
+      "single_query": {
+        "samples": 10000,
+        "mean_ms": 1.2926459120120852,
+        "p50_ms": 1.2233997695147991,
+        "p95_ms": 1.683319918811321,
+        "p99_ms": 2.1154010435566306,
+        "qps": 770.8639809408965
+      },
+      "batched_queries": {
+        "batch_size": 32,
+        "batch_latency": {
+          "samples": 313,
+          "mean_ms": 12.081642785427954,
+          "p50_ms": 12.132599949836731,
+          "p95_ms": 13.46211992204189,
+          "p99_ms": 14.215496368706226
+        },
+        "qps": 2643.940342525854
+      },
+      "name": "flat",
+      "ef_search": null
+    },
+    {
+      "recall_at_100": 0.804101,
+      "queries_at_or_above_95_hits": 1,
+      "minimum_hits": 60,
+      "median_hits": 81.0,
+      "first_user_hits": 80,
+      "single_query": {
+        "samples": 10000,
+        "mean_ms": 0.5692091988399625,
+        "p50_ms": 0.5633500404655933,
+        "p95_ms": 0.6896998034790158,
+        "p99_ms": 0.8821508521214139,
+        "qps": 1748.4199571572428
+      },
+      "batched_queries": {
+        "batch_size": 32,
+        "batch_latency": {
+          "samples": 313,
+          "mean_ms": 4.248906078691871,
+          "p50_ms": 4.154500085860491,
+          "p95_ms": 5.1383997313678265,
+          "p99_ms": 5.396635923534632
+        },
+        "qps": 7516.779331982553
+      },
+      "name": "hnsw_ef128",
+      "ef_search": 128
+    },
+    {
+      "recall_at_100": 0.9906280000000001,
+      "queries_at_or_above_95_hits": 9989,
+      "minimum_hits": 91,
+      "median_hits": 99.0,
+      "first_user_hits": 98,
+      "single_query": {
+        "samples": 10000,
+        "mean_ms": 2.1394660893362016,
+        "p50_ms": 2.1267998963594437,
+        "p95_ms": 2.550315181724727,
+        "p99_ms": 2.8839009581133723,
+        "qps": 466.40724877686915
+      },
+      "batched_queries": {
+        "batch_size": 32,
+        "batch_latency": {
+          "samples": 313,
+          "mean_ms": 16.706462919759673,
+          "p50_ms": 16.509799752384424,
+          "p95_ms": 19.054359756410122,
+          "p99_ms": 19.644219912588596
+        },
+        "qps": 1912.1221546152672
+      },
+      "name": "hnsw_ef512",
+      "ef_search": 512
+    },
+    {
+      "recall_at_100": 0.999511,
+      "queries_at_or_above_95_hits": 10000,
+      "minimum_hits": 98,
+      "median_hits": 100.0,
+      "first_user_hits": 100,
+      "single_query": {
+        "samples": 10000,
+        "mean_ms": 4.641529707657173,
+        "p50_ms": 4.631549818441272,
+        "p95_ms": 5.254615191370249,
+        "p99_ms": 5.687324656173588,
+        "qps": 215.05176877939704
+      },
+      "batched_queries": {
+        "batch_size": 32,
+        "batch_latency": {
+          "samples": 313,
+          "mean_ms": 41.388006073038895,
+          "p50_ms": 37.89860010147095,
+          "p95_ms": 54.17532008141278,
+          "p99_ms": 105.54463213309641
+        },
+        "qps": 771.8925992836997
+      },
+      "name": "hnsw_ef1024",
+      "ef_search": 1024
+    }
+  ],
+  "flat_numerical_boundary_cases": [
+    {
+      "user_row": 7513,
+      "only_single_query": [
+        10114
+      ],
+      "only_batched_ground_truth": [
+        73349
+      ],
+      "differing_candidate_scores_float64": [
+        0.379113570914722,
+        0.3791135775924666
+      ],
+      "score_spread": 6.677744635030791e-09
+    }
+  ],
+  "validation": {
+    "same_vectors_in_both_cli_runs": true,
+    "saved_indexes_reconstruct_exact_ad_vectors": true,
+    "first_three_queries_match_independent_numpy_search": true,
+    "reloaded_first_user_matches_cli": true,
+    "returned_ids_in_range_and_unique": true,
+    "sample_scores_match_float64_dot_products": true
+  },
+  "learning_target": {
+    "mean_recall_at_100": 0.95,
+    "note": "Illustrative mean approximation threshold; not relevance or a production SLO.",
+    "selected_ef_search": 512
+  },
+  "first_user_candidates": [
+    78834,
+    12315,
+    39911,
+    94559,
+    62087,
+    50221,
+    61589,
+    31099,
+    13884,
+    35871,
+    58692,
+    5925,
+    8005,
+    70674,
+    13401,
+    79444,
+    15457,
+    67280,
+    87417,
+    81677,
+    68749,
+    80581,
+    88386,
+    65871,
+    62336,
+    16720,
+    62149,
+    76155,
+    69166,
+    77441,
+    51299,
+    7183,
+    42646,
+    22165,
+    47739,
+    92035,
+    6454,
+    59092,
+    77383,
+    70773,
+    93802,
+    19947,
+    13520,
+    66796,
+    5064,
+    22703,
+    26381,
+    88167,
+    95065,
+    10451,
+    60786,
+    12434,
+    62796,
+    85554,
+    86265,
+    21953,
+    8125,
+    98245,
+    66143,
+    40491,
+    7032,
+    40783,
+    51005,
+    71736,
+    3805,
+    6731,
+    5886,
+    61387,
+    39368,
+    16151,
+    56186,
+    16356,
+    55601,
+    45911,
+    98026,
+    43432,
+    47846,
+    65288,
+    23950,
+    73517,
+    31414,
+    78350,
+    27532,
+    99388,
+    16278,
+    30257,
+    899,
+    37490,
+    70569,
+    45158,
+    99692,
+    92872,
+    26347,
+    14812,
+    72438,
+    27489,
+    80496,
+    62991,
+    65571,
+    71977
+  ],
+  "sample_input": {
+    "user_id": "user-000000",
+    "user_row": 0,
+    "dimensions": 64,
+    "embedding": [
+      0.019896162673830986,
+      -0.09241095930337906,
+      0.18573927879333496,
+      -0.005985433701425791,
+      0.03243178501725197,
+      0.09283436834812164,
+      -0.1839657425880432,
+      0.07749206572771072,
+      0.13393300771713257,
+      0.07746890932321548,
+      0.06894320249557495,
+      -0.15838053822517395,
+      0.2295943945646286,
+      -0.11591342091560364,
+      -0.012455552816390991,
+      0.1986314207315445,
+      0.08918946236371994,
+      -0.20817141234874725,
+      -0.015264125540852547,
+      -0.03740614280104637,
+      0.030946142971515656,
+      -0.10059883445501328,
+      0.00962300319224596,
+      -0.006743430159986019,
+      0.03644025698304176,
+      -0.09391810745000839,
+      0.07268369197845459,
+      0.14333829283714294,
+      0.05102131888270378,
+      -0.007974199019372463,
+      0.19463764131069183,
+      0.04803227260708809,
+      -0.20768718421459198,
+      -0.004106094129383564,
+      0.02501278556883335,
+      0.11261463165283203,
+      0.05622391775250435,
+      -0.30916520953178406,
+      -0.1917954534292221,
+      0.13178570568561554,
+      -0.28869280219078064,
+      0.04175739362835884,
+      -0.16119270026683807,
+      0.035728052258491516,
+      -0.1818302720785141,
+      0.1620851308107376,
+      -0.0566306933760643,
+      0.011643757112324238,
+      -0.040572576224803925,
+      0.1819295734167099,
+      0.07913838326931,
+      -0.06406129896640778,
+      -0.003338306676596403,
+      -0.22236895561218262,
+      -0.0997781753540039,
+      0.14703130722045898,
+      -0.04583972692489624,
+      -0.10776593536138535,
+      0.0880967527627945,
+      -0.16356393694877625,
+      -0.10184329003095627,
+      0.18616041541099548,
+      0.012756557203829288,
+      0.023642076179385185
+    ],
+    "k": 100,
+    "ef_search": 512,
+    "note": "Synthetic normalized user embedding; not a trained representation or click label."
+  },
+  "sample_output": {
+    "user_id": "user-000000",
+    "candidate_count": 100,
+    "ef_search": 512,
+    "exact_top100_overlap": 98,
+    "score_meaning": "Cosine similarity, not a click probability, bid or auction price.",
+    "candidates": [
+      {
+        "position": 1,
+        "ad_row": 78834,
+        "ad_id": "ad-078834",
+        "cosine_similarity": 0.6152300834655762,
+        "in_exact_top100": true
+      },
+      {
+        "position": 2,
+        "ad_row": 12315,
+        "ad_id": "ad-012315",
+        "cosine_similarity": 0.5066407918930054,
+        "in_exact_top100": true
+      },
+      {
+        "position": 3,
+        "ad_row": 39911,
+        "ad_id": "ad-039911",
+        "cosine_similarity": 0.5064035058021545,
+        "in_exact_top100": true
+      },
+      {
+        "position": 4,
+        "ad_row": 94559,
+        "ad_id": "ad-094559",
+        "cosine_similarity": 0.4956812858581543,
+        "in_exact_top100": true
+      },
+      {
+        "position": 5,
+        "ad_row": 62087,
+        "ad_id": "ad-062087",
+        "cosine_similarity": 0.49148625135421753,
+        "in_exact_top100": true
+      },
+      {
+        "position": 6,
+        "ad_row": 50221,
+        "ad_id": "ad-050221",
+        "cosine_similarity": 0.47490501403808594,
+        "in_exact_top100": true
+      },
+      {
+        "position": 7,
+        "ad_row": 61589,
+        "ad_id": "ad-061589",
+        "cosine_similarity": 0.46731632947921753,
+        "in_exact_top100": true
+      },
+      {
+        "position": 8,
+        "ad_row": 31099,
+        "ad_id": "ad-031099",
+        "cosine_similarity": 0.4658796191215515,
+        "in_exact_top100": true
+      },
+      {
+        "position": 9,
+        "ad_row": 13884,
+        "ad_id": "ad-013884",
+        "cosine_similarity": 0.46381837129592896,
+        "in_exact_top100": true
+      },
+      {
+        "position": 10,
+        "ad_row": 35871,
+        "ad_id": "ad-035871",
+        "cosine_similarity": 0.46230369806289673,
+        "in_exact_top100": true
+      },
+      {
+        "position": 11,
+        "ad_row": 58692,
+        "ad_id": "ad-058692",
+        "cosine_similarity": 0.46076634526252747,
+        "in_exact_top100": true
+      },
+      {
+        "position": 12,
+        "ad_row": 5925,
+        "ad_id": "ad-005925",
+        "cosine_similarity": 0.44568365812301636,
+        "in_exact_top100": true
+      },
+      {
+        "position": 13,
+        "ad_row": 8005,
+        "ad_id": "ad-008005",
+        "cosine_similarity": 0.44385266304016113,
+        "in_exact_top100": true
+      },
+      {
+        "position": 14,
+        "ad_row": 70674,
+        "ad_id": "ad-070674",
+        "cosine_similarity": 0.4437417984008789,
+        "in_exact_top100": true
+      },
+      {
+        "position": 15,
+        "ad_row": 13401,
+        "ad_id": "ad-013401",
+        "cosine_similarity": 0.4422503709793091,
+        "in_exact_top100": true
+      },
+      {
+        "position": 16,
+        "ad_row": 79444,
+        "ad_id": "ad-079444",
+        "cosine_similarity": 0.44086021184921265,
+        "in_exact_top100": true
+      },
+      {
+        "position": 17,
+        "ad_row": 15457,
+        "ad_id": "ad-015457",
+        "cosine_similarity": 0.43632593750953674,
+        "in_exact_top100": true
+      },
+      {
+        "position": 18,
+        "ad_row": 67280,
+        "ad_id": "ad-067280",
+        "cosine_similarity": 0.4324648380279541,
+        "in_exact_top100": true
+      },
+      {
+        "position": 19,
+        "ad_row": 87417,
+        "ad_id": "ad-087417",
+        "cosine_similarity": 0.43210721015930176,
+        "in_exact_top100": true
+      },
+      {
+        "position": 20,
+        "ad_row": 81677,
+        "ad_id": "ad-081677",
+        "cosine_similarity": 0.4301859438419342,
+        "in_exact_top100": true
+      },
+      {
+        "position": 21,
+        "ad_row": 68749,
+        "ad_id": "ad-068749",
+        "cosine_similarity": 0.4297674894332886,
+        "in_exact_top100": true
+      },
+      {
+        "position": 22,
+        "ad_row": 80581,
+        "ad_id": "ad-080581",
+        "cosine_similarity": 0.42916131019592285,
+        "in_exact_top100": true
+      },
+      {
+        "position": 23,
+        "ad_row": 88386,
+        "ad_id": "ad-088386",
+        "cosine_similarity": 0.4259587526321411,
+        "in_exact_top100": true
+      },
+      {
+        "position": 24,
+        "ad_row": 65871,
+        "ad_id": "ad-065871",
+        "cosine_similarity": 0.4253120422363281,
+        "in_exact_top100": true
+      },
+      {
+        "position": 25,
+        "ad_row": 62336,
+        "ad_id": "ad-062336",
+        "cosine_similarity": 0.4252031445503235,
+        "in_exact_top100": true
+      },
+      {
+        "position": 26,
+        "ad_row": 16720,
+        "ad_id": "ad-016720",
+        "cosine_similarity": 0.4214004874229431,
+        "in_exact_top100": true
+      },
+      {
+        "position": 27,
+        "ad_row": 62149,
+        "ad_id": "ad-062149",
+        "cosine_similarity": 0.41845014691352844,
+        "in_exact_top100": true
+      },
+      {
+        "position": 28,
+        "ad_row": 76155,
+        "ad_id": "ad-076155",
+        "cosine_similarity": 0.4150899052619934,
+        "in_exact_top100": true
+      },
+      {
+        "position": 29,
+        "ad_row": 69166,
+        "ad_id": "ad-069166",
+        "cosine_similarity": 0.41497573256492615,
+        "in_exact_top100": true
+      },
+      {
+        "position": 30,
+        "ad_row": 77441,
+        "ad_id": "ad-077441",
+        "cosine_similarity": 0.4148821532726288,
+        "in_exact_top100": true
+      },
+      {
+        "position": 31,
+        "ad_row": 51299,
+        "ad_id": "ad-051299",
+        "cosine_similarity": 0.41309458017349243,
+        "in_exact_top100": true
+      },
+      {
+        "position": 32,
+        "ad_row": 7183,
+        "ad_id": "ad-007183",
+        "cosine_similarity": 0.41022229194641113,
+        "in_exact_top100": true
+      },
+      {
+        "position": 33,
+        "ad_row": 42646,
+        "ad_id": "ad-042646",
+        "cosine_similarity": 0.4097934663295746,
+        "in_exact_top100": true
+      },
+      {
+        "position": 34,
+        "ad_row": 22165,
+        "ad_id": "ad-022165",
+        "cosine_similarity": 0.40851593017578125,
+        "in_exact_top100": true
+      },
+      {
+        "position": 35,
+        "ad_row": 47739,
+        "ad_id": "ad-047739",
+        "cosine_similarity": 0.4071919620037079,
+        "in_exact_top100": true
+      },
+      {
+        "position": 36,
+        "ad_row": 92035,
+        "ad_id": "ad-092035",
+        "cosine_similarity": 0.4063492715358734,
+        "in_exact_top100": true
+      },
+      {
+        "position": 37,
+        "ad_row": 6454,
+        "ad_id": "ad-006454",
+        "cosine_similarity": 0.4055017828941345,
+        "in_exact_top100": true
+      },
+      {
+        "position": 38,
+        "ad_row": 59092,
+        "ad_id": "ad-059092",
+        "cosine_similarity": 0.40540415048599243,
+        "in_exact_top100": true
+      },
+      {
+        "position": 39,
+        "ad_row": 77383,
+        "ad_id": "ad-077383",
+        "cosine_similarity": 0.4041934609413147,
+        "in_exact_top100": true
+      },
+      {
+        "position": 40,
+        "ad_row": 70773,
+        "ad_id": "ad-070773",
+        "cosine_similarity": 0.4030616283416748,
+        "in_exact_top100": true
+      },
+      {
+        "position": 41,
+        "ad_row": 93802,
+        "ad_id": "ad-093802",
+        "cosine_similarity": 0.4013398289680481,
+        "in_exact_top100": true
+      },
+      {
+        "position": 42,
+        "ad_row": 19947,
+        "ad_id": "ad-019947",
+        "cosine_similarity": 0.40131962299346924,
+        "in_exact_top100": true
+      },
+      {
+        "position": 43,
+        "ad_row": 13520,
+        "ad_id": "ad-013520",
+        "cosine_similarity": 0.4011765718460083,
+        "in_exact_top100": true
+      },
+      {
+        "position": 44,
+        "ad_row": 66796,
+        "ad_id": "ad-066796",
+        "cosine_similarity": 0.39928561449050903,
+        "in_exact_top100": true
+      },
+      {
+        "position": 45,
+        "ad_row": 5064,
+        "ad_id": "ad-005064",
+        "cosine_similarity": 0.3986935019493103,
+        "in_exact_top100": true
+      },
+      {
+        "position": 46,
+        "ad_row": 22703,
+        "ad_id": "ad-022703",
+        "cosine_similarity": 0.39713937044143677,
+        "in_exact_top100": true
+      },
+      {
+        "position": 47,
+        "ad_row": 26381,
+        "ad_id": "ad-026381",
+        "cosine_similarity": 0.3967374563217163,
+        "in_exact_top100": true
+      },
+      {
+        "position": 48,
+        "ad_row": 88167,
+        "ad_id": "ad-088167",
+        "cosine_similarity": 0.39666271209716797,
+        "in_exact_top100": true
+      },
+      {
+        "position": 49,
+        "ad_row": 95065,
+        "ad_id": "ad-095065",
+        "cosine_similarity": 0.3965253233909607,
+        "in_exact_top100": true
+      },
+      {
+        "position": 50,
+        "ad_row": 10451,
+        "ad_id": "ad-010451",
+        "cosine_similarity": 0.3961014449596405,
+        "in_exact_top100": true
+      },
+      {
+        "position": 51,
+        "ad_row": 60786,
+        "ad_id": "ad-060786",
+        "cosine_similarity": 0.39589691162109375,
+        "in_exact_top100": true
+      },
+      {
+        "position": 52,
+        "ad_row": 12434,
+        "ad_id": "ad-012434",
+        "cosine_similarity": 0.3947128653526306,
+        "in_exact_top100": true
+      },
+      {
+        "position": 53,
+        "ad_row": 62796,
+        "ad_id": "ad-062796",
+        "cosine_similarity": 0.394670307636261,
+        "in_exact_top100": true
+      },
+      {
+        "position": 54,
+        "ad_row": 85554,
+        "ad_id": "ad-085554",
+        "cosine_similarity": 0.3938151001930237,
+        "in_exact_top100": true
+      },
+      {
+        "position": 55,
+        "ad_row": 86265,
+        "ad_id": "ad-086265",
+        "cosine_similarity": 0.3937739133834839,
+        "in_exact_top100": true
+      },
+      {
+        "position": 56,
+        "ad_row": 21953,
+        "ad_id": "ad-021953",
+        "cosine_similarity": 0.3937120735645294,
+        "in_exact_top100": true
+      },
+      {
+        "position": 57,
+        "ad_row": 8125,
+        "ad_id": "ad-008125",
+        "cosine_similarity": 0.3936387300491333,
+        "in_exact_top100": true
+      },
+      {
+        "position": 58,
+        "ad_row": 98245,
+        "ad_id": "ad-098245",
+        "cosine_similarity": 0.39346039295196533,
+        "in_exact_top100": true
+      },
+      {
+        "position": 59,
+        "ad_row": 66143,
+        "ad_id": "ad-066143",
+        "cosine_similarity": 0.39343464374542236,
+        "in_exact_top100": true
+      },
+      {
+        "position": 60,
+        "ad_row": 40491,
+        "ad_id": "ad-040491",
+        "cosine_similarity": 0.393363893032074,
+        "in_exact_top100": true
+      },
+      {
+        "position": 61,
+        "ad_row": 7032,
+        "ad_id": "ad-007032",
+        "cosine_similarity": 0.39322373270988464,
+        "in_exact_top100": true
+      },
+      {
+        "position": 62,
+        "ad_row": 40783,
+        "ad_id": "ad-040783",
+        "cosine_similarity": 0.39312830567359924,
+        "in_exact_top100": true
+      },
+      {
+        "position": 63,
+        "ad_row": 51005,
+        "ad_id": "ad-051005",
+        "cosine_similarity": 0.3926289677619934,
+        "in_exact_top100": true
+      },
+      {
+        "position": 64,
+        "ad_row": 71736,
+        "ad_id": "ad-071736",
+        "cosine_similarity": 0.3920535445213318,
+        "in_exact_top100": true
+      },
+      {
+        "position": 65,
+        "ad_row": 3805,
+        "ad_id": "ad-003805",
+        "cosine_similarity": 0.39204132556915283,
+        "in_exact_top100": true
+      },
+      {
+        "position": 66,
+        "ad_row": 6731,
+        "ad_id": "ad-006731",
+        "cosine_similarity": 0.3919300436973572,
+        "in_exact_top100": true
+      },
+      {
+        "position": 67,
+        "ad_row": 5886,
+        "ad_id": "ad-005886",
+        "cosine_similarity": 0.3917708396911621,
+        "in_exact_top100": true
+      },
+      {
+        "position": 68,
+        "ad_row": 61387,
+        "ad_id": "ad-061387",
+        "cosine_similarity": 0.39159148931503296,
+        "in_exact_top100": true
+      },
+      {
+        "position": 69,
+        "ad_row": 39368,
+        "ad_id": "ad-039368",
+        "cosine_similarity": 0.39158421754837036,
+        "in_exact_top100": true
+      },
+      {
+        "position": 70,
+        "ad_row": 16151,
+        "ad_id": "ad-016151",
+        "cosine_similarity": 0.39155179262161255,
+        "in_exact_top100": true
+      },
+      {
+        "position": 71,
+        "ad_row": 56186,
+        "ad_id": "ad-056186",
+        "cosine_similarity": 0.3915148377418518,
+        "in_exact_top100": true
+      },
+      {
+        "position": 72,
+        "ad_row": 16356,
+        "ad_id": "ad-016356",
+        "cosine_similarity": 0.39073657989501953,
+        "in_exact_top100": true
+      },
+      {
+        "position": 73,
+        "ad_row": 55601,
+        "ad_id": "ad-055601",
+        "cosine_similarity": 0.3906988501548767,
+        "in_exact_top100": true
+      },
+      {
+        "position": 74,
+        "ad_row": 45911,
+        "ad_id": "ad-045911",
+        "cosine_similarity": 0.38925206661224365,
+        "in_exact_top100": true
+      },
+      {
+        "position": 75,
+        "ad_row": 98026,
+        "ad_id": "ad-098026",
+        "cosine_similarity": 0.3890327513217926,
+        "in_exact_top100": true
+      },
+      {
+        "position": 76,
+        "ad_row": 43432,
+        "ad_id": "ad-043432",
+        "cosine_similarity": 0.3890320062637329,
+        "in_exact_top100": true
+      },
+      {
+        "position": 77,
+        "ad_row": 47846,
+        "ad_id": "ad-047846",
+        "cosine_similarity": 0.3883035182952881,
+        "in_exact_top100": true
+      },
+      {
+        "position": 78,
+        "ad_row": 65288,
+        "ad_id": "ad-065288",
+        "cosine_similarity": 0.38780805468559265,
+        "in_exact_top100": true
+      },
+      {
+        "position": 79,
+        "ad_row": 23950,
+        "ad_id": "ad-023950",
+        "cosine_similarity": 0.3865240812301636,
+        "in_exact_top100": true
+      },
+      {
+        "position": 80,
+        "ad_row": 73517,
+        "ad_id": "ad-073517",
+        "cosine_similarity": 0.38573306798934937,
+        "in_exact_top100": true
+      },
+      {
+        "position": 81,
+        "ad_row": 31414,
+        "ad_id": "ad-031414",
+        "cosine_similarity": 0.3855341374874115,
+        "in_exact_top100": true
+      },
+      {
+        "position": 82,
+        "ad_row": 78350,
+        "ad_id": "ad-078350",
+        "cosine_similarity": 0.38503387570381165,
+        "in_exact_top100": true
+      },
+      {
+        "position": 83,
+        "ad_row": 27532,
+        "ad_id": "ad-027532",
+        "cosine_similarity": 0.385017991065979,
+        "in_exact_top100": true
+      },
+      {
+        "position": 84,
+        "ad_row": 99388,
+        "ad_id": "ad-099388",
+        "cosine_similarity": 0.38493382930755615,
+        "in_exact_top100": true
+      },
+      {
+        "position": 85,
+        "ad_row": 16278,
+        "ad_id": "ad-016278",
+        "cosine_similarity": 0.3844781517982483,
+        "in_exact_top100": true
+      },
+      {
+        "position": 86,
+        "ad_row": 30257,
+        "ad_id": "ad-030257",
+        "cosine_similarity": 0.3841906189918518,
+        "in_exact_top100": true
+      },
+      {
+        "position": 87,
+        "ad_row": 899,
+        "ad_id": "ad-000899",
+        "cosine_similarity": 0.3839985728263855,
+        "in_exact_top100": true
+      },
+      {
+        "position": 88,
+        "ad_row": 37490,
+        "ad_id": "ad-037490",
+        "cosine_similarity": 0.3838615119457245,
+        "in_exact_top100": true
+      },
+      {
+        "position": 89,
+        "ad_row": 70569,
+        "ad_id": "ad-070569",
+        "cosine_similarity": 0.3835546374320984,
+        "in_exact_top100": true
+      },
+      {
+        "position": 90,
+        "ad_row": 45158,
+        "ad_id": "ad-045158",
+        "cosine_similarity": 0.383002370595932,
+        "in_exact_top100": true
+      },
+      {
+        "position": 91,
+        "ad_row": 99692,
+        "ad_id": "ad-099692",
+        "cosine_similarity": 0.38220375776290894,
+        "in_exact_top100": true
+      },
+      {
+        "position": 92,
+        "ad_row": 92872,
+        "ad_id": "ad-092872",
+        "cosine_similarity": 0.38152894377708435,
+        "in_exact_top100": true
+      },
+      {
+        "position": 93,
+        "ad_row": 26347,
+        "ad_id": "ad-026347",
+        "cosine_similarity": 0.38133782148361206,
+        "in_exact_top100": true
+      },
+      {
+        "position": 94,
+        "ad_row": 14812,
+        "ad_id": "ad-014812",
+        "cosine_similarity": 0.3804897964000702,
+        "in_exact_top100": true
+      },
+      {
+        "position": 95,
+        "ad_row": 72438,
+        "ad_id": "ad-072438",
+        "cosine_similarity": 0.3798252046108246,
+        "in_exact_top100": true
+      },
+      {
+        "position": 96,
+        "ad_row": 27489,
+        "ad_id": "ad-027489",
+        "cosine_similarity": 0.37974226474761963,
+        "in_exact_top100": true
+      },
+      {
+        "position": 97,
+        "ad_row": 80496,
+        "ad_id": "ad-080496",
+        "cosine_similarity": 0.37964555621147156,
+        "in_exact_top100": true
+      },
+      {
+        "position": 98,
+        "ad_row": 62991,
+        "ad_id": "ad-062991",
+        "cosine_similarity": 0.3791482150554657,
+        "in_exact_top100": true
+      },
+      {
+        "position": 99,
+        "ad_row": 65571,
+        "ad_id": "ad-065571",
+        "cosine_similarity": 0.3790406584739685,
+        "in_exact_top100": false
+      },
+      {
+        "position": 100,
+        "ad_row": 71977,
+        "ad_id": "ad-071977",
+        "cosine_similarity": 0.379008412361145,
+        "in_exact_top100": false
+      }
+    ]
+  },
+  "limitations": [
+    "The three HNSW settings reuse one saved graph; parallel rebuilding may change it.",
+    "The exact reference uses batches of 32; floating-point boundary ties can change IDs.",
+    "Each single-query pass evaluates 10,000 users once; no HTTP or concurrent clients.",
+    "Batch-32 QPS counts users, not candidates; it is not measured service capacity.",
+    "Queries are already normalized and resident; embedding generation is not timed.",
+    "Memory and build costs come from separate original CLI processes, not this replay.",
+    "Saving arrays and JSON is outside search timing; warmups are excluded.",
+    "The final batch contains 16 users, not 32.",
+    "Every query requests 100 IDs; no eligibility filtering or business ranking is done."
+  ]
+}

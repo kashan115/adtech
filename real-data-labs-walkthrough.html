@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Eight local ad-platform labs using real Criteo features and click labels, explicit simulated business fields, and recorded CPU results.">
+  <title>Real Data, Eight Connected Ad-Platform Labs</title>
+  <style>
+    :root { color-scheme: light; --ink:#20344b; --muted:#50647a; --teal:#087f78; --line:#d9e3ec; --pale:#f1f6fa; --amber:#fff4dc; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:76px; }
+    body { margin:0; background:#f8fafc; color:var(--ink); font:17px/1.65 "Segoe UI",Arial,sans-serif; }
+    a { color:#1556a2; text-underline-offset:3px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #bd7100; outline-offset:4px; }
+    header { background:#142c46; color:white; padding:52px max(24px,calc((100% - 1120px)/2)); }
+    header a { color:#b9e6ff; }
+    h1 { font-size:clamp(32px,4.5vw,55px); line-height:1.12; margin:12px 0 24px; letter-spacing:-1px; }
+    h2 { font-size:30px; line-height:1.25; color:#143a57; margin-top:0; }
+    h3 { font-size:21px; line-height:1.3; margin:28px 0 10px; }
+    p { margin:12px 0; }
+    .eyebrow { color:#9de7db; text-transform:uppercase; font-size:13px; font-weight:700; letter-spacing:1.4px; }
+    .lead { max-width:920px; font-size:20px; }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+    .pills span { border:1px solid #527088; border-radius:18px; padding:4px 12px; font-size:14px; }
+    nav { position:sticky; top:0; z-index:3; background:white; border-bottom:1px solid var(--line); overflow-x:auto; }
+    nav div { display:flex; gap:18px; max-width:1168px; padding:12px 24px; margin:auto; white-space:nowrap; }
+    nav a { font-weight:600; font-size:14px; }
+    main { max-width:1168px; margin:auto; padding:28px 24px 60px; }
+    section { background:white; border:1px solid var(--line); border-radius:16px; padding:30px; margin:0 0 26px; }
+    .muted, figcaption, caption { color:var(--muted); }
+    .callout { border-left:5px solid var(--teal); background:#eaf7f3; padding:16px 20px; margin:20px 0; border-radius:0 10px 10px 0; }
+    .warning { border-color:#ac6900; background:var(--amber); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .card { background:var(--pale); padding:20px; border-radius:10px; min-width:0; }
+    .card h3 { margin-top:0; }
+    .table-wrap { overflow-x:auto; margin:18px 0; }
+    table { border-collapse:collapse; width:100%; font-size:15px; }
+    caption { text-align:left; font-size:14px; margin-bottom:8px; }
+    th, td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    thead th { background:#193750; color:white; font-weight:600; }
+    tbody tr:nth-child(even) { background:#f4f7fa; }
+    td[data-k] { font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; padding:0; margin:22px 0; }
+    .flow li { position:relative; list-style:none; padding:17px; background:var(--pale); border-top:4px solid var(--teal); border-radius:8px; font-size:15px; }
+    .flow li strong { display:block; margin-bottom:8px; font-size:16px; }
+    .flow li:not(:last-child)::after { content:"\2192"; position:absolute; right:-20px; top:35%; color:var(--teal); font-weight:700; }
+    code, pre { font-family:Consolas,"Courier New",monospace; font-size:14px; }
+    code { overflow-wrap:anywhere; }
+    pre { overflow-x:auto; padding:18px; border-radius:9px; background:#142c46; color:#edf7ff; line-height:1.55; white-space:pre; }
+    details { border:1px solid var(--line); border-radius:9px; padding:12px 16px; margin:14px 0; }
+    summary { cursor:pointer; font-weight:700; }
+    .source { font-size:14px; border-top:1px solid var(--line); padding-top:12px; }
+    .formula { background:var(--pale); padding:15px 18px; border-radius:8px; overflow-wrap:anywhere; }
+    footer { color:var(--muted); font-size:14px; }
+    @media(max-width:740px) {
+      body { font-size:16px; }
+      header { padding:32px 20px; }
+      main { padding:18px 12px 35px; }
+      section { padding:22px 17px; }
+      .grid { grid-template-columns:1fr; }
+      .flow { grid-template-columns:1fr; gap:20px; }
+      .flow li:not(:last-child)::after { content:"\2193"; right:48%; top:auto; bottom:-24px; }
+      h2 { font-size:25px; }
+    }
+    @media print {
+      nav { display:none; }
+      body { background:white; font-size:11pt; }
+      header { background:white; color:black; padding:10px; }
+      header a, .eyebrow { color:#204557; }
+      main { max-width:none; padding:0; }
+      section { border:0; padding:15px 0; break-inside:auto; }
+      tr, .card, .callout, .flow { break-inside:avoid; }
+      .table-wrap { overflow:visible; }
+      pre { white-space:pre-wrap; overflow-wrap:anywhere; color:black; background:#eee; }
+      .pills span { color:black; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Recorded 12 October 2026 &bull; real data, explicit simulation</div>
+  <h1>Real impressions.<br>Eight connected local labs.</h1>
+  <p class="lead">Follow real Criteo feature rows from trained models into retrieval, ranking, a toy auction and CPU serving. Replay observed click labels, inject worker failures, and finish with a local architecture worksheet.</p>
+  <p><a href="README.md">Project overview</a> &middot; <a href="labs/REAL-DATA-LOCAL.md">Reproduction commands</a> &middot; <a href="blog/gpu-ad-platform.md">Current CPU/CUDA technical narrative</a></p>
+  <div class="pills"><span>100,000 real rows</span><span>CPU measured</span><span>Business fields simulated</span><span>RTX 4090 later</span><span>No Azure operations</span></div>
+</header>
+<nav aria-label="Lab navigation"><div>
+  <a href="#overview">Overview</a><a href="#lab1">1 &middot; Train</a><a href="#lab2">2 &middot; Retrieve</a><a href="#lab3">3 &middot; Rank</a><a href="#lab4">4 &middot; Auction</a><a href="#lab5">5 &middot; Serve</a><a href="#lab6">6 &middot; Feedback</a><a href="#lab7">7 &middot; Workers</a><a href="#lab8">8 &middot; Design</a><a href="#gpu">RTX 4090</a><a href="#sources">Evidence</a>
+</div></nav>
+<main>
+<div class="callout"><strong>Completed CPU/RTX 4090 follow-up:</strong> <a href="blog/gpu-ad-platform.html">Read the step-by-step GPU experiment, larger-batch inference and HTTP load comparisons</a>. This page preserves the historical October CPU results; its GPU handoff below is historical, not the current project status.</div>
+<section id="overview">
+  <h2>The outcome, without overstating it</h2>
+  <p>The labs now use a <strong>real labeled training dataset</strong>, rather than treating synthetic examples as real advertising evidence. Logistic CTR performed best on this particular holdout; retrieval preserves exact source-row identity; HTTP serving uses held-out feature records; feedback counts agree with the original click labels.</p>
+  <div class="callout warning"><strong>This is a hybrid teaching pipeline, not a production ad platform.</strong> Criteo does not disclose real user/ad identities, bids, budgets, quality factors, conversions or event timestamps. Those missing fields are simulated or explicitly absent. No live ads were shown, money spent, business lift measured, GPU benchmark run, or Azure resource created.</div>
+  <div class="grid">
+    <div class="card"><h3>Real evidence</h3><p>13 numeric and 26 anonymized categorical features per impression, binary click outcomes, three trained CTR models, CPU timings, actual local HTTP responses and actual owned-worker termination.</p></div>
+    <div class="card"><h3>Deliberate simulation</h3><p>One proxy ad per source row; noisy query vectors instead of known users; synthetic CPC bids, quality and eligibility attributes; assumed conditional CVR; generated event identities and replay timestamps.</p></div>
+  </div>
+  <ol class="flow" aria-label="Connected feature-row process">
+    <li><strong>1. Train</strong>80K real rows train logistic, MLP and DLRM-style CTR. Evaluate on the final 20K.</li>
+    <li><strong>2. Retrieve</strong>MLP hidden vectors represent all 100K rows. FAISS returns 100 row IDs.</li>
+    <li><strong>3. Rank</strong>Look up those exact rows. Logistic CTR + simulated CPC bids produce expected value.</li>
+    <li><strong>4. Auction</strong>Eligibility and quality select a winner; the configured rule computes a toy price.</li>
+  </ol>
+  <ol class="flow" aria-label="Serving, learning and reliability process">
+    <li><strong>5. Serve</strong>The same logistic checkpoint serves real held-out records through loopback HTTP.</li>
+    <li><strong>6. Replay labels</strong>Historical real clicks enter SQLite, then materialize online counters.</li>
+    <li><strong>7. Stress workers</strong>Measure offered outcomes, timely goodput, queues, slowness and failure.</li>
+    <li><strong>8. Design locally</strong>Map components to Azure on paper; calculate illustrative replica and cost inputs.</li>
+  </ol>
+  <p>These diagrams show shared inputs and learning stages, not a claim that every stage calls the next through a deployed service. Ranking runs the predictor locally; serving reuses its checkpoint. Feedback is a separate historical-label replay and is <strong>not wired into inference or retraining</strong>. A production path generally applies cheap eligibility filters before expensive ranking; this teaching replay demonstrates full eligibility in Lab 4.</p>
+</section>
+
+<section id="lab1">
+  <h2>Lab 1 &mdash; Train a click-prediction model</h2>
+  <div class="grid">
+    <div class="card"><h3>Input</h3><p>The first 100,000 labeled rows of Criteo's 2014 <code>dac-v1</code> training file. Each row has a 0/1 click label and 39 features. The first 80,000 train; the final 20,000 form the holdout.</p></div>
+    <div class="card"><h3>Output</h3><p>Three checkpoints with fitted preprocessing, held-out probability predictions, quality metrics, training times and batch 1/8/32/64 CPU-forward measurements. Real-trained weights remain local.</p></div>
+  </div>
+  <ol class="flow">
+    <li><strong>Read</strong>Validate 40 columns. Retain real feature values and observed click labels.</li>
+    <li><strong>Transform</strong>Missing numeric &rarr; 0; clip negatives, log1p, train-only normalization. Hash categorical fields.</li>
+    <li><strong>Fit</strong>Five epochs, Adam, batch 512, 4,096 buckets per field, 16-wide neural embeddings.</li>
+    <li><strong>Evaluate</strong>Compare ranking quality and probability error on the untouched row-order holdout.</li>
+  </ol>
+  <div class="table-wrap"><table>
+    <caption>Actual holdout results: higher AUC is better; lower log loss is better.</caption>
+    <thead><tr><th>Model</th><th>ROC AUC</th><th>Log loss</th><th>Brier score</th></tr></thead>
+    <tbody>
+      <tr><th>Constant training CTR</th><td data-k="lab1.baseline.holdout.roc_auc" data-f=".4f">0.5000</td><td data-k="lab1.baseline.holdout.log_loss" data-f=".4f">0.5459</td><td data-k="lab1.baseline.holdout.brier_score" data-f=".4f">0.1800</td></tr>
+      <tr><th>Logistic</th><td data-k="lab1.runs.0.holdout.roc_auc" data-f=".4f">0.7708</td><td data-k="lab1.runs.0.holdout.log_loss" data-f=".4f">0.4564</td><td data-k="lab1.runs.0.holdout.brier_score" data-f=".4f">0.1472</td></tr>
+      <tr><th>MLP</th><td data-k="lab1.runs.1.holdout.roc_auc" data-f=".4f">0.7327</td><td data-k="lab1.runs.1.holdout.log_loss" data-f=".4f">0.5045</td><td data-k="lab1.runs.1.holdout.brier_score" data-f=".4f">0.1602</td></tr>
+      <tr><th>DLRM-style</th><td data-k="lab1.runs.2.holdout.roc_auc" data-f=".4f">0.7101</td><td data-k="lab1.runs.2.holdout.log_loss" data-f=".4f">0.5484</td><td data-k="lab1.runs.2.holdout.brier_score" data-f=".4f">0.1690</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Interpretation:</strong> the larger models fit training more closely but generalized worse in this untuned, small-prefix experiment. That does not establish that logistic always wins. The teaching pipeline reuses the observed holdout winner; that choice is not a new independent production evaluation or measured revenue lift.</p>
+  <h3>One actual input becomes several predictions</h3>
+  <p>Row 80,001 has label 0, numeric values <code>[0,3,14,16,7744,27,17,17,150,0,6,0,16]</code> after missing-value filling, and 26 categorical strings. Its first categorical value is <code>05db9164</code>. These field codes are anonymized: do not infer that a particular field means age, device or country.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Source row</th><th>Observed click</th><th>Logistic p(click)</th><th>MLP p(click)</th><th>DLRM p(click)</th></tr></thead>
+    <tbody>
+      <tr><td data-doc="examples" data-k="examples.0.source_row_1_based" data-f=",d">80,001</td><td data-doc="examples" data-k="examples.0.observed_click">0</td><td data-doc="examples" data-k="examples.0.predicted_click_probability.logistic" data-f=".6f">0.288708</td><td data-doc="examples" data-k="examples.0.predicted_click_probability.mlp" data-f=".6f">0.110055</td><td data-doc="examples" data-k="examples.0.predicted_click_probability.dlrm" data-f=".6f">0.674587</td></tr>
+      <tr><td data-doc="examples" data-k="examples.1.source_row_1_based" data-f=",d">80,002</td><td data-doc="examples" data-k="examples.1.observed_click">0</td><td data-doc="examples" data-k="examples.1.predicted_click_probability.logistic" data-f=".6f">0.460978</td><td data-doc="examples" data-k="examples.1.predicted_click_probability.mlp" data-f=".6f">0.456280</td><td data-doc="examples" data-k="examples.1.predicted_click_probability.dlrm" data-f=".6f">0.624955</td></tr>
+      <tr><td data-doc="examples" data-k="examples.2.source_row_1_based" data-f=",d">80,003</td><td data-doc="examples" data-k="examples.2.observed_click">1</td><td data-doc="examples" data-k="examples.2.predicted_click_probability.logistic" data-f=".6f">0.288952</td><td data-doc="examples" data-k="examples.2.predicted_click_probability.mlp" data-f=".6f">0.123996</td><td data-doc="examples" data-k="examples.2.predicted_click_probability.dlrm" data-f=".6f">0.516918</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warning">Criteo sampled click and non-click classes differently. The holdout's 23.525% click rate and these model probabilities are not automatically calibrated to live traffic. Auction values below are therefore illustrative calculations, not realistic revenue forecasts.</div>
+  <p class="source">Details: <a href="lab1-real-criteo-walkthrough.html">complete real-data Lab 1 walkthrough</a> &middot; <a href="artifacts/lab1-real-criteo-cpu-20261012/analysis.json">training evidence</a> &middot; <a href="artifacts/lab1-real-criteo-cpu-20261012/examples.json">three complete attributed examples</a>.</p>
+</section>
+
+<section id="lab2">
+  <h2>Lab 2 &mdash; Retrieve candidates without scoring everything</h2>
+  <p><strong>Input:</strong> normalized 64-D hidden activations from the trained MLP for all 100,000 real rows. <strong>Queries:</strong> 10,000 seeded noisy row representations, not real user identities. <strong>Output:</strong> 100 nearest row IDs per query, plus exact-neighbor agreement, latency, QPS and memory measurements.</p>
+  <ol class="flow">
+    <li><strong>Represent</strong>Reuse the trained MLP up to its last hidden activation; do not retrain a two-tower.</li>
+    <li><strong>Normalize</strong>Scale each vector to unit length so inner-product search matches cosine similarity.</li>
+    <li><strong>Search</strong>Compare Flat exact search with separately built HNSW-128 and HNSW-256 indexes.</li>
+    <li><strong>Keep identity</strong>Pass the first query's HNSW-256 row IDs into Lab 3 with the original features.</li>
+  </ol>
+  <div class="table-wrap"><table>
+    <caption>All 10,000 queries; K=100; FAISS CPU, four threads. QPS is local vector search, not HTTP capacity.</caption>
+    <thead><tr><th>Index</th><th>Recall@100</th><th>Mean ms</th><th>p99 ms</th><th>Serial QPS</th><th>Batch-32 QPS</th></tr></thead>
+    <tbody>
+      <tr><th>Flat</th><td data-k="lab2.runs.flat.recall_at_k" data-f=".6f">0.999996</td><td data-k="lab2.runs.flat.single_query.mean_ms" data-f=".3f">1.300</td><td data-k="lab2.runs.flat.single_query.p99_ms" data-f=".3f">2.121</td><td data-k="lab2.runs.flat.single_query.qps" data-f=",.0f">768</td><td data-k="lab2.runs.flat.batched_queries.qps" data-f=",.0f">2,992</td></tr>
+      <tr><th>HNSW / 128</th><td data-k="lab2.runs.hnsw-128.recall_at_k" data-f=".6f">0.723779</td><td data-k="lab2.runs.hnsw-128.single_query.mean_ms" data-f=".3f">0.257</td><td data-k="lab2.runs.hnsw-128.single_query.p99_ms" data-f=".3f">0.399</td><td data-k="lab2.runs.hnsw-128.single_query.qps" data-f=",.0f">3,879</td><td data-k="lab2.runs.hnsw-128.batched_queries.qps" data-f=",.0f">18,141</td></tr>
+      <tr><th>HNSW / 256</th><td data-k="lab2.runs.hnsw-256.recall_at_k" data-f=".6f">0.835180</td><td data-k="lab2.runs.hnsw-256.single_query.mean_ms" data-f=".3f">0.472</td><td data-k="lab2.runs.hnsw-256.single_query.p99_ms" data-f=".3f">0.704</td><td data-k="lab2.runs.hnsw-256.single_query.qps" data-f=",.0f">2,112</td><td data-k="lab2.runs.hnsw-256.batched_queries.qps" data-f=",.0f">9,313</td></tr>
+    </tbody>
+  </table></div>
+  <p>HNSW-256 returned more exact neighbors than HNSW-128 here, with more search time. <strong>The graphs were independently built</strong>, so this is not an isolated efSearch-only comparison. Recall is overlap with exact neighbors, not ad relevance or click performance. Flat's recorded 0.999996 is retained rather than rounded to perfect agreement; the reference uses batched search while the measured path searches individual queries.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Memory quantity</th><th>MiB</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><th>Candidate vectors</th><td data-k="lab2.runs.flat.memory.ad_embedding_bytes" data-divisor="1048576" data-f=".3f">24.414</td><td>100,000 &times; 64 &times; 4 bytes</td></tr>
+      <tr><th>Query vectors</th><td data-k="lab2.runs.flat.memory.user_embedding_bytes" data-divisor="1048576" data-f=".3f">2.441</td><td>10,000 &times; 64 &times; 4 bytes</td></tr>
+      <tr><th>Serialized Flat index</th><td data-k="lab2.runs.flat.memory.serialized_index_bytes" data-divisor="1048576" data-f=".3f">24.414</td><td>Index-file size, not total resident RAM</td></tr>
+      <tr><th>Serialized HNSW-256 index</th><td data-k="lab2.runs.hnsw-256.memory.serialized_index_bytes" data-divisor="1048576" data-f=".3f">50.374</td><td>Graph links add overhead; RSS also includes runtime and scratch</td></tr>
+    </tbody>
+  </table></div>
+  <h3>An actual identity handoff</h3>
+  <p>The first five returned zero-based row indices are <code>21967, 73725, 91281, 19372, 9293</code>. For example, <code>proxy-ad-021967</code> maps to source row <strong>21,968</strong>. Lab 3 scores that row's original 39 features, not a newly generated record sharing only its ID. The catalog contains both training and holdout rows, so this is not another held-out model evaluation.</p>
+  <p class="source"><a href="artifacts/real-data-hybrid-20261012/lab2/analysis.json">Lab 2 measurements and first candidate list</a> &middot; <a href="artifacts/real-data-hybrid-20261012/lab3/analysis.json">candidate-to-source-row mapping</a>.</p>
+</section>
+
+<section id="lab3">
+  <h2>Lab 3 &mdash; Turn the shortlist into expected value</h2>
+  <p><strong>Input:</strong> the exact 100 retrieved Criteo rows, the real-trained logistic CTR checkpoint, and simulated commercial attributes. <strong>Output:</strong> a scored candidate list ordered by expected CPC revenue per thousand impressions.</p>
+  <p class="formula"><strong>CPC expected CPM = 1,000 &times; predicted CTR &times; simulated USD bid per click.</strong><br>Illustrative advertiser value = pCTR &times; assumed p(conversion | click) &times; USD 50 per conversion.</p>
+  <p>Conditional CVR is a seeded uniform assumption between 0.01 and 0.15, <strong>not a trained Criteo CVR model</strong>. It is recorded to teach probability composition but does not change CPC ordering. Billing models must not be mixed: CPM bids are already per thousand, while CPA requires conversion probability.</p>
+  <div class="table-wrap"><table>
+    <caption>Actual ranked output; only pCTR is learned from real labels. Bids and resulting eCPMs are simulation.</caption>
+    <thead><tr><th>Proxy candidate</th><th>pCTR</th><th>CPC bid, USD</th><th>Expected CPM, USD</th></tr></thead>
+    <tbody>
+      <tr><td data-k="lab3.candidates.0.ad.ad_id">proxy-ad-019848</td><td data-k="lab3.candidates.0.p_ctr" data-f=".6f">0.588672</td><td data-k="lab3.candidates.0.ad.bid_usd" data-f=".4f">2.6980</td><td data-k="lab3.candidates.0.expected_cpm_usd" data-f=",.4f">1,588.2372</td></tr>
+      <tr><td data-k="lab3.candidates.1.ad.ad_id">proxy-ad-001870</td><td data-k="lab3.candidates.1.p_ctr" data-f=".6f">0.542694</td><td data-k="lab3.candidates.1.ad.bid_usd" data-f=".4f">2.8326</td><td data-k="lab3.candidates.1.expected_cpm_usd" data-f=",.4f">1,537.2118</td></tr>
+      <tr><td data-k="lab3.candidates.2.ad.ad_id">proxy-ad-017175</td><td data-k="lab3.candidates.2.p_ctr" data-f=".6f">0.564328</td><td data-k="lab3.candidates.2.ad.bid_usd" data-f=".4f">2.4098</td><td data-k="lab3.candidates.2.expected_cpm_usd" data-f=",.4f">1,359.9220</td></tr>
+      <tr><td data-k="lab3.candidates.3.ad.ad_id">proxy-ad-064707</td><td data-k="lab3.candidates.3.p_ctr" data-f=".6f">0.445987</td><td data-k="lab3.candidates.3.ad.bid_usd" data-f=".4f">2.9505</td><td data-k="lab3.candidates.3.expected_cpm_usd" data-f=",.4f">1,315.8893</td></tr>
+      <tr><td data-k="lab3.candidates.4.ad.ad_id">proxy-ad-095359</td><td data-k="lab3.candidates.4.p_ctr" data-f=".6f">0.513609</td><td data-k="lab3.candidates.4.ad.bid_usd" data-f=".4f">2.5617</td><td data-k="lab3.candidates.4.expected_cpm_usd" data-f=",.4f">1,315.6911</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><strong>Worked example:</strong> the top row's 0.588672 CTR and USD 2.6980 CPC bid produce about USD 1,588.2372 eCPM. This number is before eligibility and quality. The largest expected value does not necessarily win the auction, and a high sampled probability is not evidence of a high live-traffic CTR.</div>
+  <p class="source"><a href="artifacts/real-data-hybrid-20261012/lab3/analysis.json">All 100 candidates, source-row mapping, probabilities and assumptions</a>.</p>
+</section>
+
+<section id="lab4">
+  <h2>Lab 4 &mdash; Eligibility, quality, winner and price</h2>
+  <ol class="flow">
+    <li><strong>Filter</strong>Check active state, country US, budget snapshot and frequency cap.</li>
+    <li><strong>Apply floor</strong>Require unadjusted expected CPM &ge; USD 0.50, except the no-fill case.</li>
+    <li><strong>Choose</strong>Order eligible candidates by expected CPM &times; quality<sup>exponent</sup>.</li>
+    <li><strong>Settle</strong>First price uses the winner's expected CPM; second price uses the threshold to beat the runner-up.</li>
+  </ol>
+  <p>There are <strong>61 eligible candidates and 39 rejected candidates</strong>. Rejection flags overlap: 32 frequency-cap flags, 11 country flags and 1 inactive flag. Adding flags would overcount rejected ads. The second-ranked candidate has already reached its cap of five impressions.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Case</th><th>Eligible</th><th>Winner</th><th>Clearing CPM, USD</th></tr></thead>
+    <tbody>
+      <tr><th>First price, quality exponent 1</th><td data-k="lab4.cases.first-price.eligible_count">61</td><td data-k="lab4.cases.first-price.winner">proxy-ad-017175</td><td data-k="lab4.cases.first-price.clearing_cpm_usd" data-f=",.4f">1,359.9220</td></tr>
+      <tr><th>Second price, quality exponent 1</th><td data-k="lab4.cases.second-price.eligible_count">61</td><td data-k="lab4.cases.second-price.winner">proxy-ad-017175</td><td data-k="lab4.cases.second-price.clearing_cpm_usd" data-f=",.4f">1,178.6129</td></tr>
+      <tr><th>Second price, quality exponent 0</th><td data-k="lab4.cases.no-quality.eligible_count">61</td><td data-k="lab4.cases.no-quality.winner">proxy-ad-019848</td><td data-k="lab4.cases.no-quality.clearing_cpm_usd" data-f=",.4f">1,359.9220</td></tr>
+      <tr><th>USD 1,000,000 floor</th><td data-k="lab4.cases.no-fill.eligible_count">0</td><td>No winner</td><td>No payment</td></tr>
+    </tbody>
+  </table></div>
+  <p class="formula">Runner-up score = 1,315.889322 &times; 0.805771803 = 1,060.306512.<br>Threshold CPM = runner-up score / winner quality = 1,060.306512 / 0.899622358 = <strong>1,178.612895</strong>.<br>Second price = min(winner's expected CPM, max(floor, threshold)).</p>
+  <p>The raw-value leader is eligible but has lower quality; removing quality changes the winner. The toy price is an eCPM conversion, <strong>not actual CPC/CPA billing</strong>. Snapshot budgets do not implement reservations, pacing or concurrent spend control.</p>
+  <p class="source"><a href="artifacts/real-data-hybrid-20261012/lab4/analysis.json">Four complete outcomes, rejection flags and worked price trace</a>.</p>
+</section>
+
+<section id="lab5">
+  <h2>Lab 5 &mdash; Serve the same model with real inputs</h2>
+  <p><strong>Input:</strong> the logistic checkpoint used in ranking and the first 64 held-out feature records. <strong>Output:</strong> PyTorch probabilities over HTTP, an ONNX export with parity checks, and measurements at batch 1, 8, 32 and 64. The complete request fixture stays local.</p>
+  <ol class="flow">
+    <li><strong>Receive</strong>POST a preassembled JSON batch of raw dense/categorical records to loopback.</li>
+    <li><strong>Preprocess</strong>Reuse checkpoint hashing, normalization and field order. No new feature fitting.</li>
+    <li><strong>Infer</strong>Run the logistic model, apply sigmoid and return probabilities and model metadata.</li>
+    <li><strong>Account</strong>Measure arrival-to-response latency, failures and useful responses within 100 ms.</li>
+  </ol>
+  <p>A batch-1 response for source row 80,001 returns approximately <strong>0.288708</strong>, matching the trusted checkpoint prediction. Model outputs from all recorded response samples agree with local inference.</p>
+  <div class="table-wrap"><table>
+    <caption>Resident probability-forward CPU p50/p99, milliseconds; one thread, 100 warmups and 1,000 timed calls.</caption>
+    <thead><tr><th>Batch</th><th>PyTorch p50</th><th>PyTorch p99</th><th>ONNX Runtime p50</th><th>ONNX Runtime p99</th></tr></thead>
+    <tbody>
+      <tr><th>1</th><td data-k="lab5.torch_probability_forward.0.p50_ms" data-f=".3f">0.377</td><td data-k="lab5.torch_probability_forward.0.p99_ms" data-f=".3f">0.798</td><td data-k="lab5.onnxruntime_cpu.0.p50_ms" data-f=".3f">0.139</td><td data-k="lab5.onnxruntime_cpu.0.p99_ms" data-f=".3f">0.216</td></tr>
+      <tr><th>8</th><td data-k="lab5.torch_probability_forward.1.p50_ms" data-f=".3f">0.470</td><td data-k="lab5.torch_probability_forward.1.p99_ms" data-f=".3f">0.886</td><td data-k="lab5.onnxruntime_cpu.1.p50_ms" data-f=".3f">0.088</td><td data-k="lab5.onnxruntime_cpu.1.p99_ms" data-f=".3f">0.223</td></tr>
+      <tr><th>32</th><td data-k="lab5.torch_probability_forward.2.p50_ms" data-f=".3f">0.471</td><td data-k="lab5.torch_probability_forward.2.p99_ms" data-f=".3f">0.936</td><td data-k="lab5.onnxruntime_cpu.2.p50_ms" data-f=".3f">0.094</td><td data-k="lab5.onnxruntime_cpu.2.p99_ms" data-f=".3f">0.204</td></tr>
+      <tr><th>64</th><td data-k="lab5.torch_probability_forward.3.p50_ms" data-f=".3f">0.558</td><td data-k="lab5.torch_probability_forward.3.p99_ms" data-f=".3f">1.323</td><td data-k="lab5.onnxruntime_cpu.3.p50_ms" data-f=".3f">0.121</td><td data-k="lab5.onnxruntime_cpu.3.p99_ms" data-f=".3f">0.255</td></tr>
+    </tbody>
+  </table></div>
+  <p>These resident timings include sigmoid but exclude preprocessing, JSON, HTTP, network and queues. The original Lab 1 forward timings exclude sigmoid. ONNX parity's largest absolute difference was about <strong>5.96 &times; 10<sup>&minus;8</sup></strong>; faster resident ONNX calls do not prove an equivalent HTTP speedup.</p>
+  <div class="table-wrap"><table>
+    <caption>Actual PyTorch HTTP: one worker, 40 offered requests/s for ten seconds per batch; 400 offered and 400 successful in every case.</caption>
+    <thead><tr><th>Batch</th><th>Successful p99, ms</th><th>Within 100 ms</th><th>Offered on time</th><th>Timely requests/s</th></tr></thead>
+    <tbody>
+      <tr><th>1</th><td data-k="lab5.http.1.success_latency.p99_ms" data-f=".2f">32.46</td><td data-k="lab5.http.1.successful_requests_within_slo">399</td><td data-k="lab5.http.1.fraction_offered_successful_within_slo" data-f=".2%">99.75%</td><td data-k="lab5.http.1.slo_goodput_requests_per_second" data-f=".2f">39.84</td></tr>
+      <tr><th>8</th><td data-k="lab5.http.8.success_latency.p99_ms" data-f=".2f">28.97</td><td data-k="lab5.http.8.successful_requests_within_slo">400</td><td data-k="lab5.http.8.fraction_offered_successful_within_slo" data-f=".2%">100.00%</td><td data-k="lab5.http.8.slo_goodput_requests_per_second" data-f=".2f">39.99</td></tr>
+      <tr><th>32</th><td data-k="lab5.http.32.success_latency.p99_ms" data-f=".2f">32.90</td><td data-k="lab5.http.32.successful_requests_within_slo">400</td><td data-k="lab5.http.32.fraction_offered_successful_within_slo" data-f=".2%">100.00%</td><td data-k="lab5.http.32.slo_goodput_requests_per_second" data-f=".2f">39.98</td></tr>
+      <tr><th>64</th><td data-k="lab5.http.64.success_latency.p99_ms" data-f=".2f">43.66</td><td data-k="lab5.http.64.successful_requests_within_slo">400</td><td data-k="lab5.http.64.fraction_offered_successful_within_slo" data-f=".2%">100.00%</td><td data-k="lab5.http.64.slo_goodput_requests_per_second" data-f=".2f">39.91</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warning"><strong>Not executed:</strong> RTX 4090/CUDA timing, TensorRT engine build, Triton serving or ONNX HTTP. Fixed payloads and preassembled batches do not include live feature-store lookup or batch-fill waiting. This is not maximum capacity. All task-owned workers were stopped.</div>
+  <p class="source"><a href="artifacts/real-data-hybrid-20261012/lab5/analysis.json">Serving measurements, parity, payload hashes, sampled queues and cleanup</a>.</p>
+</section>
+
+<section id="lab6">
+  <h2>Lab 6 &mdash; Make observed clicks durable</h2>
+  <p><strong>Input:</strong> all 20,000 real holdout click labels. Emit one impression per row and one click only where the observed label is 1. <strong>Output:</strong> a local SQLite event log, consumer offsets and idempotent online feature counters.</p>
+  <ol class="flow">
+    <li><strong>Create events</strong>Real label decisions; generated row-based IDs, a proxy query identity and replay timestamps.</li>
+    <li><strong>Append durably</strong>Reverse arrival order and inject two duplicate envelopes; unique event IDs deduplicate.</li>
+    <li><strong>Materialize</strong>Consume batches of up to 1,000; reconcile clicks arriving before their impressions.</li>
+    <li><strong>Replay safely</strong>Append the same events and use a second consumer. Counts must not double.</li>
+  </ol>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Recorded result</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><th>Materialized impressions</th><td data-k="lab6.totals.impressions" data-f=",d">20,000</td></tr>
+      <tr><th>Materialized clicks</th><td data-k="lab6.totals.clicks" data-f=",d">4,705</td></tr>
+      <tr><th>Conversions</th><td data-k="lab6.totals.conversions">0</td></tr>
+      <tr><th>Unique events</th><td data-k="lab6.event_count" data-f=",d">24,705</td></tr>
+      <tr><th>New insertions on duplicate replay</th><td data-k="lab6.duplicate_append_insertions">0</td></tr>
+      <tr><th>New applications by second consumer</th><td data-k="lab6.second_consumer_new_applications">0</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Example: source row 80,003</h3>
+  <p>The row has observed click label 1. The replay produces <code>criteo-row-80003:impression</code> and <code>criteo-row-80003:click</code> for <code>proxy-ad-080002</code>. The final feature has one impression and one click. With the explicit Beta(1,9) prior, smoothed CTR is <code>(1+1)/(1+10) = 0.181818</code>. Rows 80,001 and 80,002 have no click, so each gets <code>1/11 = 0.090909</code>.</p>
+  <p>The cold prior is 0.1. Appending events does not immediately change features; materialization does. Generated event age is a replay detail, not a measurement of original Criteo freshness or a live production pipeline.</p>
+  <div class="callout warning"><strong>Do not close a causal loop that was not run.</strong> These historical labels are not clicks caused by Lab 4's newly chosen winner. The counters are not fed into the static model or retraining. A real improvement loop needs mature labels, point-in-time feature joins, new training, independent evaluation, a model registry and a controlled rollout. Kafka was not run.</div>
+  <p class="source"><a href="artifacts/real-data-hybrid-20261012/lab6/analysis.json">Counts, sample events, features, offsets and replay evidence</a>.</p>
+</section>
+
+<section id="lab7">
+  <h2>Lab 7 &mdash; Measure useful work when workers misbehave</h2>
+  <p>The same logistic checkpoint and held-out batch-1 record drive eight actual 15-second trials. All workers are on <strong>one Windows host</strong>, with one Torch thread each, queue capacity 32, client concurrency 64, 500-ms HTTP timeout/server deadline, and a 100-ms on-time target for 99% of offered requests.</p>
+  <div class="table-wrap"><table>
+    <caption>Goodput = successful requests within 100 ms / wall time including drain. Percent uses all offered requests, including drops.</caption>
+    <thead><tr><th>Scenario</th><th>Offered req/s</th><th>Successful p99, ms</th><th>Offered on time</th><th>Timely req/s</th></tr></thead>
+    <tbody>
+      <tr><th>One healthy worker</th><td>80</td><td data-k="lab7.scenarios.one-healthy.success_latency.p99_ms" data-f=".2f">25.98</td><td data-k="lab7.scenarios.one-healthy.fraction_offered_successful_within_slo" data-f=".2%">100.00%</td><td data-k="lab7.scenarios.one-healthy.slo_goodput_requests_per_second" data-f=".2f">79.96</td></tr>
+      <tr><th>Two healthy workers</th><td>80</td><td data-k="lab7.scenarios.two-healthy.success_latency.p99_ms" data-f=".2f">26.66</td><td data-k="lab7.scenarios.two-healthy.fraction_offered_successful_within_slo" data-f=".2%">100.00%</td><td data-k="lab7.scenarios.two-healthy.slo_goodput_requests_per_second" data-f=".2f">79.98</td></tr>
+      <tr><th>One worker, overload</th><td>600</td><td data-k="lab7.scenarios.one-overloaded.success_latency.p99_ms" data-f=".2f">2352.93</td><td data-k="lab7.scenarios.one-overloaded.fraction_offered_successful_within_slo" data-f=".2%">0.10%</td><td data-k="lab7.scenarios.one-overloaded.slo_goodput_requests_per_second" data-f=".2f">0.58</td></tr>
+      <tr><th>Two workers, overload</th><td>600</td><td data-k="lab7.scenarios.two-overloaded.success_latency.p99_ms" data-f=".2f">2157.40</td><td data-k="lab7.scenarios.two-overloaded.fraction_offered_successful_within_slo" data-f=".2%">0.00%</td><td data-k="lab7.scenarios.two-overloaded.slo_goodput_requests_per_second" data-f=".2f">0.00</td></tr>
+      <tr><th>Slow worker, round-robin</th><td>80</td><td data-k="lab7.scenarios.slow-round-robin.success_latency.p99_ms" data-f=".2f">30.57</td><td data-k="lab7.scenarios.slow-round-robin.fraction_offered_successful_within_slo" data-f=".2%">50.00%</td><td data-k="lab7.scenarios.slow-round-robin.slo_goodput_requests_per_second" data-f=".2f">38.70</td></tr>
+      <tr><th>Slow worker, least-loaded</th><td>80</td><td data-k="lab7.scenarios.slow-least-loaded.success_latency.p99_ms" data-f=".2f">410.83</td><td data-k="lab7.scenarios.slow-least-loaded.fraction_offered_successful_within_slo" data-f=".2%">93.33%</td><td data-k="lab7.scenarios.slow-least-loaded.slo_goodput_requests_per_second" data-f=".2f">73.62</td></tr>
+      <tr><th>Killed worker, no breaker</th><td>80</td><td data-k="lab7.scenarios.killed-no-breaker.success_latency.p99_ms" data-f=".2f">29.12</td><td data-k="lab7.scenarios.killed-no-breaker.fraction_offered_successful_within_slo" data-f=".2%">69.92%</td><td data-k="lab7.scenarios.killed-no-breaker.slo_goodput_requests_per_second" data-f=".2f">54.16</td></tr>
+      <tr><th>Killed worker, breaker</th><td>80</td><td data-k="lab7.scenarios.killed-breaker.success_latency.p99_ms" data-f=".2f">28.16</td><td data-k="lab7.scenarios.killed-breaker.fraction_offered_successful_within_slo" data-f=".2%">94.33%</td><td data-k="lab7.scenarios.killed-breaker.slo_goodput_requests_per_second" data-f=".2f">75.43</td></tr>
+    </tbody>
+  </table></div>
+  <h3>The misleading-p99 example is real</h3>
+  <p>Round-robin with a 200-ms slow worker has a seemingly healthy <strong>30.57-ms successful p99</strong>, yet only half of offered requests are on time. It records 602 successes, 413 timeouts and 185 HTTP 504s. Failed requests disappear from the successful-only latency distribution.</p>
+  <p>Least-loaded routing raises the successful p99 to 410.83 ms while improving on-time share to 93.33%. It admits more work that completes late rather than failing. It is better in this single trial by useful delivery, but <strong>still misses the 99% target</strong>. A prettier successful-only p99 can be a worse customer experience.</p>
+  <h3>Overload, queues and actual process failure</h3>
+  <p>The 600/s tests offered 9,000 requests each. One worker had 7,399 client-admission drops; two had 7,353. This demonstrates overload in the combined load-generator/server path, not an isolated model-throughput ceiling. The latency clock starts at scheduled arrival, so scheduler delay can exceed the HTTP timeout.</p>
+  <p>Observed current queue depth peaked at <strong>27 with slow-worker round-robin and 4 with least-loaded</strong>. The largest server lifetime-max values seen in those polls were 27 and 5, respectively. Queue samples also include capacity and inflight work. A sampled maximum is not a guaranteed continuous peak. Inspect the report alongside admission drops, timeouts and goodput before blaming a server queue.</p>
+  <p>The failure runs terminated owned worker 0 at about second 6. Circuit breaking improved on-time share from 69.92% to 94.33%, but did not eliminate timeout/probe losses or meet 99%. All recorded owned process trees stopped afterward; no unrelated process was terminated. No restart or failback was exercised.</p>
+  <div class="callout warning">One short trial per scenario, a fixed record and a shared desktop do not certify maximum capacity, a statistically superior routing policy, multi-node scaling, zone resilience or GPU networking performance.</div>
+  <p class="source"><a href="artifacts/real-data-hybrid-20261012/lab7/analysis.json">All eight outcomes, sampled queues, response parity, actual fault times and cleanup</a>.</p>
+</section>
+
+<section id="lab8">
+  <h2>Lab 8 &mdash; Map the architecture; do not deploy it</h2>
+  <div class="callout"><strong>Execution boundary: local arithmetic only.</strong> No Azure login, API call, quota lookup, price quote, subscription change, deployment or resource creation was performed.</div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Component</th><th>Local lab</th><th>Possible Azure mapping, not applied</th></tr></thead>
+    <tbody>
+      <tr><th>Compute / inference</th><td>Owned CPU worker processes</td><td>AKS CPU pools; GPU pool only after target-hardware evidence</td></tr>
+      <tr><th>Networking</th><td>Loopback HTTP</td><td>VNet, ingress and private endpoints with explicit latency/security design</td></tr>
+      <tr><th>Storage / registry</th><td>Local files and checkpoints</td><td>Blob/ADLS and versioned model registry</td></tr>
+      <tr><th>Event stream</th><td>SQLite durable log</td><td>Event Hubs or managed Kafka; preserve identity and replay semantics</td></tr>
+      <tr><th>Online features</th><td>Materialized SQLite counters</td><td>Low-latency store with freshness, TTL and point-in-time contracts</td></tr>
+      <tr><th>Monitoring</th><td>Saved latency, outcomes and queues</td><td>Azure Monitor/OpenTelemetry for p99, goodput, drift and cost</td></tr>
+      <tr><th>Training</th><td>CPU training and local holdout</td><td>Azure ML or scheduled GPU jobs with gated model promotion</td></tr>
+    </tbody>
+  </table></div>
+  <h3>A measured input inside an assumption-driven worksheet</h3>
+  <p>One healthy worker delivered <strong>79.9619 timely batch-1 HTTP requests/s</strong>. That is achieved goodput at 80 offered/s, not a saturation ceiling. Assume a 1,000 requests/s target, 70% usable fraction, linear independent replicas and one reserve:</p>
+  <p class="formula">Active replicas = ceil(1,000 / (79.9619 &times; 0.70)) = 18.<br>Provisioned = 18 + 1 reserve = <strong>19</strong>.<br>At assumed USD 0.10 per worker-hour + USD 5/hour other cost: <strong>USD 6.90/hour</strong>.<br>At an assumed sustained 1,000 successful requests/s: 6.90 &times; 1,000,000 / (1,000 &times; 3,600) = <strong>USD 1.9167 per million</strong>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Worksheet output</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><th>Active replicas</th><td data-k="lab8.replica_arithmetic_exercise.active_replicas">18</td></tr>
+      <tr><th>Provisioned replicas</th><td data-k="lab8.replica_arithmetic_exercise.provisioned_replicas">19</td></tr>
+      <tr><th>Assumed hourly total, USD</th><td data-k="lab8.replica_arithmetic_exercise.hourly_total_usd" data-f=".2f">6.90</td></tr>
+      <tr><th>USD / million at assumed success rate</th><td data-k="lab8.replica_arithmetic_exercise.usd_per_million_successful_requests" data-f=".4f">1.9167</td></tr>
+      <tr><th>Separate hypothetical GPU count</th><td data-k="lab8.hypothetical_gpu_calculator.provisioned_gpus">9</td></tr>
+      <tr><th>Illustrative stream events/s</th><td data-k="lab8.stream_arithmetic.events_per_second" data-f=",.2f">1,235.25</td></tr>
+      <tr><th>Illustrative raw decimal GB/day</th><td data-k="lab8.stream_arithmetic.decimal_gb_per_day" data-f=".3f">109.287</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Not a fleet recommendation:</strong> two local worker processes do not validate linear scaling to 19 replicas. Prices are invented worksheet inputs, not Azure prices. The unit is one HTTP request containing one candidate row, not one complete ad opportunity with 100 candidate scores.</p>
+  <p>The separate GPU example still assumes 2,000 requests/s/GPU, a 10,000 requests/s target, 70% usable fraction, one spare, USD 3/GPU-hour and USD 5/hour other cost: nine GPU equivalents, USD 32/hour and USD 0.8889/million. <strong>No CPU-to-GPU extrapolation was made.</strong></p>
+  <p>The stream example assumes 1,000 impressions/s and 1,024 bytes/event, then uses the sample's 23.525% click rate: 1,235.25 events/s and 109.287 decimal GB/day. It omits conversions, envelope overhead, replicas and retries. Because the class mix is sampled, this is not a live-traffic forecast.</p>
+  <p class="source"><a href="artifacts/real-data-hybrid-20261012/lab8/analysis.json">Complete local worksheet, assumptions and service map</a>.</p>
+</section>
+
+<section id="gpu">
+  <h2>The RTX 4090 comparison is the next experiment</h2>
+  <p>Nothing has been applied to Azure. The completed 4090 run is separate so these historical CPU measurements are not relabeled as GPU results. The <a href="blog/gpu-ad-platform.html">CPU/RTX 4090 walkthrough</a> gives current commands and results; the <a href="labs/REAL-DATA-LOCAL.md#historical-handoff-rtx-4090">local rerun guide</a> preserves this original handoff.</p>
+  <ol>
+    <li>On the GPU machine, install a CUDA-enabled PyTorch build from the official selector and verify the actual device name.</li>
+    <li>Retain the same real training data, source receipt and preprocessing configuration. Run a fresh CPU/CUDA training comparison.</li>
+    <li>Replay serving with the same trusted CPU-trained checkpoint and <code>--device cuda</code> in a new cohort directory.</li>
+    <li>Keep FAISS and ONNX CPU measurements labeled correctly. Multiple worker processes on one 4090 share that GPU.</li>
+    <li>Build TensorRT and run Triton separately on target hardware; compare parity, full-path p99, timely goodput, memory and cost.</li>
+  </ol>
+  <p>A small model may not benefit from GPU offload after launch/transfer overhead. Larger batches may improve examples/s while making an individual ad miss its deadline. The decision is useful, timely work per dollar, not GPU utilization alone.</p>
+</section>
+
+<section id="sources">
+  <h2>Reproduce, inspect and present</h2>
+  <p>Use the <a href="labs/REAL-DATA-LOCAL.md">complete local runbook</a> for a fresh checkout or a replay using the already downloaded data. New runs must use fresh output directories; hash mismatches and unavailable CUDA are errors, not silent substitutions.</p>
+  <pre>$data = ".\data\criteo-kaggle-100k-20261012"
+$training = ".\artifacts\lab1-real-criteo-cpu-20261012"
+$cohort = ".\artifacts\real-hybrid-repeat-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+.\.venv\Scripts\python.exe -m adtech_lab.real_data_labs --data $data --training $training --output $cohort --stage all --device cpu</pre>
+  <div class="grid">
+    <div class="card"><h3>Published evidence</h3><p><a href="artifacts/real-data-hybrid-20261012/analysis.json">Combined eight-lab report</a>, <a href="artifacts/real-data-hybrid-20261012/lineage.json">lineage hashes</a>, individual phase JSON, <a href="artifacts/lab1-real-criteo-cpu-20261012/source.json">data provenance</a> and three attributed examples. The <a href="blog/gpu-ad-platform.md">current technical narrative</a> explains the separate CPU/CUDA experiment and links to its evidence.</p></div>
+    <div class="card"><h3>Kept local</h3><p>Raw training data, real-trained weights, full prediction CSVs, the complete 64-row request fixture, vector/index files, model binaries, databases and worker logs. GitHub does not include these; reproduce or transfer your trusted local files.</p></div>
+  </div>
+  <details><summary>Provenance and license</summary>
+    <p>Source: Criteo Display Advertising Challenge <code>dac-v1</code>, obtained from the <a href="https://figshare.com/articles/dataset/5732310/1">public Figshare mirror</a>. Follow <a href="https://ailab.criteo.com/kaggle-contest-dataset-now-available-academic-use/">Criteo's original release terms</a> and <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, not the mirror's conflicting CC0 metadata. Attribute Criteo; examples and adaptations retain noncommercial/share-alike terms.</p>
+    <p>Transformations include missing-value handling, train-only normalization, field-prefixed hashing, model predictions, learned hidden vectors, simulated query/commercial fields and row-label event replay. This is educational use, not production-use permission.</p>
+    <p>The saved 100K-row prefix SHA-256 is <code>60f36a031bfe6f8ed9d9afeb5fdb4421091e98f3e1df236f38f18808d0493802</code>. The deliberately partial download did not verify the full archive MD5 or final gzip CRC. The receipt identifies the saved prefix and received compressed bytes; do not call it full-archive validation.</p>
+  </details>
+  <details><summary>Keep the older experiment separate</summary>
+    <p>The original <a href="lab1-cpu-walkthrough.html">synthetic Lab 1</a> through <a href="lab8-azure-walkthrough.html">local Lab 8</a> remain historical evidence. Their training data, models, traffic rates, candidate features and timings differ. Do not combine their numbers with this cohort to manufacture a speedup.</p>
+  </details>
+</section>
+<footer><p><strong>Key principle:</strong> optimize useful end-to-end outcomes under latency, reliability, privacy and cost constraints. A more accurate model, faster kernel or busier GPU can still be the wrong system choice.</p><p>Offline reading: no analytics, remote fonts, runtime data fetch or cloud operation. External source links require internet; evidence links require the downloaded project.</p></footer>
+</main>
+</body>
+</html>

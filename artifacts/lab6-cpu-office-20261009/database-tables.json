@@ -1,0 +1,1900 @@
+{
+  "event_log": [
+    {
+      "seq": 1,
+      "event_id": "deba2ffb-c9f2-5a1e-969a-fdf14cbe5fb5",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"deba2ffb-c9f2-5a1e-969a-fdf14cbe5fb5\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:0\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 2,
+      "event_id": "bfd18074-0155-5d87-a4c8-8fbd78ffc253",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"bfd18074-0155-5d87-a4c8-8fbd78ffc253\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:1\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 3,
+      "event_id": "c4f5c0d6-2724-5d21-8130-c0c9e6d6e72c",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c4f5c0d6-2724-5d21-8130-c0c9e6d6e72c\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:2\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 4,
+      "event_id": "62f49e92-320e-52e6-8176-c5b1606bd316",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"62f49e92-320e-52e6-8176-c5b1606bd316\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:3\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 5,
+      "event_id": "36f1250d-eb2a-56c5-9828-2b64c9612887",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"36f1250d-eb2a-56c5-9828-2b64c9612887\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:4\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 6,
+      "event_id": "ca7500c5-84e8-5f03-8a69-305e4f06d462",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"ca7500c5-84e8-5f03-8a69-305e4f06d462\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:4\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 7,
+      "event_id": "aff9a1cb-c992-5475-ad72-c993ff3bd96b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"aff9a1cb-c992-5475-ad72-c993ff3bd96b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:5\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 8,
+      "event_id": "79313576-4012-5678-b836-5699e963cc82",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"79313576-4012-5678-b836-5699e963cc82\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:6\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 9,
+      "event_id": "5e040f32-1cb0-5a39-a813-713464537f7d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5e040f32-1cb0-5a39-a813-713464537f7d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:7\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 10,
+      "event_id": "4bdffe5a-c613-51b1-8b47-04067b5e572d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"4bdffe5a-c613-51b1-8b47-04067b5e572d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:7\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 11,
+      "event_id": "5ef67c65-dcc1-58d3-bd62-7423396d9584",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5ef67c65-dcc1-58d3-bd62-7423396d9584\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:8\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 12,
+      "event_id": "90155310-03e3-5ff4-ba4d-3996c9f346fc",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"90155310-03e3-5ff4-ba4d-3996c9f346fc\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:9\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 13,
+      "event_id": "035b519c-0fea-50dc-a020-a1616f4ac8b8",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"035b519c-0fea-50dc-a020-a1616f4ac8b8\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:10\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 14,
+      "event_id": "5dabb661-da92-55ba-ac94-097f50e2397b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5dabb661-da92-55ba-ac94-097f50e2397b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:11\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 15,
+      "event_id": "2e10940a-2e80-5dfb-8bba-ea7ff51c75bd",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"2e10940a-2e80-5dfb-8bba-ea7ff51c75bd\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:12\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 16,
+      "event_id": "22421b71-8fac-5885-a043-1da82204203b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"22421b71-8fac-5885-a043-1da82204203b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:13\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 17,
+      "event_id": "b904c757-6b70-5d8b-9481-5f6931c6e479",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b904c757-6b70-5d8b-9481-5f6931c6e479\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:14\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 18,
+      "event_id": "84c2de75-fa62-5c06-b93e-49896c7efc8e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"84c2de75-fa62-5c06-b93e-49896c7efc8e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:15\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 19,
+      "event_id": "faaf7b56-cd84-5d10-a12d-d5cb2fe58f84",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"faaf7b56-cd84-5d10-a12d-d5cb2fe58f84\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:15\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 20,
+      "event_id": "79203bab-af18-56e3-87cc-133da062f1f6",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"79203bab-af18-56e3-87cc-133da062f1f6\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:16\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 21,
+      "event_id": "8d75e8d5-b9fe-5336-b4bc-eb25046d3172",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"8d75e8d5-b9fe-5336-b4bc-eb25046d3172\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:17\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 22,
+      "event_id": "d0a95ee1-554b-52b9-a616-b46a6cdcbec1",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d0a95ee1-554b-52b9-a616-b46a6cdcbec1\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:18\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 23,
+      "event_id": "d6b5fdff-07a1-54cb-a4cd-13dc815d8197",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d6b5fdff-07a1-54cb-a4cd-13dc815d8197\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:19\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 24,
+      "event_id": "7d51444e-7009-56c2-95ff-11ec830e98b8",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"7d51444e-7009-56c2-95ff-11ec830e98b8\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:20\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 25,
+      "event_id": "cbfb892a-7448-5041-ae94-df5ad2af875e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"cbfb892a-7448-5041-ae94-df5ad2af875e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:21\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 26,
+      "event_id": "78a79f10-dbb7-5fe1-9ba3-7b3e24d5f3de",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"78a79f10-dbb7-5fe1-9ba3-7b3e24d5f3de\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:22\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 27,
+      "event_id": "99a756c8-3bac-5e9b-a4ae-85a09ee0245a",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"99a756c8-3bac-5e9b-a4ae-85a09ee0245a\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:22\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 28,
+      "event_id": "425a0160-5408-5350-a5b4-e62ad29826b2",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"425a0160-5408-5350-a5b4-e62ad29826b2\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:23\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 29,
+      "event_id": "50f89df4-f767-54d8-8839-768f88b194be",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"50f89df4-f767-54d8-8839-768f88b194be\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:23\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 30,
+      "event_id": "03f7a07c-74de-5152-9745-3fdccff80e4d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"03f7a07c-74de-5152-9745-3fdccff80e4d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:24\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 31,
+      "event_id": "bcdd3765-6f70-560d-9be7-fdb59f2875dc",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"bcdd3765-6f70-560d-9be7-fdb59f2875dc\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:25\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 32,
+      "event_id": "5487267b-aea5-5532-8b43-e0281ea1f7ea",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5487267b-aea5-5532-8b43-e0281ea1f7ea\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:26\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 33,
+      "event_id": "20cfc33e-c99d-52da-8767-1fa01ccff4a2",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"20cfc33e-c99d-52da-8767-1fa01ccff4a2\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:27\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 34,
+      "event_id": "673244fd-92ba-531d-987e-45f338372c42",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"673244fd-92ba-531d-987e-45f338372c42\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:28\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 35,
+      "event_id": "b346dbd7-0326-5817-8c82-05a776fab0b9",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b346dbd7-0326-5817-8c82-05a776fab0b9\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:29\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 36,
+      "event_id": "48801a76-c01e-5820-abb4-16276fb07bcd",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"48801a76-c01e-5820-abb4-16276fb07bcd\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:30\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 37,
+      "event_id": "fd2ffce9-a05e-59a3-b057-d5b6cc2bb0ce",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"fd2ffce9-a05e-59a3-b057-d5b6cc2bb0ce\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:30\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 38,
+      "event_id": "a6d1c7fe-29b2-5d2d-b9d7-bdc284d70421",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"a6d1c7fe-29b2-5d2d-b9d7-bdc284d70421\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:31\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 39,
+      "event_id": "184058a9-0c8d-56ce-a80e-625f4afe6fc0",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"184058a9-0c8d-56ce-a80e-625f4afe6fc0\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:32\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 40,
+      "event_id": "b59ff8c9-80ac-5750-8508-8c039ec2e903",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b59ff8c9-80ac-5750-8508-8c039ec2e903\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:33\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 41,
+      "event_id": "d00d1f9a-fd45-595e-bff1-bf3dbbc7193e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d00d1f9a-fd45-595e-bff1-bf3dbbc7193e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:34\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 42,
+      "event_id": "eff00122-674f-5652-950b-b624eb85575f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"eff00122-674f-5652-950b-b624eb85575f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:35\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 43,
+      "event_id": "cd307533-2084-5670-bfa7-7b36415634bb",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"cd307533-2084-5670-bfa7-7b36415634bb\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:36\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 44,
+      "event_id": "da99d8f4-cfa2-5af7-88a2-25d9ee9ae2f1",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"da99d8f4-cfa2-5af7-88a2-25d9ee9ae2f1\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:37\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 45,
+      "event_id": "4fe832ce-7913-561a-8630-5c19f557f6b6",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"4fe832ce-7913-561a-8630-5c19f557f6b6\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:38\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 46,
+      "event_id": "755aab2a-ef40-5ed4-9fed-f1a96bbd177d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"755aab2a-ef40-5ed4-9fed-f1a96bbd177d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:39\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 47,
+      "event_id": "93ad5d2a-00a2-5a7e-8172-71244100482f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"93ad5d2a-00a2-5a7e-8172-71244100482f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:40\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 48,
+      "event_id": "2716a576-a17f-5da5-bec9-be765646b43d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"2716a576-a17f-5da5-bec9-be765646b43d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:41\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 49,
+      "event_id": "ec778034-48b7-56fb-9845-0aad1d37664d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"ec778034-48b7-56fb-9845-0aad1d37664d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:42\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 50,
+      "event_id": "cf5881de-5e0a-5ed0-9251-8e0ae93eb5e4",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"cf5881de-5e0a-5ed0-9251-8e0ae93eb5e4\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:43\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 51,
+      "event_id": "9333e483-0f44-5d1f-8109-e2a7d9dd0b62",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"9333e483-0f44-5d1f-8109-e2a7d9dd0b62\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:43\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 52,
+      "event_id": "70adcb2c-dd61-5cb9-9b1b-c5d26907993b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"70adcb2c-dd61-5cb9-9b1b-c5d26907993b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:44\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 53,
+      "event_id": "c317a6b9-595f-581a-b60d-508f21528612",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c317a6b9-595f-581a-b60d-508f21528612\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:44\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 54,
+      "event_id": "f9d27cd9-eccc-5432-bfd1-6b28e3c47877",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"f9d27cd9-eccc-5432-bfd1-6b28e3c47877\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:45\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 55,
+      "event_id": "65631cd0-d8c9-5441-8540-4c10dd8fe24c",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"65631cd0-d8c9-5441-8540-4c10dd8fe24c\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:46\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 56,
+      "event_id": "f1374419-1689-5725-941f-888827b02d69",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"f1374419-1689-5725-941f-888827b02d69\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:47\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 57,
+      "event_id": "bcb21641-5b31-501d-8ed6-12b09b7bd549",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"bcb21641-5b31-501d-8ed6-12b09b7bd549\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:48\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 58,
+      "event_id": "e75b0550-850f-50c4-afab-b1def3150af5",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"e75b0550-850f-50c4-afab-b1def3150af5\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:49\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 59,
+      "event_id": "2bc650f1-4d5d-5869-ab40-86ccc05730ad",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"2bc650f1-4d5d-5869-ab40-86ccc05730ad\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:50\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 60,
+      "event_id": "45201da8-cc5b-516c-bbf6-0bc8476187f3",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"45201da8-cc5b-516c-bbf6-0bc8476187f3\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:50\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 61,
+      "event_id": "f2eeb67f-c955-59ad-83cf-0225909a503c",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"f2eeb67f-c955-59ad-83cf-0225909a503c\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:51\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 62,
+      "event_id": "12b7951b-0bea-5e89-9a8e-f2e303442e25",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"12b7951b-0bea-5e89-9a8e-f2e303442e25\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:52\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 63,
+      "event_id": "5211a4e8-87de-56ec-bef8-dc4956ea72de",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5211a4e8-87de-56ec-bef8-dc4956ea72de\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:53\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 64,
+      "event_id": "6c8ff0e5-0463-5069-8ea0-a8a9f93a0362",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"6c8ff0e5-0463-5069-8ea0-a8a9f93a0362\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:54\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 65,
+      "event_id": "2b65afb9-43c5-57bb-8888-6b68bb6e4c4d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"2b65afb9-43c5-57bb-8888-6b68bb6e4c4d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:55\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 66,
+      "event_id": "1481c1c7-fd56-57c1-9879-e38e28df3318",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"1481c1c7-fd56-57c1-9879-e38e28df3318\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:56\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 67,
+      "event_id": "527cbacb-551d-5afb-b76c-1daec8359eee",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"527cbacb-551d-5afb-b76c-1daec8359eee\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:57\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 68,
+      "event_id": "a3854e32-3841-5b58-bad2-d72819737cb1",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"a3854e32-3841-5b58-bad2-d72819737cb1\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:58\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 69,
+      "event_id": "ebaf1784-9259-53ef-8e00-28f5d35341c7",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"ebaf1784-9259-53ef-8e00-28f5d35341c7\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:59\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 70,
+      "event_id": "1a6a5d34-68b0-588e-b870-731594a9f9e2",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"1a6a5d34-68b0-588e-b870-731594a9f9e2\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:59\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 71,
+      "event_id": "9757d608-94aa-521e-be84-2cc36067c57b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"9757d608-94aa-521e-be84-2cc36067c57b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:60\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 72,
+      "event_id": "bc01956c-2cec-5af1-b2f0-d29bd3455ee3",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"bc01956c-2cec-5af1-b2f0-d29bd3455ee3\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:61\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 73,
+      "event_id": "53e14223-5721-5a05-8a72-32e43b3487d4",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"53e14223-5721-5a05-8a72-32e43b3487d4\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:62\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 74,
+      "event_id": "da366f7f-a1f4-5303-b825-38dcead46883",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"da366f7f-a1f4-5303-b825-38dcead46883\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:63\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 75,
+      "event_id": "c972bcad-8d6b-52f5-abbe-88a4dd515e42",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c972bcad-8d6b-52f5-abbe-88a4dd515e42\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:64\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 76,
+      "event_id": "37a09714-2bb3-5fb2-8f6a-c804267da007",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"37a09714-2bb3-5fb2-8f6a-c804267da007\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:64\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 77,
+      "event_id": "301a4917-63ff-57b0-95f3-6379d4c5aa9f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"301a4917-63ff-57b0-95f3-6379d4c5aa9f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:65\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 78,
+      "event_id": "0b74f6ab-8275-5f13-a8a3-1b6e89a03ce3",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"0b74f6ab-8275-5f13-a8a3-1b6e89a03ce3\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:66\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 79,
+      "event_id": "a6b3b9cd-0cbc-5fd1-8226-fd2299dfaf49",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"a6b3b9cd-0cbc-5fd1-8226-fd2299dfaf49\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:67\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 80,
+      "event_id": "a84b5840-dfe4-5531-969b-3efa71d9d38a",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"a84b5840-dfe4-5531-969b-3efa71d9d38a\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:68\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 81,
+      "event_id": "6ff76a2a-9678-59d4-9a00-97a81081615f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"6ff76a2a-9678-59d4-9a00-97a81081615f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:69\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 82,
+      "event_id": "ab31e8e2-92dc-5dbf-8cc3-07cf1d6b454e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"ab31e8e2-92dc-5dbf-8cc3-07cf1d6b454e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:70\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 83,
+      "event_id": "9bc5a456-5f45-5373-8eb0-e1ecded27ee5",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"9bc5a456-5f45-5373-8eb0-e1ecded27ee5\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:71\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 84,
+      "event_id": "46d06a30-368c-5b2a-950d-8efc910d1c59",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"46d06a30-368c-5b2a-950d-8efc910d1c59\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:72\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 85,
+      "event_id": "1852e9e0-69fd-55e4-98c0-164eb090d63f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"1852e9e0-69fd-55e4-98c0-164eb090d63f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:72\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 86,
+      "event_id": "a4047a46-2742-5236-978d-1fc76c4b673e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"a4047a46-2742-5236-978d-1fc76c4b673e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"conversion\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:72\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 87,
+      "event_id": "42342691-a06a-514b-b6b0-6deeda9983cb",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"42342691-a06a-514b-b6b0-6deeda9983cb\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:73\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 88,
+      "event_id": "31fb829a-7eaf-5f32-8c2c-0700a12533e8",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"31fb829a-7eaf-5f32-8c2c-0700a12533e8\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:73\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 89,
+      "event_id": "0d578f87-f51d-58dd-b040-7369e0e18723",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"0d578f87-f51d-58dd-b040-7369e0e18723\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:74\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 90,
+      "event_id": "060255e6-063d-5837-9faf-19aedc9e50ee",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"060255e6-063d-5837-9faf-19aedc9e50ee\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:75\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 91,
+      "event_id": "d4ab51db-60e0-528a-af45-c97b43a23855",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d4ab51db-60e0-528a-af45-c97b43a23855\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:75\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 92,
+      "event_id": "b8431bff-b219-57c5-adcb-d3bd6eee4c8f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b8431bff-b219-57c5-adcb-d3bd6eee4c8f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:76\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 93,
+      "event_id": "e3326868-602a-5c4e-a90d-00a00d1ea926",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"e3326868-602a-5c4e-a90d-00a00d1ea926\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:76\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 94,
+      "event_id": "da6efef8-095d-599f-9bed-c5c66a7fcab0",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"da6efef8-095d-599f-9bed-c5c66a7fcab0\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:77\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 95,
+      "event_id": "d9221bb6-c0f7-58ff-8af6-07130f6453f8",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d9221bb6-c0f7-58ff-8af6-07130f6453f8\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:78\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 96,
+      "event_id": "bb349d23-f9d7-551d-bb28-105cfdfe9a9a",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"bb349d23-f9d7-551d-bb28-105cfdfe9a9a\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:79\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 97,
+      "event_id": "529fb9ba-624c-5f68-b853-017f8977aea2",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"529fb9ba-624c-5f68-b853-017f8977aea2\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:80\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 98,
+      "event_id": "7b1cd539-b581-59d5-b4ad-ee4274ddab65",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"7b1cd539-b581-59d5-b4ad-ee4274ddab65\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:81\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 99,
+      "event_id": "64fc2deb-3ef9-565d-badb-bc7eed313065",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"64fc2deb-3ef9-565d-badb-bc7eed313065\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:82\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 100,
+      "event_id": "6e8b768f-e04f-5e56-9542-e6391f145e42",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"6e8b768f-e04f-5e56-9542-e6391f145e42\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:82\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 101,
+      "event_id": "65508775-9fac-55d7-b816-cbbb8d73b59d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"65508775-9fac-55d7-b816-cbbb8d73b59d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:83\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 102,
+      "event_id": "c6962707-44b5-581c-99ea-1c55e7789e24",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c6962707-44b5-581c-99ea-1c55e7789e24\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:84\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 103,
+      "event_id": "3c73f032-eb80-5331-93dc-f0cdee020588",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"3c73f032-eb80-5331-93dc-f0cdee020588\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:85\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 104,
+      "event_id": "1fad912d-ed58-5516-99a6-5b4f47ef53fc",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"1fad912d-ed58-5516-99a6-5b4f47ef53fc\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:86\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 105,
+      "event_id": "cf8f06db-f966-5c99-9c01-63e4cc10980d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"cf8f06db-f966-5c99-9c01-63e4cc10980d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:87\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 106,
+      "event_id": "d5ea83a2-e9fe-5934-b299-2fd6c775e8d1",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d5ea83a2-e9fe-5934-b299-2fd6c775e8d1\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:88\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 107,
+      "event_id": "1b8a4ed3-ef66-5e6f-9478-26d215d1a5b4",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"1b8a4ed3-ef66-5e6f-9478-26d215d1a5b4\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:89\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 108,
+      "event_id": "c96aaab9-f1fb-5f99-948b-6f3613fbe579",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c96aaab9-f1fb-5f99-948b-6f3613fbe579\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:90\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 109,
+      "event_id": "95437475-ec6d-55cf-9239-f81dfca13a40",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"95437475-ec6d-55cf-9239-f81dfca13a40\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:91\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 110,
+      "event_id": "c8dfca77-cdd2-5a55-82ba-0f61958dbf9b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c8dfca77-cdd2-5a55-82ba-0f61958dbf9b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:92\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 111,
+      "event_id": "81bc8729-2809-549e-ab93-fddff914b213",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"81bc8729-2809-549e-ab93-fddff914b213\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:92\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 112,
+      "event_id": "b1fb54c2-8a39-5e24-85c5-4fc3efc78094",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b1fb54c2-8a39-5e24-85c5-4fc3efc78094\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:93\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 113,
+      "event_id": "5d8f2827-3676-5a32-a7f5-8527af5f2e6b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5d8f2827-3676-5a32-a7f5-8527af5f2e6b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:94\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 114,
+      "event_id": "b33af683-eaf1-593f-bc80-c4eb9622d1d8",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b33af683-eaf1-593f-bc80-c4eb9622d1d8\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:95\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 115,
+      "event_id": "b6bfa0ac-2153-539b-9940-01124711fc36",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b6bfa0ac-2153-539b-9940-01124711fc36\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:96\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 116,
+      "event_id": "5e4c55ee-6229-5d7b-8b53-caa5ae0f694e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5e4c55ee-6229-5d7b-8b53-caa5ae0f694e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:97\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 117,
+      "event_id": "7ecd9104-7e18-5832-8668-351b743f373b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"7ecd9104-7e18-5832-8668-351b743f373b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:97\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 118,
+      "event_id": "df123fa8-568b-5003-a3dd-32f181d644fd",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"df123fa8-568b-5003-a3dd-32f181d644fd\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:98\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "seq": 119,
+      "event_id": "6d21bb0f-9373-55b4-aee6-7d2c3815eb00",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"6d21bb0f-9373-55b4-aee6-7d2c3815eb00\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:99\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    }
+  ],
+  "consumer_offsets": [
+    {
+      "name": "online-features-v1",
+      "last_seq": 119
+    },
+    {
+      "name": "replay-audit",
+      "last_seq": 119
+    }
+  ],
+  "processed_events": [
+    {
+      "event_id": "deba2ffb-c9f2-5a1e-969a-fdf14cbe5fb5",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"deba2ffb-c9f2-5a1e-969a-fdf14cbe5fb5\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:0\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "bfd18074-0155-5d87-a4c8-8fbd78ffc253",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"bfd18074-0155-5d87-a4c8-8fbd78ffc253\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:1\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "c4f5c0d6-2724-5d21-8130-c0c9e6d6e72c",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c4f5c0d6-2724-5d21-8130-c0c9e6d6e72c\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:2\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "62f49e92-320e-52e6-8176-c5b1606bd316",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"62f49e92-320e-52e6-8176-c5b1606bd316\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:3\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "36f1250d-eb2a-56c5-9828-2b64c9612887",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"36f1250d-eb2a-56c5-9828-2b64c9612887\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:4\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "ca7500c5-84e8-5f03-8a69-305e4f06d462",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"ca7500c5-84e8-5f03-8a69-305e4f06d462\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:4\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "aff9a1cb-c992-5475-ad72-c993ff3bd96b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"aff9a1cb-c992-5475-ad72-c993ff3bd96b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:5\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "79313576-4012-5678-b836-5699e963cc82",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"79313576-4012-5678-b836-5699e963cc82\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:6\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "5e040f32-1cb0-5a39-a813-713464537f7d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5e040f32-1cb0-5a39-a813-713464537f7d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:7\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "4bdffe5a-c613-51b1-8b47-04067b5e572d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"4bdffe5a-c613-51b1-8b47-04067b5e572d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:7\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "5ef67c65-dcc1-58d3-bd62-7423396d9584",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5ef67c65-dcc1-58d3-bd62-7423396d9584\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:8\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "90155310-03e3-5ff4-ba4d-3996c9f346fc",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"90155310-03e3-5ff4-ba4d-3996c9f346fc\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:9\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "035b519c-0fea-50dc-a020-a1616f4ac8b8",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"035b519c-0fea-50dc-a020-a1616f4ac8b8\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:10\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "5dabb661-da92-55ba-ac94-097f50e2397b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5dabb661-da92-55ba-ac94-097f50e2397b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:11\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "2e10940a-2e80-5dfb-8bba-ea7ff51c75bd",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"2e10940a-2e80-5dfb-8bba-ea7ff51c75bd\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:12\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "22421b71-8fac-5885-a043-1da82204203b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"22421b71-8fac-5885-a043-1da82204203b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:13\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "b904c757-6b70-5d8b-9481-5f6931c6e479",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b904c757-6b70-5d8b-9481-5f6931c6e479\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:14\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "84c2de75-fa62-5c06-b93e-49896c7efc8e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"84c2de75-fa62-5c06-b93e-49896c7efc8e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:15\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "faaf7b56-cd84-5d10-a12d-d5cb2fe58f84",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"faaf7b56-cd84-5d10-a12d-d5cb2fe58f84\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:15\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "79203bab-af18-56e3-87cc-133da062f1f6",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"79203bab-af18-56e3-87cc-133da062f1f6\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:16\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "8d75e8d5-b9fe-5336-b4bc-eb25046d3172",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"8d75e8d5-b9fe-5336-b4bc-eb25046d3172\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:17\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "d0a95ee1-554b-52b9-a616-b46a6cdcbec1",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d0a95ee1-554b-52b9-a616-b46a6cdcbec1\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:18\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "d6b5fdff-07a1-54cb-a4cd-13dc815d8197",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d6b5fdff-07a1-54cb-a4cd-13dc815d8197\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:19\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "7d51444e-7009-56c2-95ff-11ec830e98b8",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"7d51444e-7009-56c2-95ff-11ec830e98b8\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:20\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "cbfb892a-7448-5041-ae94-df5ad2af875e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"cbfb892a-7448-5041-ae94-df5ad2af875e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:21\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "78a79f10-dbb7-5fe1-9ba3-7b3e24d5f3de",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"78a79f10-dbb7-5fe1-9ba3-7b3e24d5f3de\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:22\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "99a756c8-3bac-5e9b-a4ae-85a09ee0245a",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"99a756c8-3bac-5e9b-a4ae-85a09ee0245a\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:22\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "425a0160-5408-5350-a5b4-e62ad29826b2",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"425a0160-5408-5350-a5b4-e62ad29826b2\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:23\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "50f89df4-f767-54d8-8839-768f88b194be",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"50f89df4-f767-54d8-8839-768f88b194be\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:23\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "03f7a07c-74de-5152-9745-3fdccff80e4d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"03f7a07c-74de-5152-9745-3fdccff80e4d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:24\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "bcdd3765-6f70-560d-9be7-fdb59f2875dc",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"bcdd3765-6f70-560d-9be7-fdb59f2875dc\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:25\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "5487267b-aea5-5532-8b43-e0281ea1f7ea",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5487267b-aea5-5532-8b43-e0281ea1f7ea\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:26\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "20cfc33e-c99d-52da-8767-1fa01ccff4a2",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"20cfc33e-c99d-52da-8767-1fa01ccff4a2\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:27\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "673244fd-92ba-531d-987e-45f338372c42",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"673244fd-92ba-531d-987e-45f338372c42\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:28\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "b346dbd7-0326-5817-8c82-05a776fab0b9",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b346dbd7-0326-5817-8c82-05a776fab0b9\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:29\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "48801a76-c01e-5820-abb4-16276fb07bcd",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"48801a76-c01e-5820-abb4-16276fb07bcd\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:30\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "fd2ffce9-a05e-59a3-b057-d5b6cc2bb0ce",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"fd2ffce9-a05e-59a3-b057-d5b6cc2bb0ce\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:30\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "a6d1c7fe-29b2-5d2d-b9d7-bdc284d70421",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"a6d1c7fe-29b2-5d2d-b9d7-bdc284d70421\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:31\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "184058a9-0c8d-56ce-a80e-625f4afe6fc0",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"184058a9-0c8d-56ce-a80e-625f4afe6fc0\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:32\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "b59ff8c9-80ac-5750-8508-8c039ec2e903",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b59ff8c9-80ac-5750-8508-8c039ec2e903\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:33\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "d00d1f9a-fd45-595e-bff1-bf3dbbc7193e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d00d1f9a-fd45-595e-bff1-bf3dbbc7193e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:34\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "eff00122-674f-5652-950b-b624eb85575f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"eff00122-674f-5652-950b-b624eb85575f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:35\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "cd307533-2084-5670-bfa7-7b36415634bb",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"cd307533-2084-5670-bfa7-7b36415634bb\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:36\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "da99d8f4-cfa2-5af7-88a2-25d9ee9ae2f1",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"da99d8f4-cfa2-5af7-88a2-25d9ee9ae2f1\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:37\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "4fe832ce-7913-561a-8630-5c19f557f6b6",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"4fe832ce-7913-561a-8630-5c19f557f6b6\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:38\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "755aab2a-ef40-5ed4-9fed-f1a96bbd177d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"755aab2a-ef40-5ed4-9fed-f1a96bbd177d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:39\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "93ad5d2a-00a2-5a7e-8172-71244100482f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"93ad5d2a-00a2-5a7e-8172-71244100482f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:40\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "2716a576-a17f-5da5-bec9-be765646b43d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"2716a576-a17f-5da5-bec9-be765646b43d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:41\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "ec778034-48b7-56fb-9845-0aad1d37664d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"ec778034-48b7-56fb-9845-0aad1d37664d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:42\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "cf5881de-5e0a-5ed0-9251-8e0ae93eb5e4",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"cf5881de-5e0a-5ed0-9251-8e0ae93eb5e4\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:43\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "9333e483-0f44-5d1f-8109-e2a7d9dd0b62",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"9333e483-0f44-5d1f-8109-e2a7d9dd0b62\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:43\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "70adcb2c-dd61-5cb9-9b1b-c5d26907993b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"70adcb2c-dd61-5cb9-9b1b-c5d26907993b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:44\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "c317a6b9-595f-581a-b60d-508f21528612",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c317a6b9-595f-581a-b60d-508f21528612\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:44\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "f9d27cd9-eccc-5432-bfd1-6b28e3c47877",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"f9d27cd9-eccc-5432-bfd1-6b28e3c47877\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:45\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "65631cd0-d8c9-5441-8540-4c10dd8fe24c",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"65631cd0-d8c9-5441-8540-4c10dd8fe24c\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:46\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "f1374419-1689-5725-941f-888827b02d69",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"f1374419-1689-5725-941f-888827b02d69\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:47\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "bcb21641-5b31-501d-8ed6-12b09b7bd549",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"bcb21641-5b31-501d-8ed6-12b09b7bd549\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:48\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "e75b0550-850f-50c4-afab-b1def3150af5",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"e75b0550-850f-50c4-afab-b1def3150af5\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:49\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "2bc650f1-4d5d-5869-ab40-86ccc05730ad",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"2bc650f1-4d5d-5869-ab40-86ccc05730ad\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:50\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "45201da8-cc5b-516c-bbf6-0bc8476187f3",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"45201da8-cc5b-516c-bbf6-0bc8476187f3\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:50\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "f2eeb67f-c955-59ad-83cf-0225909a503c",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"f2eeb67f-c955-59ad-83cf-0225909a503c\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:51\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "12b7951b-0bea-5e89-9a8e-f2e303442e25",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"12b7951b-0bea-5e89-9a8e-f2e303442e25\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:52\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "5211a4e8-87de-56ec-bef8-dc4956ea72de",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5211a4e8-87de-56ec-bef8-dc4956ea72de\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:53\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "6c8ff0e5-0463-5069-8ea0-a8a9f93a0362",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"6c8ff0e5-0463-5069-8ea0-a8a9f93a0362\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:54\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "2b65afb9-43c5-57bb-8888-6b68bb6e4c4d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"2b65afb9-43c5-57bb-8888-6b68bb6e4c4d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:55\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "1481c1c7-fd56-57c1-9879-e38e28df3318",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"1481c1c7-fd56-57c1-9879-e38e28df3318\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:56\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "527cbacb-551d-5afb-b76c-1daec8359eee",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"527cbacb-551d-5afb-b76c-1daec8359eee\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:57\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "a3854e32-3841-5b58-bad2-d72819737cb1",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"a3854e32-3841-5b58-bad2-d72819737cb1\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:58\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "ebaf1784-9259-53ef-8e00-28f5d35341c7",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"ebaf1784-9259-53ef-8e00-28f5d35341c7\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:59\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "1a6a5d34-68b0-588e-b870-731594a9f9e2",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"1a6a5d34-68b0-588e-b870-731594a9f9e2\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:59\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "9757d608-94aa-521e-be84-2cc36067c57b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"9757d608-94aa-521e-be84-2cc36067c57b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:60\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "bc01956c-2cec-5af1-b2f0-d29bd3455ee3",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"bc01956c-2cec-5af1-b2f0-d29bd3455ee3\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:61\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "53e14223-5721-5a05-8a72-32e43b3487d4",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"53e14223-5721-5a05-8a72-32e43b3487d4\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:62\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "da366f7f-a1f4-5303-b825-38dcead46883",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"da366f7f-a1f4-5303-b825-38dcead46883\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:63\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "c972bcad-8d6b-52f5-abbe-88a4dd515e42",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c972bcad-8d6b-52f5-abbe-88a4dd515e42\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:64\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "37a09714-2bb3-5fb2-8f6a-c804267da007",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"37a09714-2bb3-5fb2-8f6a-c804267da007\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:64\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "301a4917-63ff-57b0-95f3-6379d4c5aa9f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"301a4917-63ff-57b0-95f3-6379d4c5aa9f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:65\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "0b74f6ab-8275-5f13-a8a3-1b6e89a03ce3",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"0b74f6ab-8275-5f13-a8a3-1b6e89a03ce3\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:66\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "a6b3b9cd-0cbc-5fd1-8226-fd2299dfaf49",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"a6b3b9cd-0cbc-5fd1-8226-fd2299dfaf49\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:67\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "a84b5840-dfe4-5531-969b-3efa71d9d38a",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"a84b5840-dfe4-5531-969b-3efa71d9d38a\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:68\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "6ff76a2a-9678-59d4-9a00-97a81081615f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"6ff76a2a-9678-59d4-9a00-97a81081615f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:69\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "ab31e8e2-92dc-5dbf-8cc3-07cf1d6b454e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"ab31e8e2-92dc-5dbf-8cc3-07cf1d6b454e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:70\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "9bc5a456-5f45-5373-8eb0-e1ecded27ee5",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"9bc5a456-5f45-5373-8eb0-e1ecded27ee5\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:71\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "46d06a30-368c-5b2a-950d-8efc910d1c59",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"46d06a30-368c-5b2a-950d-8efc910d1c59\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:72\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "1852e9e0-69fd-55e4-98c0-164eb090d63f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"1852e9e0-69fd-55e4-98c0-164eb090d63f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:72\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "a4047a46-2742-5236-978d-1fc76c4b673e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"a4047a46-2742-5236-978d-1fc76c4b673e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"conversion\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:72\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "42342691-a06a-514b-b6b0-6deeda9983cb",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"42342691-a06a-514b-b6b0-6deeda9983cb\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:73\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "31fb829a-7eaf-5f32-8c2c-0700a12533e8",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"31fb829a-7eaf-5f32-8c2c-0700a12533e8\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:73\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "0d578f87-f51d-58dd-b040-7369e0e18723",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"0d578f87-f51d-58dd-b040-7369e0e18723\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:74\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "060255e6-063d-5837-9faf-19aedc9e50ee",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"060255e6-063d-5837-9faf-19aedc9e50ee\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:75\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "d4ab51db-60e0-528a-af45-c97b43a23855",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d4ab51db-60e0-528a-af45-c97b43a23855\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:75\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "b8431bff-b219-57c5-adcb-d3bd6eee4c8f",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b8431bff-b219-57c5-adcb-d3bd6eee4c8f\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:76\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "e3326868-602a-5c4e-a90d-00a00d1ea926",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"e3326868-602a-5c4e-a90d-00a00d1ea926\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:76\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "da6efef8-095d-599f-9bed-c5c66a7fcab0",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"da6efef8-095d-599f-9bed-c5c66a7fcab0\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:77\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "d9221bb6-c0f7-58ff-8af6-07130f6453f8",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d9221bb6-c0f7-58ff-8af6-07130f6453f8\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:78\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "bb349d23-f9d7-551d-bb28-105cfdfe9a9a",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"bb349d23-f9d7-551d-bb28-105cfdfe9a9a\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:79\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "529fb9ba-624c-5f68-b853-017f8977aea2",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"529fb9ba-624c-5f68-b853-017f8977aea2\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:80\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "7b1cd539-b581-59d5-b4ad-ee4274ddab65",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"7b1cd539-b581-59d5-b4ad-ee4274ddab65\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:81\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "64fc2deb-3ef9-565d-badb-bc7eed313065",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"64fc2deb-3ef9-565d-badb-bc7eed313065\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:82\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "6e8b768f-e04f-5e56-9542-e6391f145e42",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"6e8b768f-e04f-5e56-9542-e6391f145e42\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:82\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "65508775-9fac-55d7-b816-cbbb8d73b59d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"65508775-9fac-55d7-b816-cbbb8d73b59d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:83\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "c6962707-44b5-581c-99ea-1c55e7789e24",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c6962707-44b5-581c-99ea-1c55e7789e24\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:84\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "3c73f032-eb80-5331-93dc-f0cdee020588",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"3c73f032-eb80-5331-93dc-f0cdee020588\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:85\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "1fad912d-ed58-5516-99a6-5b4f47ef53fc",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"1fad912d-ed58-5516-99a6-5b4f47ef53fc\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:86\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "cf8f06db-f966-5c99-9c01-63e4cc10980d",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"cf8f06db-f966-5c99-9c01-63e4cc10980d\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:87\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "d5ea83a2-e9fe-5934-b299-2fd6c775e8d1",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"d5ea83a2-e9fe-5934-b299-2fd6c775e8d1\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:88\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "1b8a4ed3-ef66-5e6f-9478-26d215d1a5b4",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"1b8a4ed3-ef66-5e6f-9478-26d215d1a5b4\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:89\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "c96aaab9-f1fb-5f99-948b-6f3613fbe579",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c96aaab9-f1fb-5f99-948b-6f3613fbe579\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:90\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "95437475-ec6d-55cf-9239-f81dfca13a40",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"95437475-ec6d-55cf-9239-f81dfca13a40\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:91\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "c8dfca77-cdd2-5a55-82ba-0f61958dbf9b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"c8dfca77-cdd2-5a55-82ba-0f61958dbf9b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:92\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "81bc8729-2809-549e-ab93-fddff914b213",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"81bc8729-2809-549e-ab93-fddff914b213\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:92\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "b1fb54c2-8a39-5e24-85c5-4fc3efc78094",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b1fb54c2-8a39-5e24-85c5-4fc3efc78094\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:93\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "5d8f2827-3676-5a32-a7f5-8527af5f2e6b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5d8f2827-3676-5a32-a7f5-8527af5f2e6b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:94\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "b33af683-eaf1-593f-bc80-c4eb9622d1d8",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b33af683-eaf1-593f-bc80-c4eb9622d1d8\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:95\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "b6bfa0ac-2153-539b-9940-01124711fc36",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"b6bfa0ac-2153-539b-9940-01124711fc36\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:96\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "5e4c55ee-6229-5d7b-8b53-caa5ae0f694e",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"5e4c55ee-6229-5d7b-8b53-caa5ae0f694e\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:97\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "7ecd9104-7e18-5832-8668-351b743f373b",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"7ecd9104-7e18-5832-8668-351b743f373b\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"click\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:97\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "df123fa8-568b-5003-a3dd-32f181d644fd",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"df123fa8-568b-5003-a3dd-32f181d644fd\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:98\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    },
+    {
+      "event_id": "6d21bb0f-9373-55b4-aee6-7d2c3815eb00",
+      "payload": "{\"ad_id\":\"ad-035871\",\"event_id\":\"6d21bb0f-9373-55b4-aee6-7d2c3815eb00\",\"event_time\":\"2026-10-10T02:20:16.532450+00:00\",\"event_type\":\"impression\",\"impression_id\":\"7d540742-7bdb-455c-ac70-1761ad4b17a2:99\",\"schema_version\":1,\"user_id\":\"user-0\"}"
+    }
+  ],
+  "impression_state": [
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:0",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:1",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:2",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:3",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:4",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:5",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:6",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:7",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:8",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:9",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:10",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:11",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:12",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:13",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:14",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:15",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:16",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:17",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:18",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:19",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:20",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:21",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:22",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:23",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:24",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:25",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:26",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:27",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:28",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:29",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:30",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:31",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:32",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:33",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:34",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:35",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:36",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:37",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:38",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:39",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:40",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:41",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:42",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:43",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:44",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:45",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:46",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:47",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:48",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:49",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:50",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:51",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:52",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:53",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:54",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:55",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:56",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:57",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:58",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:59",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:60",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:61",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:62",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:63",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:64",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:65",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:66",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:67",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:68",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:69",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:70",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:71",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:72",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 1
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:73",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:74",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:75",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:76",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:77",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:78",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:79",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:80",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:81",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:82",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:83",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:84",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:85",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:86",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:87",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:88",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:89",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:90",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:91",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:92",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:93",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:94",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:95",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:96",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:97",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 1,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:98",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    },
+    {
+      "impression_id": "7d540742-7bdb-455c-ac70-1761ad4b17a2:99",
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impression": 1,
+      "click": 0,
+      "conversion": 0
+    }
+  ],
+  "online_features": [
+    {
+      "user_id": "user-0",
+      "ad_id": "ad-035871",
+      "impressions": 100,
+      "clicks": 18,
+      "conversions": 1,
+      "latest_event_time": "2026-10-10T02:20:16.532450+00:00",
+      "materialized_at": "2026-10-10T02:20:18.525643+00:00"
+    }
+  ]
+}

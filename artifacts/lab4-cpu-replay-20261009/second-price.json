@@ -1,0 +1,126 @@
+{
+  "rule": "second-price",
+  "country": "US",
+  "floor_cpm_usd": 1.0,
+  "quality_exponent": 1.0,
+  "eligible_count": 64,
+  "rejected": {
+    "ad-071736": [
+      "frequency_cap"
+    ],
+    "ad-008005": [
+      "frequency_cap"
+    ],
+    "ad-069166": [
+      "frequency_cap"
+    ],
+    "ad-077383": [
+      "frequency_cap"
+    ],
+    "ad-047739": [
+      "frequency_cap"
+    ],
+    "ad-015457": [
+      "frequency_cap"
+    ],
+    "ad-006454": [
+      "frequency_cap"
+    ],
+    "ad-022165": [
+      "frequency_cap"
+    ],
+    "ad-016356": [
+      "country"
+    ],
+    "ad-059092": [
+      "frequency_cap"
+    ],
+    "ad-012434": [
+      "frequency_cap"
+    ],
+    "ad-092872": [
+      "country"
+    ],
+    "ad-070773": [
+      "frequency_cap"
+    ],
+    "ad-062336": [
+      "country"
+    ],
+    "ad-081677": [
+      "frequency_cap"
+    ],
+    "ad-047846": [
+      "country"
+    ],
+    "ad-099388": [
+      "frequency_cap"
+    ],
+    "ad-027489": [
+      "country",
+      "frequency_cap"
+    ],
+    "ad-003805": [
+      "country",
+      "frequency_cap"
+    ],
+    "ad-073517": [
+      "frequency_cap"
+    ],
+    "ad-019947": [
+      "frequency_cap"
+    ],
+    "ad-085554": [
+      "frequency_cap"
+    ],
+    "ad-043432": [
+      "frequency_cap"
+    ],
+    "ad-062796": [
+      "frequency_cap"
+    ],
+    "ad-065288": [
+      "frequency_cap"
+    ],
+    "ad-014812": [
+      "frequency_cap"
+    ],
+    "ad-008125": [
+      "frequency_cap"
+    ],
+    "ad-065571": [
+      "frequency_cap"
+    ],
+    "ad-010451": [
+      "country",
+      "frequency_cap"
+    ],
+    "ad-027532": [
+      "frequency_cap"
+    ],
+    "ad-051299": [
+      "frequency_cap"
+    ],
+    "ad-056186": [
+      "frequency_cap"
+    ],
+    "ad-042646": [
+      "frequency_cap"
+    ],
+    "ad-071977": [
+      "frequency_cap"
+    ],
+    "ad-030257": [
+      "frequency_cap"
+    ],
+    "ad-068749": [
+      "frequency_cap"
+    ]
+  },
+  "winner": "ad-099692",
+  "clearing_cpm_usd": 1303.874178246135,
+  "settlement": "educational eCPM conversion, not real CPC/CPA billing",
+  "winner_score": 1290.8433323690117,
+  "winner_unadjusted_cpm_usd": 1365.5734190210783,
+  "price_per_impression_usd": 1.303874178246135
+}

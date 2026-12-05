@@ -1,0 +1,17 @@
+{
+  "transport": "sqlite",
+  "producer": {
+    "published": 35
+  },
+  "features": {
+    "found": false,
+    "user_id": "lab6-replay-user-20261009",
+    "ad_id": "lab6-replay-ad-20261009",
+    "impressions": 0,
+    "clicks": 0,
+    "conversions": 0,
+    "smoothed_ctr": 0.1,
+    "prior": "Beta(1,9), explicit cold-start prior",
+    "event_age_seconds": null
+  }
+}

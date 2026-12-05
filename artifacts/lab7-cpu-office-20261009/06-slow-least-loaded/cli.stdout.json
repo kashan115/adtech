@@ -1,0 +1,32 @@
+{
+  "report": "C:\\Users\\kkashanjat\\ADTECH\\artifacts\\lab7-cpu-office-20261009\\06-slow-least-loaded\\distributed.json",
+  "outcomes": {
+    "ok": 1936,
+    "timeout": 59,
+    "http_504": 5
+  },
+  "success_latency": {
+    "samples": 1936,
+    "mean_ms": 21.959201410876524,
+    "p50_ms": 10.641649831086397,
+    "p95_ms": 26.63267485331744,
+    "p99_ms": 427.69193972926587
+  },
+  "slo_goodput_requests_per_second": 92.89342071549554,
+  "workers": [
+    {
+      "url": "http://127.0.0.1:8630",
+      "sent": 107,
+      "succeeded": 43,
+      "failed": 64,
+      "circuit_opens": 0
+    },
+    {
+      "url": "http://127.0.0.1:8631",
+      "sent": 1893,
+      "succeeded": 1893,
+      "failed": 0,
+      "circuit_opens": 0
+    }
+  ]
+}

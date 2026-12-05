@@ -1,0 +1,4499 @@
+{
+  "recorded_at_utc": "2026-12-04T05:16:16.309203+00:00",
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 32,
+    "numpy": "2.2.6",
+    "process_rss_bytes": 1000701952,
+    "process_rss_status": "measured current process RSS, not peak RSS",
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8"
+  },
+  "input": {
+    "data": "data\\criteo-rtx4090-20261204\\train.txt",
+    "data_sha256": "60f36a031bfe6f8ed9d9afeb5fdb4421091e98f3e1df236f38f18808d0493802",
+    "source_rows_1_based": [
+      80001,
+      84096
+    ],
+    "records_are_repeated": false,
+    "checkpoint_sha256": {
+      "logistic": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "mlp": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "dlrm": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a"
+    },
+    "batches": [
+      1,
+      8,
+      32,
+      64,
+      256,
+      1024,
+      4096
+    ],
+    "devices": [
+      "cpu",
+      "cuda"
+    ],
+    "models": [
+      "logistic",
+      "mlp",
+      "dlrm"
+    ],
+    "repeats": 3,
+    "iterations": 100,
+    "warmup": 20,
+    "cpu_threads": 4,
+    "precision": "float32",
+    "http_model": "mlp",
+    "http_batches": [
+      1,
+      64
+    ],
+    "http_rates_requests_per_second": [
+      40,
+      160,
+      640
+    ],
+    "http_trial_seconds": 6,
+    "http_boundary": "PyTorch raw records, preprocessing, queue, loopback and client scheduling"
+  },
+  "resident": [
+    {
+      "model": "logistic",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 1,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.1793000001271139,
+      "median_examples_per_second": 5457.800288107644,
+      "min_examples_per_second": 5443.035907751925,
+      "max_examples_per_second": 5474.6223879532845,
+      "trials": [
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.18306000004031375,
+          "p50_ms": 0.1797499999156571,
+          "p95_ms": 0.1909650003653951,
+          "p99_ms": 0.27009800013729574,
+          "batches_per_second": 5457.800288107644,
+          "examples_per_second": 5457.800288107644,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.18249999996442057,
+          "p50_ms": 0.1793000001271139,
+          "p95_ms": 0.1932949997126343,
+          "p99_ms": 0.22381200017207464,
+          "batches_per_second": 5474.6223879532845,
+          "examples_per_second": 5474.6223879532845,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.1835730000266267,
+          "p50_ms": 0.17905000004247995,
+          "p95_ms": 0.20537499997317354,
+          "p99_ms": 0.2804509996121851,
+          "batches_per_second": 5443.035907751925,
+          "examples_per_second": 5443.035907751925,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 8,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.21340000012060045,
+      "median_examples_per_second": 36410.80490587423,
+      "min_examples_per_second": 35602.55092293941,
+      "max_examples_per_second": 37096.6320894794,
+      "trials": [
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.22450599997227982,
+          "p50_ms": 0.21519999995689432,
+          "p95_ms": 0.26712000028510363,
+          "p99_ms": 0.335130000321442,
+          "batches_per_second": 4450.318865367426,
+          "examples_per_second": 35602.55092293941,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.2195430000210763,
+          "p50_ms": 0.21340000012060045,
+          "p95_ms": 0.24244500002623673,
+          "p99_ms": 0.3142950001938517,
+          "batches_per_second": 4551.350613234279,
+          "examples_per_second": 36410.80490587423,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.21551300000737683,
+          "p50_ms": 0.21130000004632166,
+          "p95_ms": 0.23243999971782608,
+          "p99_ms": 0.31885500019598134,
+          "batches_per_second": 4637.079011184925,
+          "examples_per_second": 37096.6320894794,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 32,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.212550000014744,
+      "median_examples_per_second": 147444.37430773757,
+      "min_examples_per_second": 146510.08401480032,
+      "max_examples_per_second": 148242.17211943297,
+      "trials": [
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.21824900001320202,
+          "p50_ms": 0.212550000014744,
+          "p95_ms": 0.23264999990715296,
+          "p99_ms": 0.3267009997352943,
+          "batches_per_second": 4578.44012546251,
+          "examples_per_second": 146510.08401480032,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.21569000001818495,
+          "p50_ms": 0.21330000004127214,
+          "p95_ms": 0.22970499978782755,
+          "p99_ms": 0.24056800016751376,
+          "batches_per_second": 4632.56787873228,
+          "examples_per_second": 148242.17211943297,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.2168769999707365,
+          "p50_ms": 0.2123999997820647,
+          "p95_ms": 0.22970499994698912,
+          "p99_ms": 0.2909319999753281,
+          "batches_per_second": 4607.636697116799,
+          "examples_per_second": 147444.37430773757,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 64,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.21674999970855424,
+      "median_examples_per_second": 289676.6484403647,
+      "min_examples_per_second": 288916.87771148386,
+      "max_examples_per_second": 290576.24902494875,
+      "trials": [
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.2213610000171684,
+          "p50_ms": 0.21674999970855424,
+          "p95_ms": 0.23553000012270786,
+          "p99_ms": 0.2888679998977752,
+          "batches_per_second": 4514.326214241935,
+          "examples_per_second": 288916.87771148386,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.2201000000241038,
+          "p50_ms": 0.21700000024793553,
+          "p95_ms": 0.23511000026701367,
+          "p99_ms": 0.26665200003208156,
+          "batches_per_second": 4540.253891014824,
+          "examples_per_second": 290576.24902494875,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.2207730000054653,
+          "p50_ms": 0.21440000023176253,
+          "p95_ms": 0.24494000010690786,
+          "p99_ms": 0.33407299997634277,
+          "batches_per_second": 4526.197631880698,
+          "examples_per_second": 289676.6484403647,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 256,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.22680000006403134,
+      "median_examples_per_second": 1097205.5545932674,
+      "min_examples_per_second": 1079308.0623492294,
+      "max_examples_per_second": 1103795.5908549032,
+      "trials": [
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.23701200000232348,
+          "p50_ms": 0.22680000006403134,
+          "p95_ms": 0.31199999993987143,
+          "p99_ms": 0.3677210001023925,
+          "batches_per_second": 4216.047118551677,
+          "examples_per_second": 1079308.0623492294,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.231764000000112,
+          "p50_ms": 0.22805000003245368,
+          "p95_ms": 0.2463500000658314,
+          "p99_ms": 0.28328200001396914,
+          "batches_per_second": 4311.701526776966,
+          "examples_per_second": 1103795.5908549032,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.2331410000260803,
+          "p50_ms": 0.22604999981012952,
+          "p95_ms": 0.26003000009495736,
+          "p99_ms": 0.36657500019828193,
+          "batches_per_second": 4285.959197629951,
+          "examples_per_second": 1097205.5545932674,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 1024,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.2623499999572232,
+      "median_examples_per_second": 3829068.0108014774,
+      "min_examples_per_second": 3731370.4769956875,
+      "max_examples_per_second": 3964259.720989055,
+      "trials": [
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.25815300000431307,
+          "p50_ms": 0.2550999997765757,
+          "p95_ms": 0.2769300003592434,
+          "p99_ms": 0.3980030001230263,
+          "batches_per_second": 3871.347383778374,
+          "examples_per_second": 3964259.720989055,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.2742049999824303,
+          "p50_ms": 0.26569999999992433,
+          "p95_ms": 0.3109599999334023,
+          "p99_ms": 0.38317800004279,
+          "batches_per_second": 3643.916481441101,
+          "examples_per_second": 3731370.4769956875,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.26723899997250555,
+          "p50_ms": 0.2623499999572232,
+          "p95_ms": 0.2882299997281734,
+          "p99_ms": 0.2984260000448565,
+          "batches_per_second": 3739.3242292983177,
+          "examples_per_second": 3829068.0108014774,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 4096,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.4121499998746003,
+      "median_examples_per_second": 9737265.007596465,
+      "min_examples_per_second": 9555603.769143479,
+      "max_examples_per_second": 9782870.900022771,
+      "trials": [
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.4284109999980501,
+          "p50_ms": 0.41280000004917383,
+          "p95_ms": 0.5364349998899343,
+          "p99_ms": 0.5817659999502213,
+          "batches_per_second": 2332.9110764510447,
+          "examples_per_second": 9555603.769143479,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.420387999979539,
+          "p50_ms": 0.40979999994306127,
+          "p95_ms": 0.48278999977355846,
+          "p99_ms": 0.530658999655316,
+          "batches_per_second": 2377.2619647452307,
+          "examples_per_second": 9737265.007596465,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.41843700000754325,
+          "p50_ms": 0.4121499998746003,
+          "p95_ms": 0.466385000390801,
+          "p99_ms": 0.5141179996871871,
+          "batches_per_second": 2388.396215825872,
+          "examples_per_second": 9782870.900022771,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 1,
+      "max_absolute_error_vs_cpu": 1.1920928955078125e-07,
+      "median_p50_ms": 0.49285000000054424,
+      "median_examples_per_second": 1935.8423140348627,
+      "min_examples_per_second": 1519.4958920440038,
+      "max_examples_per_second": 2008.6613477443161,
+      "trials": [
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.6578719999879468,
+          "p50_ms": 0.6523499998820625,
+          "p95_ms": 0.7157749998441432,
+          "p99_ms": 0.8446509999521377,
+          "batches_per_second": 1519.4958920440038,
+          "examples_per_second": 1519.4958920440038,
+          "cuda_peak_allocated_bytes": 8949248,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.49765199999455945,
+          "p50_ms": 0.4925999999159103,
+          "p95_ms": 0.5558499999551714,
+          "p99_ms": 0.599098999946364,
+          "batches_per_second": 2008.6613477443161,
+          "examples_per_second": 2008.6613477443161,
+          "cuda_peak_allocated_bytes": 8949248,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.5163520000314747,
+          "p50_ms": 0.49285000000054424,
+          "p95_ms": 0.7156150002629147,
+          "p99_ms": 0.865604999976313,
+          "batches_per_second": 1935.8423140348627,
+          "examples_per_second": 1935.8423140348627,
+          "cuda_peak_allocated_bytes": 8949248,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 8,
+      "max_absolute_error_vs_cpu": 1.1920928955078125e-07,
+      "median_p50_ms": 0.4843500000788481,
+      "median_examples_per_second": 15880.325864328592,
+      "min_examples_per_second": 14351.989723978431,
+      "max_examples_per_second": 16116.977019229043,
+      "trials": [
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.5571830000144473,
+          "p50_ms": 0.5464999999276188,
+          "p95_ms": 0.7029349997992539,
+          "p99_ms": 0.8284069997307599,
+          "batches_per_second": 1793.998715497304,
+          "examples_per_second": 14351.989723978431,
+          "cuda_peak_allocated_bytes": 8950784,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.4961600000024191,
+          "p50_ms": 0.4780500000833854,
+          "p95_ms": 0.5809800000633913,
+          "p99_ms": 0.7814300000063674,
+          "batches_per_second": 2014.6221274036304,
+          "examples_per_second": 16116.977019229043,
+          "cuda_peak_allocated_bytes": 8950784,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.5035369999814066,
+          "p50_ms": 0.4843500000788481,
+          "p95_ms": 0.6261850000100821,
+          "p99_ms": 0.845871000174157,
+          "batches_per_second": 1985.040733041074,
+          "examples_per_second": 15880.325864328592,
+          "cuda_peak_allocated_bytes": 8950784,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 32,
+      "max_absolute_error_vs_cpu": 1.1920928955078125e-07,
+      "median_p50_ms": 0.6121999999777472,
+      "median_examples_per_second": 50807.11871220353,
+      "min_examples_per_second": 41128.93793497751,
+      "max_examples_per_second": 51009.83533370656,
+      "trials": [
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.777801999993244,
+          "p50_ms": 0.7598000001962646,
+          "p95_ms": 0.904350000132581,
+          "p99_ms": 0.9362980002151745,
+          "batches_per_second": 1285.2793104680472,
+          "examples_per_second": 41128.93793497751,
+          "cuda_peak_allocated_bytes": 8956928,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.6296210000164137,
+          "p50_ms": 0.6121999999777472,
+          "p95_ms": 0.7177849999152386,
+          "p99_ms": 0.9323619997758216,
+          "batches_per_second": 1587.7224597563604,
+          "examples_per_second": 50807.11871220353,
+          "cuda_peak_allocated_bytes": 8956928,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.6271099999958096,
+          "p50_ms": 0.6088999998610234,
+          "p95_ms": 0.7523550000541945,
+          "p99_ms": 0.7867610000630546,
+          "batches_per_second": 1594.05735417833,
+          "examples_per_second": 51009.83533370656,
+          "cuda_peak_allocated_bytes": 8956928,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 64,
+      "max_absolute_error_vs_cpu": 1.1920928955078125e-07,
+      "median_p50_ms": 0.6373999997322244,
+      "median_examples_per_second": 98402.64826162977,
+      "min_examples_per_second": 81365.10301611092,
+      "max_examples_per_second": 101660.56173812231,
+      "trials": [
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.7863230000202748,
+          "p50_ms": 0.7635500001015316,
+          "p95_ms": 0.8980399997199128,
+          "p99_ms": 0.9706040001174203,
+          "batches_per_second": 1271.3297346267332,
+          "examples_per_second": 81365.10301611092,
+          "cuda_peak_allocated_bytes": 8965120,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.6501370000160023,
+          "p50_ms": 0.6373999997322244,
+          "p95_ms": 0.7919400002037945,
+          "p99_ms": 0.883976999884908,
+          "batches_per_second": 1537.5413790879652,
+          "examples_per_second": 98402.64826162977,
+          "cuda_peak_allocated_bytes": 8965120,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.6293209999876126,
+          "p50_ms": 0.6128500001523207,
+          "p95_ms": 0.7293200000503928,
+          "p99_ms": 0.936296999743718,
+          "batches_per_second": 1588.4462771581611,
+          "examples_per_second": 101660.56173812231,
+          "cuda_peak_allocated_bytes": 8965120,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 256,
+      "max_absolute_error_vs_cpu": 1.1920928955078125e-07,
+      "median_p50_ms": 0.6355499997425795,
+      "median_examples_per_second": 383568.86859366135,
+      "min_examples_per_second": 336407.43145171646,
+      "max_examples_per_second": 393166.27861920255,
+      "trials": [
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.7607439999901544,
+          "p50_ms": 0.7605999999213964,
+          "p95_ms": 0.8743999998387153,
+          "p99_ms": 0.9010859998852538,
+          "batches_per_second": 1314.0915291082674,
+          "examples_per_second": 336407.43145171646,
+          "cuda_peak_allocated_bytes": 9016320,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.6509000000005472,
+          "p50_ms": 0.6355499997425795,
+          "p95_ms": 0.7737350000297738,
+          "p99_ms": 0.84888900000351,
+          "batches_per_second": 1535.80577585626,
+          "examples_per_second": 393166.27861920255,
+          "cuda_peak_allocated_bytes": 9016320,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.6671739999956117,
+          "p50_ms": 0.6178999999519874,
+          "p95_ms": 0.9675149997519833,
+          "p99_ms": 1.35625100019297,
+          "batches_per_second": 1498.3158929439896,
+          "examples_per_second": 383568.86859366135,
+          "cuda_peak_allocated_bytes": 9016320,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 1024,
+      "max_absolute_error_vs_cpu": 1.1920928955078125e-07,
+      "median_p50_ms": 0.6506499998977233,
+      "median_examples_per_second": 1567366.9306935668,
+      "min_examples_per_second": 1559147.8891313425,
+      "max_examples_per_second": 1583017.1936646053,
+      "trials": [
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.6565320000208885,
+          "p50_ms": 0.6565000001046428,
+          "p95_ms": 0.7409849999248762,
+          "p99_ms": 0.9135659998673874,
+          "batches_per_second": 1522.6053604798267,
+          "examples_per_second": 1559147.8891313425,
+          "cuda_peak_allocated_bytes": 9225216,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.6530840000050375,
+          "p50_ms": 0.6506499998977233,
+          "p95_ms": 0.7741700000906349,
+          "p99_ms": 0.9314630003291317,
+          "batches_per_second": 1530.6317682554363,
+          "examples_per_second": 1567366.9306935668,
+          "cuda_peak_allocated_bytes": 9225216,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.6466419999924256,
+          "p50_ms": 0.6433999997170758,
+          "p95_ms": 0.7376949999979843,
+          "p99_ms": 0.8219960002543305,
+          "batches_per_second": 1545.915228188091,
+          "examples_per_second": 1583017.1936646053,
+          "cuda_peak_allocated_bytes": 9225216,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "b9bbfdf786f4c9516d6adb9b9e585a28060feb800e56663f11518981a1733ad0",
+      "batch_size": 4096,
+      "max_absolute_error_vs_cpu": 1.1920928955078125e-07,
+      "median_p50_ms": 0.6389500001660053,
+      "median_examples_per_second": 6371299.2877354175,
+      "min_examples_per_second": 6309809.165266698,
+      "max_examples_per_second": 6484439.561420833,
+      "trials": [
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.6425560000207042,
+          "p50_ms": 0.6389500001660053,
+          "p95_ms": 0.7333550002840639,
+          "p99_ms": 0.8639440001979899,
+          "batches_per_second": 1555.4929901697797,
+          "examples_per_second": 6371299.2877354175,
+          "cuda_peak_allocated_bytes": 10060800,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.6314410000049975,
+          "p50_ms": 0.6266499999583175,
+          "p95_ms": 0.7233450000967423,
+          "p99_ms": 0.8289720000038878,
+          "batches_per_second": 1583.115127300008,
+          "examples_per_second": 6484439.561420833,
+          "cuda_peak_allocated_bytes": 10060800,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.6489109999984066,
+          "p50_ms": 0.6404500002190616,
+          "p95_ms": 0.7512349998933132,
+          "p99_ms": 0.8704829997986973,
+          "batches_per_second": 1540.48075323894,
+          "examples_per_second": 6309809.165266698,
+          "cuda_peak_allocated_bytes": 10060800,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 1,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.19750000024032488,
+      "median_examples_per_second": 4845.923851178822,
+      "min_examples_per_second": 4828.165586803209,
+      "max_examples_per_second": 4893.1578972838315,
+      "trials": [
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.2061479999747462,
+          "p50_ms": 0.20114999983888993,
+          "p95_ms": 0.23368499992102443,
+          "p99_ms": 0.26385900008335744,
+          "batches_per_second": 4845.923851178822,
+          "examples_per_second": 4845.923851178822,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.20418700002210244,
+          "p50_ms": 0.19750000024032488,
+          "p95_ms": 0.25127500009602954,
+          "p99_ms": 0.29878700024255544,
+          "batches_per_second": 4893.1578972838315,
+          "examples_per_second": 4893.1578972838315,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.2068349999944985,
+          "p50_ms": 0.19165000003340538,
+          "p95_ms": 0.2815599997802564,
+          "p99_ms": 0.377200000002631,
+          "batches_per_second": 4828.165586803209,
+          "examples_per_second": 4828.165586803209,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 8,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.25870000035865814,
+      "median_examples_per_second": 30018.87436732769,
+      "min_examples_per_second": 29370.30075189323,
+      "max_examples_per_second": 30383.477464959655,
+      "trials": [
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.2721919999976308,
+          "p50_ms": 0.26099999990947254,
+          "p95_ms": 0.3442799997174006,
+          "p99_ms": 0.42834399981984494,
+          "batches_per_second": 3671.287593986654,
+          "examples_per_second": 29370.30075189323,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.2631109999765613,
+          "p50_ms": 0.25870000035865814,
+          "p95_ms": 0.3056450000258337,
+          "p99_ms": 0.3369560000783169,
+          "batches_per_second": 3797.934683119957,
+          "examples_per_second": 30383.477464959655,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.2663110000321467,
+          "p50_ms": 0.25035000021489395,
+          "p95_ms": 0.3545200000644399,
+          "p99_ms": 0.39041600012751637,
+          "batches_per_second": 3752.3592959159614,
+          "examples_per_second": 30018.87436732769,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 32,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.2713000001222099,
+      "median_examples_per_second": 111731.45345044896,
+      "min_examples_per_second": 110090.10186853197,
+      "max_examples_per_second": 113354.18577961971,
+      "trials": [
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.28616299998702743,
+          "p50_ms": 0.2713000001222099,
+          "p95_ms": 0.3454850003663523,
+          "p99_ms": 0.47714200032714904,
+          "batches_per_second": 3491.60792032653,
+          "examples_per_second": 111731.45345044896,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.2904529999659644,
+          "p50_ms": 0.26944999990519136,
+          "p95_ms": 0.3652499998452185,
+          "p99_ms": 0.4307639998114649,
+          "batches_per_second": 3440.315683391624,
+          "examples_per_second": 110090.10186853197,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.28207999999267486,
+          "p50_ms": 0.27154999997947016,
+          "p95_ms": 0.32687000004898437,
+          "p99_ms": 0.40492899990113107,
+          "batches_per_second": 3542.318305613116,
+          "examples_per_second": 113354.18577961971,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 64,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.2856999999494292,
+      "median_examples_per_second": 210891.2130843422,
+      "min_examples_per_second": 207637.82771763406,
+      "max_examples_per_second": 216836.69147730028,
+      "trials": [
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.29494700000213925,
+          "p50_ms": 0.2856999999494292,
+          "p95_ms": 0.350349999825994,
+          "p99_ms": 0.43287699999837065,
+          "batches_per_second": 3388.073304332817,
+          "examples_per_second": 216836.69147730028,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.30325499998980376,
+          "p50_ms": 0.2847499999916181,
+          "p95_ms": 0.3642799998715418,
+          "p99_ms": 0.7351220002010455,
+          "batches_per_second": 3295.1752044428467,
+          "examples_per_second": 210891.2130843422,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.3079489999845464,
+          "p50_ms": 0.28975000009268115,
+          "p95_ms": 0.40269499984333373,
+          "p99_ms": 0.4585080001515962,
+          "batches_per_second": 3244.3410580880322,
+          "examples_per_second": 207637.82771763406,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 256,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.44570000000021537,
+      "median_examples_per_second": 550354.1830122683,
+      "min_examples_per_second": 530774.5576524659,
+      "max_examples_per_second": 581205.2744399394,
+      "trials": [
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.46490800001720345,
+          "p50_ms": 0.44570000000021537,
+          "p95_ms": 0.5537600001389364,
+          "p99_ms": 0.6670679999433561,
+          "batches_per_second": 2149.821027391673,
+          "examples_per_second": 550354.1830122683,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.44019899999511836,
+          "p50_ms": 0.42680000001382723,
+          "p95_ms": 0.5060400001411836,
+          "p99_ms": 0.5388490003770134,
+          "batches_per_second": 2270.3331032810133,
+          "examples_per_second": 581205.2744399394,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.4820390000122643,
+          "p50_ms": 0.46225000005506445,
+          "p95_ms": 0.5700799999658556,
+          "p99_ms": 0.6674809999321956,
+          "batches_per_second": 2073.338115829945,
+          "examples_per_second": 530774.5576524659,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 1024,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.8030000001326698,
+      "median_examples_per_second": 1177252.3573793287,
+      "min_examples_per_second": 978285.6880819263,
+      "max_examples_per_second": 1250259.4532520392,
+      "trials": [
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 1.0464319999982763,
+          "p50_ms": 1.0419999998703133,
+          "p95_ms": 1.1835450001626668,
+          "p99_ms": 1.2202080002589355,
+          "batches_per_second": 955.3571172675062,
+          "examples_per_second": 978285.6880819263,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.8187179999868022,
+          "p50_ms": 0.7937000000310945,
+          "p95_ms": 0.9162750000768937,
+          "p99_ms": 1.0482780002485035,
+          "batches_per_second": 1220.9564973164445,
+          "examples_per_second": 1250259.4532520392,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.869490000022779,
+          "p50_ms": 0.8030000001326698,
+          "p95_ms": 1.1164949999283633,
+          "p99_ms": 1.3216769998643947,
+          "batches_per_second": 1149.6605052532507,
+          "examples_per_second": 1177252.3573793287,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 4096,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 2.724599999964994,
+      "median_examples_per_second": 1471365.8413203957,
+      "min_examples_per_second": 1446993.4436622013,
+      "max_examples_per_second": 1477597.2306599342,
+      "trials": [
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 2.7715029999990293,
+          "p50_ms": 2.7065499998570886,
+          "p95_ms": 3.272339999898577,
+          "p99_ms": 3.4021329998358896,
+          "batches_per_second": 360.7415113915855,
+          "examples_per_second": 1477597.2306599342,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 2.8300910000461954,
+          "p50_ms": 2.7556000000004133,
+          "p95_ms": 3.3747650001487273,
+          "p99_ms": 3.762533000212899,
+          "batches_per_second": 353.2698837065921,
+          "examples_per_second": 1446993.4436622013,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 2.783269000033215,
+          "p50_ms": 2.724599999964994,
+          "p95_ms": 3.114520000167431,
+          "p99_ms": 3.4435589998520313,
+          "batches_per_second": 359.22017610361223,
+          "examples_per_second": 1471365.8413203957,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 1,
+      "max_absolute_error_vs_cpu": 5.364418029785156e-07,
+      "median_p50_ms": 0.3856000000723725,
+      "median_examples_per_second": 2425.5242770604223,
+      "min_examples_per_second": 2420.0301051550305,
+      "max_examples_per_second": 2508.409442671112,
+      "trials": [
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.4129520000105913,
+          "p50_ms": 0.3856000000723725,
+          "p95_ms": 0.5180950000976735,
+          "p99_ms": 1.0510030000295956,
+          "batches_per_second": 2420.0301051550305,
+          "examples_per_second": 2420.0301051550305,
+          "cuda_peak_allocated_bytes": 16642560,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.39842800000769785,
+          "p50_ms": 0.3835500001514447,
+          "p95_ms": 0.4631849999213954,
+          "p99_ms": 0.7229979996327532,
+          "batches_per_second": 2508.409442671112,
+          "examples_per_second": 2508.409442671112,
+          "cuda_peak_allocated_bytes": 16642560,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.4120269999611992,
+          "p50_ms": 0.38839999979245476,
+          "p95_ms": 0.5777700000635376,
+          "p99_ms": 0.793726000165407,
+          "batches_per_second": 2425.5242770604223,
+          "examples_per_second": 2425.5242770604223,
+          "cuda_peak_allocated_bytes": 16642560,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 8,
+      "max_absolute_error_vs_cpu": 5.364418029785156e-07,
+      "median_p50_ms": 0.3995999998096522,
+      "median_examples_per_second": 19382.756131008504,
+      "min_examples_per_second": 19340.208777470038,
+      "max_examples_per_second": 19856.092966196906,
+      "trials": [
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.40268700000069657,
+          "p50_ms": 0.39360000005217444,
+          "p95_ms": 0.4641349998792066,
+          "p99_ms": 0.5833870000196839,
+          "batches_per_second": 2482.011620774613,
+          "examples_per_second": 19856.092966196906,
+          "cuda_peak_allocated_bytes": 16660992,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.41341699999065895,
+          "p50_ms": 0.3995999998096522,
+          "p95_ms": 0.5237049998868315,
+          "p99_ms": 0.6372039999359915,
+          "batches_per_second": 2417.5260971837547,
+          "examples_per_second": 19340.208777470038,
+          "cuda_peak_allocated_bytes": 16660992,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.4125099999919257,
+          "p50_ms": 0.4000999999789201,
+          "p95_ms": 0.5126400000790454,
+          "p99_ms": 0.5865090001225327,
+          "batches_per_second": 2422.844516376063,
+          "examples_per_second": 19382.756131008504,
+          "cuda_peak_allocated_bytes": 16660992,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 32,
+      "max_absolute_error_vs_cpu": 5.364418029785156e-07,
+      "median_p50_ms": 0.47590000008312927,
+      "median_examples_per_second": 64129.79871267502,
+      "min_examples_per_second": 60532.34413367092,
+      "max_examples_per_second": 65750.54244185792,
+      "trials": [
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.4987479999908828,
+          "p50_ms": 0.47590000008312927,
+          "p95_ms": 0.6227700000408731,
+          "p99_ms": 0.7130919999235649,
+          "batches_per_second": 2004.0562097710945,
+          "examples_per_second": 64129.79871267502,
+          "cuda_peak_allocated_bytes": 16727040,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.5283979999785515,
+          "p50_ms": 0.4914499997994426,
+          "p95_ms": 0.6796199996870198,
+          "p99_ms": 1.1043280000239986,
+          "batches_per_second": 1891.6357541772163,
+          "examples_per_second": 60532.34413367092,
+          "cuda_peak_allocated_bytes": 16727040,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.48647500001152366,
+          "p50_ms": 0.4733999999189109,
+          "p95_ms": 0.614365000046746,
+          "p99_ms": 0.6619699997645513,
+          "batches_per_second": 2054.70445130806,
+          "examples_per_second": 65750.54244185792,
+          "cuda_peak_allocated_bytes": 16727040,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 64,
+      "max_absolute_error_vs_cpu": 5.364418029785156e-07,
+      "median_p50_ms": 0.46910000014577236,
+      "median_examples_per_second": 129279.60957608654,
+      "min_examples_per_second": 129038.76203466106,
+      "max_examples_per_second": 132186.6144518463,
+      "trials": [
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.4839449999826684,
+          "p50_ms": 0.4673000000821048,
+          "p95_ms": 0.5339599996204921,
+          "p99_ms": 0.8385070000758791,
+          "batches_per_second": 2065.4158508100986,
+          "examples_per_second": 132186.6144518463,
+          "cuda_peak_allocated_bytes": 16814592,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.49481500002002576,
+          "p50_ms": 0.47630000017306884,
+          "p95_ms": 0.6174350000037521,
+          "p99_ms": 0.6774359998507864,
+          "batches_per_second": 2019.9938996263522,
+          "examples_per_second": 129279.60957608654,
+          "cuda_peak_allocated_bytes": 16814592,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.49575999998069165,
+          "p50_ms": 0.46910000014577236,
+          "p95_ms": 0.6023800000548363,
+          "p99_ms": 0.9104549999483441,
+          "batches_per_second": 2016.2306567915791,
+          "examples_per_second": 129038.76203466106,
+          "cuda_peak_allocated_bytes": 16814592,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 256,
+      "max_absolute_error_vs_cpu": 5.364418029785156e-07,
+      "median_p50_ms": 0.4672499999287538,
+      "median_examples_per_second": 524171.2565772671,
+      "min_examples_per_second": 520637.37403582066,
+      "max_examples_per_second": 536598.7603758293,
+      "trials": [
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.49147600002470426,
+          "p50_ms": 0.465200000007826,
+          "p95_ms": 0.576709999927516,
+          "p99_ms": 1.1109679999935913,
+          "batches_per_second": 2033.7397423274244,
+          "examples_per_second": 520637.37403582066,
+          "cuda_peak_allocated_bytes": 17340928,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.4881249999925785,
+          "p50_ms": 0.4672499999287538,
+          "p95_ms": 0.63134499989701,
+          "p99_ms": 0.6654140001501224,
+          "batches_per_second": 2047.5439710049495,
+          "examples_per_second": 524171.2565772671,
+          "cuda_peak_allocated_bytes": 17340928,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.4768339999600357,
+          "p50_ms": 0.46994999979688146,
+          "p95_ms": 0.5283899998858033,
+          "p99_ms": 0.6556950001277077,
+          "batches_per_second": 2096.088907718083,
+          "examples_per_second": 536598.7603758293,
+          "cuda_peak_allocated_bytes": 17340928,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 1024,
+      "max_absolute_error_vs_cpu": 5.364418029785156e-07,
+      "median_p50_ms": 0.4672500001561275,
+      "median_examples_per_second": 2083117.1895722453,
+      "min_examples_per_second": 2070933.5177758662,
+      "max_examples_per_second": 2142685.2617245293,
+      "trials": [
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.49134499999127,
+          "p50_ms": 0.4672500001561275,
+          "p95_ms": 0.6307699998615135,
+          "p99_ms": 0.8921640001653942,
+          "batches_per_second": 2034.2941304416458,
+          "examples_per_second": 2083117.1895722453,
+          "cuda_peak_allocated_bytes": 19448320,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.47769100001005427,
+          "p50_ms": 0.46650000012959936,
+          "p95_ms": 0.553625000293323,
+          "p99_ms": 0.641850999782037,
+          "batches_per_second": 2092.4660759028607,
+          "examples_per_second": 2142685.2617245293,
+          "cuda_peak_allocated_bytes": 19448320,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.4942169999867474,
+          "p50_ms": 0.46920000022510067,
+          "p95_ms": 0.6117499996435072,
+          "p99_ms": 0.9093480003275545,
+          "batches_per_second": 2022.3960134529943,
+          "examples_per_second": 2070933.5177758662,
+          "cuda_peak_allocated_bytes": 19448320,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "batch_size": 4096,
+      "max_absolute_error_vs_cpu": 5.364418029785156e-07,
+      "median_p50_ms": 0.4489500001909619,
+      "median_examples_per_second": 8684479.461274795,
+      "min_examples_per_second": 8038181.361503707,
+      "max_examples_per_second": 9089698.637495633,
+      "trials": [
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.4714220000141722,
+          "p50_ms": 0.4489500001909619,
+          "p95_ms": 0.592315000153576,
+          "p99_ms": 0.7345140001916663,
+          "batches_per_second": 2120.234243475292,
+          "examples_per_second": 8684479.461274795,
+          "cuda_peak_allocated_bytes": 30499328,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.5093260000057853,
+          "p50_ms": 0.45539999996435654,
+          "p95_ms": 0.9245300002248769,
+          "p99_ms": 1.2090500001386322,
+          "batches_per_second": 1962.446621460866,
+          "examples_per_second": 8038181.361503707,
+          "cuda_peak_allocated_bytes": 30499328,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.45042000000194093,
+          "p50_ms": 0.4402500001106091,
+          "p95_ms": 0.4764900003010552,
+          "p99_ms": 0.6198029999086435,
+          "batches_per_second": 2219.1647064198323,
+          "examples_per_second": 9089698.637495633,
+          "cuda_peak_allocated_bytes": 30499328,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 1,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.23470000019187864,
+      "median_examples_per_second": 4116.666323629744,
+      "min_examples_per_second": 3900.5363237593483,
+      "max_examples_per_second": 4129.586421905843,
+      "trials": [
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.24193499999455526,
+          "p50_ms": 0.2292500000748987,
+          "p95_ms": 0.30295999995360035,
+          "p99_ms": 0.4162779997022883,
+          "batches_per_second": 4129.586421905843,
+          "examples_per_second": 4129.586421905843,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.2427130000296529,
+          "p50_ms": 0.23470000019187864,
+          "p95_ms": 0.28144000004886033,
+          "p99_ms": 0.32486599996445886,
+          "batches_per_second": 4116.666323629744,
+          "examples_per_second": 4116.666323629744,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.2561249999462234,
+          "p50_ms": 0.24069999994935642,
+          "p95_ms": 0.32433499991384446,
+          "p99_ms": 0.37985499994192656,
+          "batches_per_second": 3900.5363237593483,
+          "examples_per_second": 3900.5363237593483,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 8,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.32415000009677897,
+      "median_examples_per_second": 23730.492793295864,
+      "min_examples_per_second": 23438.41556326434,
+      "max_examples_per_second": 24009.820016391935,
+      "trials": [
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.3329830000166112,
+          "p50_ms": 0.324099999943428,
+          "p95_ms": 0.3915749997531748,
+          "p99_ms": 0.43102300036480334,
+          "batches_per_second": 3001.227502048992,
+          "examples_per_second": 24009.820016391935,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.3368929999987813,
+          "p50_ms": 0.32415000009677897,
+          "p95_ms": 0.4047749999017469,
+          "p99_ms": 0.4898830000274759,
+          "batches_per_second": 2966.311599161983,
+          "examples_per_second": 23730.492793295864,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.34086999998180545,
+          "p50_ms": 0.32599999985905015,
+          "p95_ms": 0.40826499998729554,
+          "p99_ms": 0.48983399985900233,
+          "batches_per_second": 2929.8019454080427,
+          "examples_per_second": 23438.41556326434,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 32,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.3587000001061824,
+      "median_examples_per_second": 85516.22403123675,
+      "min_examples_per_second": 85032.43190119731,
+      "max_examples_per_second": 87644.33927135759,
+      "trials": [
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.3760379999903307,
+          "p50_ms": 0.3587000001061824,
+          "p95_ms": 0.5015450001565114,
+          "p99_ms": 0.5404419999695171,
+          "batches_per_second": 2657.263496912416,
+          "examples_per_second": 85032.43190119731,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.36485699998138443,
+          "p50_ms": 0.3569000000425149,
+          "p95_ms": 0.405210000212719,
+          "p99_ms": 0.47464999995099805,
+          "batches_per_second": 2738.8856022299246,
+          "examples_per_second": 87644.33927135759,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.37389899998288456,
+          "p50_ms": 0.35884999988411437,
+          "p95_ms": 0.45670999979847693,
+          "p99_ms": 0.4847519998475039,
+          "batches_per_second": 2672.3820009761484,
+          "examples_per_second": 85516.22403123675,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 64,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.40360000002692686,
+      "median_examples_per_second": 153122.13643715886,
+      "min_examples_per_second": 148200.63587341018,
+      "max_examples_per_second": 154501.2987760066,
+      "trials": [
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.41767199997593707,
+          "p50_ms": 0.4057999999531603,
+          "p95_ms": 0.4949849999320577,
+          "p99_ms": 0.5557099999305141,
+          "batches_per_second": 2392.533381830607,
+          "examples_per_second": 153122.13643715886,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.4315130000031786,
+          "p50_ms": 0.40360000002692686,
+          "p95_ms": 0.5207599999266677,
+          "p99_ms": 0.8194250002952691,
+          "batches_per_second": 2315.634935522034,
+          "examples_per_second": 148200.63587341018,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.41392600001017854,
+          "p50_ms": 0.4027499999210704,
+          "p95_ms": 0.49151499995332415,
+          "p99_ms": 0.5264929996747014,
+          "batches_per_second": 2414.082793375103,
+          "examples_per_second": 154501.2987760066,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 256,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 0.5904500001179258,
+      "median_examples_per_second": 417985.7982789765,
+      "min_examples_per_second": 404104.1831103438,
+      "max_examples_per_second": 421514.35618855845,
+      "trials": [
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.6070029999864346,
+          "p50_ms": 0.5898499998693296,
+          "p95_ms": 0.681260000101247,
+          "p99_ms": 0.7849669998631728,
+          "batches_per_second": 1646.5404538615564,
+          "examples_per_second": 421514.35618855845,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.6121129999928598,
+          "p50_ms": 0.5904500001179258,
+          "p95_ms": 0.7351399997787667,
+          "p99_ms": 0.8468590003485593,
+          "batches_per_second": 1632.757024527252,
+          "examples_per_second": 417985.7982789765,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.6331279999858452,
+          "p50_ms": 0.6108499997026229,
+          "p95_ms": 0.7365049996451489,
+          "p99_ms": 0.8713160000388599,
+          "batches_per_second": 1578.5319652747805,
+          "examples_per_second": 404104.1831103438,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 1024,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 1.1459500001365086,
+      "median_examples_per_second": 864110.9572464612,
+      "min_examples_per_second": 837504.4983146529,
+      "max_examples_per_second": 882145.6815365555,
+      "trials": [
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 1.2222760000213384,
+          "p50_ms": 1.1461000001418142,
+          "p95_ms": 1.5102849998811507,
+          "p99_ms": 2.572767000315253,
+          "batches_per_second": 817.8754866354033,
+          "examples_per_second": 837504.4983146529,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 1.1604220000208443,
+          "p50_ms": 1.1128000001008331,
+          "p95_ms": 1.392414999872926,
+          "p99_ms": 1.5861519999907618,
+          "batches_per_second": 861.4703921255425,
+          "examples_per_second": 882145.6815365555,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 1.1846470000000409,
+          "p50_ms": 1.1459500001365086,
+          "p95_ms": 1.3700449999532793,
+          "p99_ms": 1.4389179999579937,
+          "batches_per_second": 843.8583566859973,
+          "examples_per_second": 864110.9572464612,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cpu",
+      "device_name": "CPU",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 4096,
+      "max_absolute_error_vs_cpu": 0.0,
+      "median_p50_ms": 4.290300000093339,
+      "median_examples_per_second": 933551.6786723286,
+      "min_examples_per_second": 867957.6972339383,
+      "max_examples_per_second": 955598.2754445127,
+      "trials": [
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 4.285401999986789,
+          "p50_ms": 4.2051000000356,
+          "p95_ms": 4.728364999755286,
+          "p99_ms": 4.925738000088133,
+          "batches_per_second": 233.3003602159455,
+          "examples_per_second": 955598.2754445127,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 4.38659999999345,
+          "p50_ms": 4.290300000093339,
+          "p95_ms": 5.038680000029672,
+          "p99_ms": 5.68461799960005,
+          "batches_per_second": 227.91789030086147,
+          "examples_per_second": 933551.6786723286,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 4.717947000003733,
+          "p50_ms": 4.57700000015393,
+          "p95_ms": 5.801360000032215,
+          "p99_ms": 7.246221000245899,
+          "batches_per_second": 211.90373467625446,
+          "examples_per_second": 867957.6972339383,
+          "cuda_peak_allocated_bytes": null,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 1,
+      "max_absolute_error_vs_cpu": 5.662441253662109e-07,
+      "median_p50_ms": 0.5134000000452943,
+      "median_examples_per_second": 1753.4846122937108,
+      "min_examples_per_second": 1741.429121224603,
+      "max_examples_per_second": 1806.479117994443,
+      "trials": [
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.5532579999908194,
+          "p50_ms": 0.5134000000452943,
+          "p95_ms": 0.62585999996827,
+          "p99_ms": 1.8219289998387471,
+          "batches_per_second": 1806.479117994443,
+          "examples_per_second": 1806.479117994443,
+          "cuda_peak_allocated_bytes": 16629248,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.5699840000033873,
+          "p50_ms": 0.5095999999866763,
+          "p95_ms": 0.913094999759777,
+          "p99_ms": 1.3751790001242628,
+          "batches_per_second": 1753.4846122937108,
+          "examples_per_second": 1753.4846122937108,
+          "cuda_peak_allocated_bytes": 16629248,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1,
+          "samples": 100,
+          "mean_ms": 0.5739259999836577,
+          "p50_ms": 0.5198500000460626,
+          "p95_ms": 0.7888000001003089,
+          "p99_ms": 1.1818709998988208,
+          "batches_per_second": 1741.429121224603,
+          "examples_per_second": 1741.429121224603,
+          "cuda_peak_allocated_bytes": 16629248,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 8,
+      "max_absolute_error_vs_cpu": 5.662441253662109e-07,
+      "median_p50_ms": 0.5586999998286046,
+      "median_examples_per_second": 12423.421254977275,
+      "min_examples_per_second": 9972.898647919574,
+      "max_examples_per_second": 13347.28124223115,
+      "trials": [
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.8018629999833138,
+          "p50_ms": 0.7371500000772357,
+          "p95_ms": 0.8563999998386838,
+          "p99_ms": 2.071118999888313,
+          "batches_per_second": 1246.6123309899467,
+          "examples_per_second": 9972.898647919574,
+          "cuda_peak_allocated_bytes": 16688128,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.6435070000179621,
+          "p50_ms": 0.5586999998286046,
+          "p95_ms": 1.1289549998991786,
+          "p99_ms": 2.118938999915372,
+          "batches_per_second": 1552.9276568721593,
+          "examples_per_second": 12423.421254977275,
+          "cuda_peak_allocated_bytes": 16688128,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 8,
+          "samples": 100,
+          "mean_ms": 0.5990520000295874,
+          "p50_ms": 0.5379500000799453,
+          "p95_ms": 0.8562849996906146,
+          "p99_ms": 1.161116000030235,
+          "batches_per_second": 1668.4101552788939,
+          "examples_per_second": 13347.28124223115,
+          "cuda_peak_allocated_bytes": 16688128,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 32,
+      "max_absolute_error_vs_cpu": 5.662441253662109e-07,
+      "median_p50_ms": 0.6021500000770175,
+      "median_examples_per_second": 48171.5146780244,
+      "min_examples_per_second": 47842.16868576816,
+      "max_examples_per_second": 49087.5845223876,
+      "trials": [
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.6516030000102546,
+          "p50_ms": 0.6012500000451837,
+          "p95_ms": 0.7791199997654982,
+          "p99_ms": 1.7445899998801926,
+          "batches_per_second": 1533.9870163246126,
+          "examples_per_second": 49087.5845223876,
+          "cuda_peak_allocated_bytes": 16894976,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.668551000012485,
+          "p50_ms": 0.6108000000040192,
+          "p95_ms": 1.1884299999792347,
+          "p99_ms": 1.3399499999059123,
+          "batches_per_second": 1495.067771430255,
+          "examples_per_second": 47842.16868576816,
+          "cuda_peak_allocated_bytes": 16894976,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 32,
+          "samples": 100,
+          "mean_ms": 0.6639629999972385,
+          "p50_ms": 0.6021500000770175,
+          "p95_ms": 1.022319999924548,
+          "p99_ms": 1.2105309996923108,
+          "batches_per_second": 1505.3598336882626,
+          "examples_per_second": 48171.5146780244,
+          "cuda_peak_allocated_bytes": 16894976,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 64,
+      "max_absolute_error_vs_cpu": 5.662441253662109e-07,
+      "median_p50_ms": 0.6030500001088512,
+      "median_examples_per_second": 97153.25774571575,
+      "min_examples_per_second": 95333.85468992795,
+      "max_examples_per_second": 104197.87175863344,
+      "trials": [
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.6139030000258572,
+          "p50_ms": 0.5909000001338427,
+          "p95_ms": 0.7494799999676616,
+          "p99_ms": 0.9168949999502736,
+          "batches_per_second": 1628.0917462286475,
+          "examples_per_second": 104197.87175863344,
+          "cuda_peak_allocated_bytes": 17170432,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.6709970000065368,
+          "p50_ms": 0.6030500001088512,
+          "p95_ms": 1.011289999883047,
+          "p99_ms": 1.553344000294602,
+          "batches_per_second": 1489.5914795301242,
+          "examples_per_second": 95333.85468992795,
+          "cuda_peak_allocated_bytes": 17170432,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 64,
+          "samples": 100,
+          "mean_ms": 0.6584279999560749,
+          "p50_ms": 0.6162499998936255,
+          "p95_ms": 0.9064099998795426,
+          "p99_ms": 1.1157019999018303,
+          "batches_per_second": 1518.0196522768085,
+          "examples_per_second": 97153.25774571575,
+          "cuda_peak_allocated_bytes": 17170432,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 256,
+      "max_absolute_error_vs_cpu": 5.662441253662109e-07,
+      "median_p50_ms": 0.6047499998658168,
+      "median_examples_per_second": 395949.55973738653,
+      "min_examples_per_second": 379987.709771208,
+      "max_examples_per_second": 431300.2692276684,
+      "trials": [
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.5932800000300631,
+          "p50_ms": 0.577949999978955,
+          "p95_ms": 0.6610100003172192,
+          "p99_ms": 0.8788799999774716,
+          "batches_per_second": 1684.7666766705797,
+          "examples_per_second": 431300.2692276684,
+          "cuda_peak_allocated_bytes": 18822144,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.6733529999837629,
+          "p50_ms": 0.6187500000578439,
+          "p95_ms": 0.9783850000303573,
+          "p99_ms": 1.3590710002654314,
+          "batches_per_second": 1484.3269912937812,
+          "examples_per_second": 379987.709771208,
+          "cuda_peak_allocated_bytes": 18822144,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 256,
+          "samples": 100,
+          "mean_ms": 0.6462299999975585,
+          "p50_ms": 0.6047499998658168,
+          "p95_ms": 0.8233499999732884,
+          "p99_ms": 1.195661999877304,
+          "batches_per_second": 1546.6779677241661,
+          "examples_per_second": 395949.55973738653,
+          "cuda_peak_allocated_bytes": 18822144,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 1024,
+      "max_absolute_error_vs_cpu": 5.662441253662109e-07,
+      "median_p50_ms": 0.6022999998549494,
+      "median_examples_per_second": 1599160.4407653548,
+      "min_examples_per_second": 1557357.6021598156,
+      "max_examples_per_second": 1607767.5268608485,
+      "trials": [
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.640017000005173,
+          "p50_ms": 0.5873500001598586,
+          "p95_ms": 0.8130850000952705,
+          "p99_ms": 1.2600490000750153,
+          "batches_per_second": 1561.6801179349168,
+          "examples_per_second": 1599160.4407653548,
+          "cuda_peak_allocated_bytes": 25433088,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.6571989999702055,
+          "p50_ms": 0.6032499998127605,
+          "p95_ms": 0.9697199997845016,
+          "p99_ms": 1.242305000050693,
+          "batches_per_second": 1520.857033359195,
+          "examples_per_second": 1557357.6021598156,
+          "cuda_peak_allocated_bytes": 25433088,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 1024,
+          "samples": 100,
+          "mean_ms": 0.6365910000022268,
+          "p50_ms": 0.6022999998549494,
+          "p95_ms": 0.767099999666243,
+          "p99_ms": 1.1258449999331812,
+          "batches_per_second": 1570.0854754500474,
+          "examples_per_second": 1607767.5268608485,
+          "cuda_peak_allocated_bytes": 25433088,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    },
+    {
+      "model": "dlrm",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "checkpoint_sha256": "5c6565a1c113aca4e82d8a658e9b9f288aa4e52dcce34db29d66503aa1fc3d7a",
+      "batch_size": 4096,
+      "max_absolute_error_vs_cpu": 5.662441253662109e-07,
+      "median_p50_ms": 0.6201500000315718,
+      "median_examples_per_second": 6376983.076678637,
+      "min_examples_per_second": 5893041.865608826,
+      "max_examples_per_second": 6484839.945115388,
+      "trials": [
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.6419609999829845,
+          "p50_ms": 0.6201500000315718,
+          "p95_ms": 0.7795649996523933,
+          "p99_ms": 0.8431509999309132,
+          "batches_per_second": 1556.8806339547455,
+          "examples_per_second": 6376983.076678637,
+          "cuda_peak_allocated_bytes": 52515840,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.6947019999824988,
+          "p50_ms": 0.6254499999158725,
+          "p95_ms": 0.9330299998055125,
+          "p99_ms": 2.0923329997640434,
+          "batches_per_second": 1438.7309242209049,
+          "examples_per_second": 5893041.865608826,
+          "cuda_peak_allocated_bytes": 52515840,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        },
+        {
+          "batch_size": 4096,
+          "samples": 100,
+          "mean_ms": 0.6313330000102724,
+          "p50_ms": 0.6137500001841545,
+          "p95_ms": 0.7276750002574772,
+          "p99_ms": 0.8762969998406346,
+          "batches_per_second": 1583.2128772254366,
+          "examples_per_second": 6484839.945115388,
+          "cuda_peak_allocated_bytes": 52515840,
+          "boundary": "resident tensors; model forward and device synchronization only"
+        }
+      ]
+    }
+  ],
+  "http": [
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 977932288,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 40,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.007722400000148,
+      "max_client_inflight": 64,
+      "offered_requests": 240,
+      "outcomes": {
+        "ok": 240
+      },
+      "successful_requests_per_second": 39.94858350978302,
+      "successful_examples_per_second": 39.94858350978302,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 240,
+      "slo_goodput_requests_per_second": 39.94858350978302,
+      "fraction_offered_successful_within_slo": 1.0,
+      "success_latency": {
+        "samples": 240,
+        "mean_ms": 11.964957916590416,
+        "p50_ms": 11.94695000003776,
+        "p95_ms": 19.61028499990789,
+        "p99_ms": 23.09855099974811
+      },
+      "attempted_http_latency": {
+        "samples": 240,
+        "mean_ms": 11.964957916590416,
+        "p50_ms": 11.94695000003776,
+        "p95_ms": 19.61028499990789,
+        "p99_ms": 23.09855099974811
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 240,
+          "succeeded": 240,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892492324113846
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.04080000007888884,
+          "service_ms": 0.8206999996218656
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          11468
+        ],
+        "server_pids": [
+          17732
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 11468,
+          "server_pid": 17732,
+          "ready_response": {
+            "status": "ready",
+            "pid": 17732
+          },
+          "server_rss_before_load_bytes": 458473472,
+          "metrics_before_load": {
+            "pid": 17732,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 17732,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 240,
+            "completed_inferences": 240,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 1,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            11468,
+            17732
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cpu",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cpu\\batch-1-rate-40\\distributed.json"
+    },
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 982593536,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 160,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.004858499999955,
+      "max_client_inflight": 64,
+      "offered_requests": 960,
+      "outcomes": {
+        "ok": 960
+      },
+      "successful_requests_per_second": 159.87054482632809,
+      "successful_examples_per_second": 159.87054482632809,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 960,
+      "slo_goodput_requests_per_second": 159.87054482632809,
+      "fraction_offered_successful_within_slo": 1.0,
+      "success_latency": {
+        "samples": 960,
+        "mean_ms": 8.14203052062652,
+        "p50_ms": 8.37279999996099,
+        "p95_ms": 14.822104999666408,
+        "p99_ms": 16.51843199976156
+      },
+      "attempted_http_latency": {
+        "samples": 960,
+        "mean_ms": 8.14203052062652,
+        "p50_ms": 8.37279999996099,
+        "p95_ms": 14.822104999666408,
+        "p99_ms": 16.51843199976156
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 960,
+          "succeeded": 960,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892492324113846
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.038499999845953425,
+          "service_ms": 0.7132999999157619
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          30608
+        ],
+        "server_pids": [
+          17204
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 30608,
+          "server_pid": 17204,
+          "ready_response": {
+            "status": "ready",
+            "pid": 17204
+          },
+          "server_rss_before_load_bytes": 458338304,
+          "metrics_before_load": {
+            "pid": 17204,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 17204,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 960,
+            "completed_inferences": 960,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 2,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            30608,
+            17204
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cpu",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cpu\\batch-1-rate-160\\distributed.json"
+    },
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 985432064,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 640,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.000401899999815,
+      "max_client_inflight": 64,
+      "offered_requests": 3840,
+      "outcomes": {
+        "ok": 3840
+      },
+      "successful_requests_per_second": 639.9571335380249,
+      "successful_examples_per_second": 639.9571335380249,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 3840,
+      "slo_goodput_requests_per_second": 639.9571335380249,
+      "fraction_offered_successful_within_slo": 1.0,
+      "success_latency": {
+        "samples": 3840,
+        "mean_ms": 2.775210572841876,
+        "p50_ms": 2.7798999999504304,
+        "p95_ms": 3.2388349999564525,
+        "p99_ms": 4.324958000056541
+      },
+      "attempted_http_latency": {
+        "samples": 3840,
+        "mean_ms": 2.775210572841876,
+        "p50_ms": 2.7798999999504304,
+        "p95_ms": 3.2388349999564525,
+        "p99_ms": 4.324958000056541
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 3840,
+          "succeeded": 3840,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892492324113846
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.03079999987676274,
+          "service_ms": 0.9958000000551692
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          11120
+        ],
+        "server_pids": [
+          17612
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 11120,
+          "server_pid": 17612,
+          "ready_response": {
+            "status": "ready",
+            "pid": 17612
+          },
+          "server_rss_before_load_bytes": 458567680,
+          "metrics_before_load": {
+            "pid": 17612,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 17612,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 3840,
+            "completed_inferences": 3840,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 2,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            11120,
+            17612
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cpu",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cpu\\batch-1-rate-640\\distributed.json"
+    },
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 988319744,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 64,
+      "request_source": "provided_records",
+      "request_payload_sha256": "a9733e0b395c12381c1e502c6105f409a05ad9ac3e8cbfde606a94aa18fc1190",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 40,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.004748400000153,
+      "max_client_inflight": 64,
+      "offered_requests": 240,
+      "outcomes": {
+        "ok": 240
+      },
+      "successful_requests_per_second": 39.968369032746466,
+      "successful_examples_per_second": 2557.975618095774,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 240,
+      "slo_goodput_requests_per_second": 39.968369032746466,
+      "fraction_offered_successful_within_slo": 1.0,
+      "success_latency": {
+        "samples": 240,
+        "mean_ms": 14.102957083273774,
+        "p50_ms": 14.021949999914796,
+        "p95_ms": 22.355934999927733,
+        "p99_ms": 26.506714000024616
+      },
+      "attempted_http_latency": {
+        "samples": 240,
+        "mean_ms": 14.102957083273774,
+        "p50_ms": 14.021949999914796,
+        "p95_ms": 22.355934999927733,
+        "p99_ms": 26.506714000024616
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 240,
+          "succeeded": 240,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892492324113846,
+            0.44946548342704773,
+            0.18355414271354675,
+            0.12113963812589645,
+            0.05899009108543396,
+            0.21345838904380798,
+            0.029656831175088882,
+            0.12475325167179108,
+            0.7889705896377563,
+            0.016337744891643524,
+            0.1500770002603531,
+            0.14601564407348633,
+            0.03709355741739273,
+            0.06554248929023743,
+            0.013503432273864746,
+            0.39439907670021057,
+            0.02801411598920822,
+            0.050712939351797104,
+            0.35018613934516907,
+            0.049835097044706345,
+            0.2437509000301361,
+            0.5311840176582336,
+            0.05418819189071655,
+            0.17969892919063568,
+            0.2774127721786499,
+            0.04230320081114769,
+            0.0045940992422401905,
+            0.1433199793100357,
+            0.46961379051208496,
+            0.03505989536643028,
+            0.2838180363178253,
+            0.10237639397382736,
+            0.7491103410720825,
+            0.2193712443113327,
+            0.07935911417007446,
+            0.684550940990448,
+            0.143090158700943,
+            0.4063640236854553,
+            0.022887516766786575,
+            0.01633843407034874,
+            0.4118478298187256,
+            0.06159130856394768,
+            0.41146227717399597,
+            0.6493824124336243,
+            0.021622927859425545,
+            0.7999420166015625,
+            0.06135954707860947,
+            0.07144668698310852,
+            0.2926912307739258,
+            0.3071017265319824,
+            0.10730300098657608,
+            0.06457670032978058,
+            0.010865403339266777,
+            0.002459028037264943,
+            0.6521905660629272,
+            0.32265663146972656,
+            0.6483334898948669,
+            0.5245544910430908,
+            0.3541406989097595,
+            0.2467256784439087,
+            0.35230353474617004,
+            0.08719740808010101,
+            0.16822867095470428,
+            0.08244578540325165
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.03700000024764449,
+          "service_ms": 2.1467999999913445
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          5168
+        ],
+        "server_pids": [
+          6872
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 5168,
+          "server_pid": 6872,
+          "ready_response": {
+            "status": "ready",
+            "pid": 6872
+          },
+          "server_rss_before_load_bytes": 458072064,
+          "metrics_before_load": {
+            "pid": 6872,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 6872,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 240,
+            "completed_inferences": 240,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 1,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            5168,
+            6872
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cpu",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cpu\\batch-64-rate-40\\distributed.json"
+    },
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 991105024,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 64,
+      "request_source": "provided_records",
+      "request_payload_sha256": "a9733e0b395c12381c1e502c6105f409a05ad9ac3e8cbfde606a94aa18fc1190",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 160,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.0001563000000715,
+      "max_client_inflight": 64,
+      "offered_requests": 960,
+      "outcomes": {
+        "ok": 960
+      },
+      "successful_requests_per_second": 159.99583210857168,
+      "successful_examples_per_second": 10239.733254948587,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 960,
+      "slo_goodput_requests_per_second": 159.99583210857168,
+      "fraction_offered_successful_within_slo": 1.0,
+      "success_latency": {
+        "samples": 960,
+        "mean_ms": 12.212519583250506,
+        "p50_ms": 10.98045000003367,
+        "p95_ms": 22.697409999909723,
+        "p99_ms": 31.308746999784383
+      },
+      "attempted_http_latency": {
+        "samples": 960,
+        "mean_ms": 12.212519583250506,
+        "p50_ms": 10.98045000003367,
+        "p95_ms": 22.697409999909723,
+        "p99_ms": 31.308746999784383
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 960,
+          "succeeded": 960,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892492324113846,
+            0.44946548342704773,
+            0.18355414271354675,
+            0.12113963812589645,
+            0.05899009108543396,
+            0.21345838904380798,
+            0.029656831175088882,
+            0.12475325167179108,
+            0.7889705896377563,
+            0.016337744891643524,
+            0.1500770002603531,
+            0.14601564407348633,
+            0.03709355741739273,
+            0.06554248929023743,
+            0.013503432273864746,
+            0.39439907670021057,
+            0.02801411598920822,
+            0.050712939351797104,
+            0.35018613934516907,
+            0.049835097044706345,
+            0.2437509000301361,
+            0.5311840176582336,
+            0.05418819189071655,
+            0.17969892919063568,
+            0.2774127721786499,
+            0.04230320081114769,
+            0.0045940992422401905,
+            0.1433199793100357,
+            0.46961379051208496,
+            0.03505989536643028,
+            0.2838180363178253,
+            0.10237639397382736,
+            0.7491103410720825,
+            0.2193712443113327,
+            0.07935911417007446,
+            0.684550940990448,
+            0.143090158700943,
+            0.4063640236854553,
+            0.022887516766786575,
+            0.01633843407034874,
+            0.4118478298187256,
+            0.06159130856394768,
+            0.41146227717399597,
+            0.6493824124336243,
+            0.021622927859425545,
+            0.7999420166015625,
+            0.06135954707860947,
+            0.07144668698310852,
+            0.2926912307739258,
+            0.3071017265319824,
+            0.10730300098657608,
+            0.06457670032978058,
+            0.010865403339266777,
+            0.002459028037264943,
+            0.6521905660629272,
+            0.32265663146972656,
+            0.6483334898948669,
+            0.5245544910430908,
+            0.3541406989097595,
+            0.2467256784439087,
+            0.35230353474617004,
+            0.08719740808010101,
+            0.16822867095470428,
+            0.08244578540325165
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.03670000023703324,
+          "service_ms": 2.363399999921967
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          29588
+        ],
+        "server_pids": [
+          12036
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 29588,
+          "server_pid": 12036,
+          "ready_response": {
+            "status": "ready",
+            "pid": 12036
+          },
+          "server_rss_before_load_bytes": 458559488,
+          "metrics_before_load": {
+            "pid": 12036,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 12036,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 960,
+            "completed_inferences": 960,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 7,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            29588,
+            12036
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cpu",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cpu\\batch-64-rate-160\\distributed.json"
+    },
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 998563840,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 64,
+      "request_source": "provided_records",
+      "request_payload_sha256": "a9733e0b395c12381c1e502c6105f409a05ad9ac3e8cbfde606a94aa18fc1190",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 640,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.216243900000336,
+      "max_client_inflight": 64,
+      "offered_requests": 3840,
+      "outcomes": {
+        "ok": 862,
+        "http_429": 15,
+        "circuit_open_drop": 1282,
+        "client_admission_drop": 1681
+      },
+      "successful_requests_per_second": 138.66894765823994,
+      "successful_examples_per_second": 8874.812650127356,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 171,
+      "slo_goodput_requests_per_second": 27.508573143339945,
+      "fraction_offered_successful_within_slo": 0.04453125,
+      "success_latency": {
+        "samples": 862,
+        "mean_ms": 297.7230734340037,
+        "p50_ms": 223.11324999986937,
+        "p95_ms": 789.1265500000142,
+        "p99_ms": 1201.6154220002984
+      },
+      "attempted_http_latency": {
+        "samples": 877,
+        "mean_ms": 292.9884572407223,
+        "p50_ms": 219.85769999992044,
+        "p95_ms": 785.0098000002614,
+        "p99_ms": 1183.7804520002658
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 877,
+          "succeeded": 862,
+          "failed": 15,
+          "circuit_opens": 3
+        }
+      ],
+      "failure_samples": [
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        }
+      ],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892492324113846,
+            0.44946548342704773,
+            0.18355414271354675,
+            0.12113963812589645,
+            0.05899009108543396,
+            0.21345838904380798,
+            0.029656831175088882,
+            0.12475325167179108,
+            0.7889705896377563,
+            0.016337744891643524,
+            0.1500770002603531,
+            0.14601564407348633,
+            0.03709355741739273,
+            0.06554248929023743,
+            0.013503432273864746,
+            0.39439907670021057,
+            0.02801411598920822,
+            0.050712939351797104,
+            0.35018613934516907,
+            0.049835097044706345,
+            0.2437509000301361,
+            0.5311840176582336,
+            0.05418819189071655,
+            0.17969892919063568,
+            0.2774127721786499,
+            0.04230320081114769,
+            0.0045940992422401905,
+            0.1433199793100357,
+            0.46961379051208496,
+            0.03505989536643028,
+            0.2838180363178253,
+            0.10237639397382736,
+            0.7491103410720825,
+            0.2193712443113327,
+            0.07935911417007446,
+            0.684550940990448,
+            0.143090158700943,
+            0.4063640236854553,
+            0.022887516766786575,
+            0.01633843407034874,
+            0.4118478298187256,
+            0.06159130856394768,
+            0.41146227717399597,
+            0.6493824124336243,
+            0.021622927859425545,
+            0.7999420166015625,
+            0.06135954707860947,
+            0.07144668698310852,
+            0.2926912307739258,
+            0.3071017265319824,
+            0.10730300098657608,
+            0.06457670032978058,
+            0.010865403339266777,
+            0.002459028037264943,
+            0.6521905660629272,
+            0.32265663146972656,
+            0.6483334898948669,
+            0.5245544910430908,
+            0.3541406989097595,
+            0.2467256784439087,
+            0.35230353474617004,
+            0.08719740808010101,
+            0.16822867095470428,
+            0.08244578540325165
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.07170000026235357,
+          "service_ms": 3.807399999914196
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cpu",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          18212
+        ],
+        "server_pids": [
+          23492
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 18212,
+          "server_pid": 23492,
+          "ready_response": {
+            "status": "ready",
+            "pid": 23492
+          },
+          "server_rss_before_load_bytes": 457433088,
+          "metrics_before_load": {
+            "pid": 23492,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 23492,
+            "ready": true,
+            "device": "cpu",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 877,
+            "completed_inferences": 862,
+            "inference_errors": 0,
+            "queue_rejections": 15,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 32,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            18212,
+            23492
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cpu",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cpu\\batch-64-rate-640\\distributed.json"
+    },
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 998539264,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 40,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.0066182999999,
+      "max_client_inflight": 64,
+      "offered_requests": 240,
+      "outcomes": {
+        "ok": 240
+      },
+      "successful_requests_per_second": 39.955926615147824,
+      "successful_examples_per_second": 39.955926615147824,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 240,
+      "slo_goodput_requests_per_second": 39.955926615147824,
+      "fraction_offered_successful_within_slo": 1.0,
+      "success_latency": {
+        "samples": 240,
+        "mean_ms": 12.791327499949526,
+        "p50_ms": 13.081549999924391,
+        "p95_ms": 20.480394999822238,
+        "p99_ms": 22.818388999967272
+      },
+      "attempted_http_latency": {
+        "samples": 240,
+        "mean_ms": 12.791327499949526,
+        "p50_ms": 13.081549999924391,
+        "p95_ms": 20.480394999822238,
+        "p99_ms": 22.818388999967272
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 240,
+          "succeeded": 240,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892494559288025
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.04669999998441199,
+          "service_ms": 1.4804000002186513
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cuda",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          10712
+        ],
+        "server_pids": [
+          11660
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 10712,
+          "server_pid": 11660,
+          "ready_response": {
+            "status": "ready",
+            "pid": 11660
+          },
+          "server_rss_before_load_bytes": 823963648,
+          "metrics_before_load": {
+            "pid": 11660,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 11660,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 240,
+            "completed_inferences": 240,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 1,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            10712,
+            11660
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cuda",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cuda\\batch-1-rate-40\\distributed.json"
+    },
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 998473728,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 160,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.006691599999613,
+      "max_client_inflight": 64,
+      "offered_requests": 960,
+      "outcomes": {
+        "ok": 960
+      },
+      "successful_requests_per_second": 159.82175612279843,
+      "successful_examples_per_second": 159.82175612279843,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 960,
+      "slo_goodput_requests_per_second": 159.82175612279843,
+      "fraction_offered_successful_within_slo": 1.0,
+      "success_latency": {
+        "samples": 960,
+        "mean_ms": 8.103566770629792,
+        "p50_ms": 7.852549999824987,
+        "p95_ms": 15.08861999968758,
+        "p99_ms": 17.015739000071335
+      },
+      "attempted_http_latency": {
+        "samples": 960,
+        "mean_ms": 8.103566770629792,
+        "p50_ms": 7.852549999824987,
+        "p95_ms": 15.08861999968758,
+        "p99_ms": 17.015739000071335
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 960,
+          "succeeded": 960,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892494559288025
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.04269999999451102,
+          "service_ms": 1.3303000000632892
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cuda",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          4308
+        ],
+        "server_pids": [
+          11024
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 4308,
+          "server_pid": 11024,
+          "ready_response": {
+            "status": "ready",
+            "pid": 11024
+          },
+          "server_rss_before_load_bytes": 823975936,
+          "metrics_before_load": {
+            "pid": 11024,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 11024,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 960,
+            "completed_inferences": 960,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 3,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            4308,
+            11024
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cuda",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cuda\\batch-1-rate-160\\distributed.json"
+    },
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 1000513536,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 1,
+      "request_source": "provided_records",
+      "request_payload_sha256": "087f919c6493743afe4596defe99e2920d08fff90d81a22910608bd1deb2b386",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 640,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.127375200000188,
+      "max_client_inflight": 64,
+      "offered_requests": 3840,
+      "outcomes": {
+        "ok": 2094,
+        "client_admission_drop": 1746
+      },
+      "successful_requests_per_second": 341.7450264837603,
+      "successful_examples_per_second": 341.7450264837603,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 979,
+      "slo_goodput_requests_per_second": 159.7747759921687,
+      "fraction_offered_successful_within_slo": 0.25494791666666666,
+      "success_latency": {
+        "samples": 2094,
+        "mean_ms": 161.86290993323055,
+        "p50_ms": 108.93940000005387,
+        "p95_ms": 502.0773350000809,
+        "p99_ms": 875.5147640002273
+      },
+      "attempted_http_latency": {
+        "samples": 2094,
+        "mean_ms": 161.86290993323055,
+        "p50_ms": 108.93940000005387,
+        "p95_ms": 502.0773350000809,
+        "p99_ms": 875.5147640002273
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 2094,
+          "succeeded": 2094,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892494559288025
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.03389999983482994,
+          "service_ms": 1.5259000001606182
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cuda",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          6432
+        ],
+        "server_pids": [
+          12936
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 6432,
+          "server_pid": 12936,
+          "ready_response": {
+            "status": "ready",
+            "pid": 12936
+          },
+          "server_rss_before_load_bytes": 823767040,
+          "metrics_before_load": {
+            "pid": 12936,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 12936,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 2094,
+            "completed_inferences": 2094,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 12,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            6432,
+            12936
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cuda",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cuda\\batch-1-rate-640\\distributed.json"
+    },
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 1000517632,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 64,
+      "request_source": "provided_records",
+      "request_payload_sha256": "a9733e0b395c12381c1e502c6105f409a05ad9ac3e8cbfde606a94aa18fc1190",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 40,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.01602129999992,
+      "max_client_inflight": 64,
+      "offered_requests": 240,
+      "outcomes": {
+        "ok": 240
+      },
+      "successful_requests_per_second": 39.89347577609195,
+      "successful_examples_per_second": 2553.1824496698846,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 240,
+      "slo_goodput_requests_per_second": 39.89347577609195,
+      "fraction_offered_successful_within_slo": 1.0,
+      "success_latency": {
+        "samples": 240,
+        "mean_ms": 14.094681249851723,
+        "p50_ms": 14.325999999527994,
+        "p95_ms": 22.439214999690194,
+        "p99_ms": 25.955277999591974
+      },
+      "attempted_http_latency": {
+        "samples": 240,
+        "mean_ms": 14.094681249851723,
+        "p50_ms": 14.325999999527994,
+        "p95_ms": 22.439214999690194,
+        "p99_ms": 25.955277999591974
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 240,
+          "succeeded": 240,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892494559288025,
+            0.44946542382240295,
+            0.18355406820774078,
+            0.12113960832357407,
+            0.05899006500840187,
+            0.2134583592414856,
+            0.029656825587153435,
+            0.12475327402353287,
+            0.7889705896377563,
+            0.01633775234222412,
+            0.1500769704580307,
+            0.14601561427116394,
+            0.03709357604384422,
+            0.06554245203733444,
+            0.013503439724445343,
+            0.39439907670021057,
+            0.02801412157714367,
+            0.050712939351797104,
+            0.3501860797405243,
+            0.04983511194586754,
+            0.24375087022781372,
+            0.5311840176582336,
+            0.05418819189071655,
+            0.17969898879528046,
+            0.2774127721786499,
+            0.04230320081114769,
+            0.0045940992422401905,
+            0.1433200240135193,
+            0.4696139097213745,
+            0.03505989536643028,
+            0.2838181257247925,
+            0.10237637907266617,
+            0.7491104602813721,
+            0.21937116980552673,
+            0.07935911417007446,
+            0.6845510601997375,
+            0.143090158700943,
+            0.40636393427848816,
+            0.02288750559091568,
+            0.016338426619768143,
+            0.411847859621048,
+            0.061591263860464096,
+            0.41146233677864075,
+            0.6493824124336243,
+            0.021622922271490097,
+            0.7999420166015625,
+            0.06135954707860947,
+            0.07144664973020554,
+            0.292691171169281,
+            0.3071017861366272,
+            0.10730297863483429,
+            0.06457671523094177,
+            0.01086540799587965,
+            0.002459026873111725,
+            0.6521905660629272,
+            0.3226565718650818,
+            0.6483335494995117,
+            0.5245546102523804,
+            0.3541407287120819,
+            0.24672561883926392,
+            0.3523035943508148,
+            0.08719740808010101,
+            0.16822868585586548,
+            0.08244577050209045
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.03770000012082164,
+          "service_ms": 22.00719999973444
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cuda",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          17240
+        ],
+        "server_pids": [
+          22660
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 17240,
+          "server_pid": 22660,
+          "ready_response": {
+            "status": "ready",
+            "pid": 22660
+          },
+          "server_rss_before_load_bytes": 823681024,
+          "metrics_before_load": {
+            "pid": 22660,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 22660,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 240,
+            "completed_inferences": 240,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 1,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            17240,
+            22660
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cuda",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cuda\\batch-64-rate-40\\distributed.json"
+    },
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 1000521728,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 64,
+      "request_source": "provided_records",
+      "request_payload_sha256": "a9733e0b395c12381c1e502c6105f409a05ad9ac3e8cbfde606a94aa18fc1190",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 160,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.0014186000003065,
+      "max_client_inflight": 64,
+      "offered_requests": 960,
+      "outcomes": {
+        "ok": 960
+      },
+      "successful_requests_per_second": 159.96217960865968,
+      "successful_examples_per_second": 10237.57949495422,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 960,
+      "slo_goodput_requests_per_second": 159.96217960865968,
+      "fraction_offered_successful_within_slo": 1.0,
+      "success_latency": {
+        "samples": 960,
+        "mean_ms": 11.761623958549686,
+        "p50_ms": 10.104300000193689,
+        "p95_ms": 22.87427500036756,
+        "p99_ms": 33.32017800043102
+      },
+      "attempted_http_latency": {
+        "samples": 960,
+        "mean_ms": 11.761623958549686,
+        "p50_ms": 10.104300000193689,
+        "p95_ms": 22.87427500036756,
+        "p99_ms": 33.32017800043102
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 960,
+          "succeeded": 960,
+          "failed": 0,
+          "circuit_opens": 0
+        }
+      ],
+      "failure_samples": [],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892494559288025,
+            0.44946542382240295,
+            0.18355406820774078,
+            0.12113960832357407,
+            0.05899006500840187,
+            0.2134583592414856,
+            0.029656825587153435,
+            0.12475327402353287,
+            0.7889705896377563,
+            0.01633775234222412,
+            0.1500769704580307,
+            0.14601561427116394,
+            0.03709357604384422,
+            0.06554245203733444,
+            0.013503439724445343,
+            0.39439907670021057,
+            0.02801412157714367,
+            0.050712939351797104,
+            0.3501860797405243,
+            0.04983511194586754,
+            0.24375087022781372,
+            0.5311840176582336,
+            0.05418819189071655,
+            0.17969898879528046,
+            0.2774127721786499,
+            0.04230320081114769,
+            0.0045940992422401905,
+            0.1433200240135193,
+            0.4696139097213745,
+            0.03505989536643028,
+            0.2838181257247925,
+            0.10237637907266617,
+            0.7491104602813721,
+            0.21937116980552673,
+            0.07935911417007446,
+            0.6845510601997375,
+            0.143090158700943,
+            0.40636393427848816,
+            0.02288750559091568,
+            0.016338426619768143,
+            0.411847859621048,
+            0.061591263860464096,
+            0.41146233677864075,
+            0.6493824124336243,
+            0.021622922271490097,
+            0.7999420166015625,
+            0.06135954707860947,
+            0.07144664973020554,
+            0.292691171169281,
+            0.3071017861366272,
+            0.10730297863483429,
+            0.06457671523094177,
+            0.01086540799587965,
+            0.002459026873111725,
+            0.6521905660629272,
+            0.3226565718650818,
+            0.6483335494995117,
+            0.5245546102523804,
+            0.3541407287120819,
+            0.24672561883926392,
+            0.3523035943508148,
+            0.08719740808010101,
+            0.16822868585586548,
+            0.08244577050209045
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.04469999976208783,
+          "service_ms": 22.946300000057818
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cuda",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          21788
+        ],
+        "server_pids": [
+          18236
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 21788,
+          "server_pid": 18236,
+          "ready_response": {
+            "status": "ready",
+            "pid": 18236
+          },
+          "server_rss_before_load_bytes": 823689216,
+          "metrics_before_load": {
+            "pid": 18236,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 18236,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 960,
+            "completed_inferences": 960,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 6,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            21788,
+            18236
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cuda",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cuda\\batch-64-rate-160\\distributed.json"
+    },
+    {
+      "environment": {
+        "python": "3.12.4",
+        "os": "Windows-11-10.0.26200-SP0",
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "logical_cpus": 32,
+        "numpy": "2.2.6",
+        "process_rss_bytes": 1000673280,
+        "process_rss_status": "measured current process RSS, not peak RSS"
+      },
+      "protocol": "torch",
+      "batch_size": 64,
+      "request_source": "provided_records",
+      "request_payload_sha256": "a9733e0b395c12381c1e502c6105f409a05ad9ac3e8cbfde606a94aa18fc1190",
+      "policy": "least-loaded",
+      "arrival_rate_requests_per_second": 640,
+      "arrival_window_seconds": 6,
+      "wall_seconds_including_drain": 6.085284899999806,
+      "max_client_inflight": 64,
+      "offered_requests": 3840,
+      "outcomes": {
+        "ok": 869,
+        "http_429": 23,
+        "circuit_open_drop": 1309,
+        "client_admission_drop": 1639
+      },
+      "successful_requests_per_second": 142.8035029222753,
+      "successful_examples_per_second": 9139.42418702562,
+      "slo_ms": 100,
+      "successful_requests_within_slo": 162,
+      "slo_goodput_requests_per_second": 26.621596632230837,
+      "fraction_offered_successful_within_slo": 0.0421875,
+      "success_latency": {
+        "samples": 869,
+        "mean_ms": 287.97361806660535,
+        "p50_ms": 194.35750000002372,
+        "p95_ms": 822.2407599997495,
+        "p99_ms": 1352.7581039999304
+      },
+      "attempted_http_latency": {
+        "samples": 892,
+        "mean_ms": 282.8389857621947,
+        "p50_ms": 190.15344999979789,
+        "p95_ms": 819.8220399998489,
+        "p99_ms": 1349.8095729999527
+      },
+      "latency_boundary": "scheduled arrival to validated response/error, including client delay",
+      "payload_preparation": "raw records prepared once; server preprocesses",
+      "workers": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "sent": 892,
+          "succeeded": 869,
+          "failed": 23,
+          "circuit_opens": 5
+        }
+      ],
+      "failure_samples": [
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        },
+        {
+          "worker": "http://127.0.0.1:19480",
+          "status": "http_429",
+          "detail": "{\"detail\":\"Inference queue is full\"}"
+        }
+      ],
+      "response_samples": {
+        "http://127.0.0.1:19480": {
+          "probabilities": [
+            0.11892494559288025,
+            0.44946542382240295,
+            0.18355406820774078,
+            0.12113960832357407,
+            0.05899006500840187,
+            0.2134583592414856,
+            0.029656825587153435,
+            0.12475327402353287,
+            0.7889705896377563,
+            0.01633775234222412,
+            0.1500769704580307,
+            0.14601561427116394,
+            0.03709357604384422,
+            0.06554245203733444,
+            0.013503439724445343,
+            0.39439907670021057,
+            0.02801412157714367,
+            0.050712939351797104,
+            0.3501860797405243,
+            0.04983511194586754,
+            0.24375087022781372,
+            0.5311840176582336,
+            0.05418819189071655,
+            0.17969898879528046,
+            0.2774127721786499,
+            0.04230320081114769,
+            0.0045940992422401905,
+            0.1433200240135193,
+            0.4696139097213745,
+            0.03505989536643028,
+            0.2838181257247925,
+            0.10237637907266617,
+            0.7491104602813721,
+            0.21937116980552673,
+            0.07935911417007446,
+            0.6845510601997375,
+            0.143090158700943,
+            0.40636393427848816,
+            0.02288750559091568,
+            0.016338426619768143,
+            0.411847859621048,
+            0.061591263860464096,
+            0.41146233677864075,
+            0.6493824124336243,
+            0.021622922271490097,
+            0.7999420166015625,
+            0.06135954707860947,
+            0.07144664973020554,
+            0.292691171169281,
+            0.3071017861366272,
+            0.10730297863483429,
+            0.06457671523094177,
+            0.01086540799587965,
+            0.002459026873111725,
+            0.6521905660629272,
+            0.3226565718650818,
+            0.6483335494995117,
+            0.5245546102523804,
+            0.3541407287120819,
+            0.24672561883926392,
+            0.3523035943508148,
+            0.08719740808010101,
+            0.16822868585586548,
+            0.08244577050209045
+          ],
+          "model_version": "ctr_mlp_cpu.pt",
+          "queue_ms": 0.038299999687296804,
+          "service_ms": 60.32520000007935
+        }
+      },
+      "fault_injection": null,
+      "notes": [
+        "Fixed-rate arrivals; admission/circuit drops count against availability",
+        "Successful-only p99 is not availability; inspect outcomes and SLO goodput together",
+        "Queue depths are sampled; lifetime peaks may include earlier benchmark runs",
+        "HTTP client load balancing is a lab substitute for a production gateway"
+      ],
+      "experiment": {
+        "workers": 1,
+        "device_per_worker": "cuda",
+        "slow_worker_index": null,
+        "slow_worker_delay_ms": 0,
+        "terminate_worker_0_after_seconds": null,
+        "owned_pids": [
+          30712
+        ],
+        "server_pids": [
+          11468
+        ],
+        "signalled_worker_0_pids": [],
+        "threads_per_worker": 1,
+        "queue_capacity_per_worker": 32,
+        "server_deadline_ms": 500.0,
+        "client_timeout_seconds": 0.5,
+        "circuit_failures": 3,
+        "circuit_cooldown_seconds": 2,
+        "startup_warmup": "One model-only batch-1 inference per worker before readiness",
+        "note": "Multiple processes on one machine; not a multi-node/network-scale benchmark"
+      },
+      "worker_lifecycle": [
+        {
+          "url": "http://127.0.0.1:19480",
+          "launcher_pid": 30712,
+          "server_pid": 11468,
+          "ready_response": {
+            "status": "ready",
+            "pid": 11468
+          },
+          "server_rss_before_load_bytes": 823676928,
+          "metrics_before_load": {
+            "pid": 11468,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 0,
+            "completed_inferences": 0,
+            "inference_errors": 0,
+            "queue_rejections": 0,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 0,
+            "inflight": 0
+          },
+          "metrics_after_load": {
+            "pid": 11468,
+            "ready": true,
+            "device": "cuda",
+            "model_version": "ctr_mlp_cpu.pt",
+            "received_requests": 892,
+            "completed_inferences": 869,
+            "inference_errors": 0,
+            "queue_rejections": 23,
+            "deadline_timeouts": 0,
+            "queue_depth": 0,
+            "queue_capacity": 32,
+            "lifetime_max_queue_depth": 32,
+            "inflight": 0
+          }
+        }
+      ],
+      "cleanup": {
+        "all_owned_processes_stopped": true,
+        "owned_process_trees": [
+          [
+            30712,
+            11468
+          ]
+        ],
+        "launcher_exit_codes": [
+          15
+        ]
+      },
+      "checkpoint_sha256": "bff961b2ba6fe5e76e1f3503ce72890d0f24337fb80baf6af6d63b12ea202023",
+      "response_sample_parity_verified": true,
+      "model": "mlp",
+      "device": "cuda",
+      "full_local_report": "artifacts\\rtx4090-20261204\\inference-sweep\\http\\cuda\\batch-64-rate-640\\distributed.json"
+    }
+  ],
+  "boundaries": [
+    "Same CPU-trained weights and source rows on both devices; no synthetic fallback",
+    "Resident float32 probability forward plus CUDA sync; excludes input transfers",
+    "Three short resident trials are not confidence intervals or kernel profiling",
+    "HTTP has one trial per point, not repeated production-capacity certification",
+    "Passing the largest offered rate establishes a tested lower bound, not peak capacity",
+    "Shared workstation: background applications, clocks and temperatures are uncontrolled",
+    "GPU-specific quantization, CUDA graphs and compiled/fused models are not tested"
+  ],
+  "source_code_sha256": {
+    "inference_sweep.py": "8b73461743dc520dc0c7e1b08c2f2874a852ae334ea85b2d9be84da4c484c6b1",
+    "training.py": "67ffac29cc266f4c83ed26cb719d6dbef6c14f8c2c310ed1bb8c627264c707e8",
+    "models.py": "56c64932e9b863ea2697ba3f4f4db4baf6ce5cc2e6a28742fd77a0d488c7ed9b",
+    "distributed.py": "7d66597f1dd41537544e59294aa1638dec5a089ad33311d97ffdf36145c78028",
+    "loadgen.py": "e2a39313086f0647c41917d91ee1aff043a35639560e9ba904c99a418a1a40ed"
+  },
+  "gpu_snapshot_after": "name, memory.used [MiB], utilization.gpu [%], driver_version\nNVIDIA GeForce RTX 4090, 2137 MiB, 7 %, 610.88"
+}
